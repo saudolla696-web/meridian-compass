@@ -171,9 +171,8 @@ function WebDesignPage() {
               <h2 className="font-serif text-ivory text-xl mb-3">What it costs</h2>
               <p className="text-ivory/70 leading-relaxed font-light">
                 Get Online is R10,000 once-off plus R999/month Meridian Care. If visibility is the
-                priority, Get Found is R7,500 once-off plus R3,500/month, while Get Chosen is
-                R7,500 once-off plus R6,500/month and a growth bonus. See the pricing section for
-                each package’s inclusions.
+                priority, Get Found is R7,500 once-off plus R3,500/month, while Get Chosen is R7,500
+                once-off plus R6,500/month. See the pricing section for each package’s inclusions.
               </p>
             </div>
           </Reveal>

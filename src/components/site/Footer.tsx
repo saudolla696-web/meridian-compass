@@ -14,9 +14,15 @@ export function Footer() {
           </span>
         </div>
         <p className="text-slate-muted text-xs tracking-wide mb-1">
-          A division of Meridian Holdings Group
+          Durban, KwaZulu-Natal, South Africa
         </p>
         <div className="flex items-center justify-center gap-x-4 gap-y-1 flex-wrap">
+          <a
+            href="mailto:info@meridiandigital.co.za"
+            className="text-slate-muted hover:text-gold text-xs tracking-wide underline underline-offset-2 transition-colors"
+          >
+            info@meridiandigital.co.za
+          </a>
           <a
             href="https://www.linkedin.com/company/meridian-digital-holdings/"
             target="_blank"
@@ -53,6 +59,12 @@ export function Footer() {
             Case Studies
           </Link>
           <Link
+            to="/about"
+            className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
+          >
+            About
+          </Link>
+          <Link
             to="/insights"
             className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
           >
@@ -75,6 +87,12 @@ export function Footer() {
             className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
           >
             Contact
+          </Link>
+          <Link
+            to="/privacy"
+            className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
+          >
+            Privacy Policy
           </Link>
         </nav>
         <div className="mt-6 mb-6 pt-6 border-t border-white/5 max-w-2xl mx-auto">
@@ -148,7 +166,7 @@ export function Footer() {
           </div>
         </div>
         <p className="text-slate-muted/70 text-xs">
-          © 2026 Meridian Digital. KwaZulu-Natal, South Africa.
+          © 2026 Meridian Digital. Operated by Saud Zeyn Olla. Durban, KwaZulu-Natal, South Africa.
         </p>
       </div>
     </footer>

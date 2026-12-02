@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { submitContactForm } from "../../lib/supabase";
 import { Reveal } from "./Reveal";
 
@@ -102,6 +103,17 @@ export function ContactForm() {
             className="w-full bg-[#0A1628] border border-white/10 px-4 py-3 text-ivory text-sm focus:border-gold transition-colors outline-none resize-none"
           />
         </div>
+        <p className="text-slate-muted text-xs leading-relaxed">
+          By submitting this form you agree that Meridian Digital may use your details to reply to
+          your enquiry. See our{" "}
+          <Link
+            to="/privacy"
+            className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+          >
+            Privacy Policy
+          </Link>
+          .
+        </p>
         <button
           type="submit"
           disabled={status === "sending"}

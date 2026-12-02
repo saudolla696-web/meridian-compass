@@ -74,16 +74,20 @@ export const FAQS = [
     a: "It is a R1,500 once-off review for businesses with an existing website. We check technical health, local search presence and AI visibility before recommending a monthly plan. If you proceed, the fee is credited toward your first month.",
   },
   {
+    q: "Do you guarantee Google rankings?",
+    a: "No. Nobody can honestly guarantee a position on Google. What we commit to is the work and the reporting: each month you see what we did and what moved.",
+  },
+  {
+    q: "Do you build online stores?",
+    a: "Yes. Starter shops start at R14,000 once-off and growth shops at R28,000, with optional monthly care from R1,800. The full breakdown is in the online stores section of our pricing page.",
+  },
+  {
     q: "What is Answer Engine Optimisation (AEO), in plain terms?",
     a: "SEO gets you ranked in a list of links. AEO gets your business named directly when someone asks an AI assistant a question — 'best coffee shop in Pietermaritzburg,' 'Toyota dealership near Harding.' It's structuring your site and listings so the answer engines have a clear, correct answer to give, with your business as the source.",
   },
   {
     q: "Do you have client case studies?",
-    a: "Yes — including Ghost Portuguese Inspired in Ballito and our own security division, fully disclosed. We'd rather show you honest work than pad the page.",
-  },
-  {
-    q: "How does the growth bonus work?",
-    a: "On Get Chosen and SEO + AI Growth, we use a dedicated tracked call and lead number. A R75 bonus applies to each tracked lead above the agreed monthly baseline, capped monthly.",
+    a: "Yes. Ghost Portuguese Inspired in Ballito, and Interceptor Rapid Response, a paying client owned by a member of our founder's family, which we disclose on its page. We'd rather show you honest work than pad the page.",
   },
   {
     q: "Do you only work with businesses in KwaZulu-Natal?",
@@ -144,9 +148,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     meta: "PSIRA-Registered Commercial Security · KwaZulu-Natal",
     body: "Full site build for a commercial guarding and access-control provider — service breakdowns, coverage-area pages, and a capability statement download, live and verified at interceptorsecurity.co.za.",
     image: "/proof-interceptor.jpg",
-    disclosureLine: "Our own security division — built the way we'd build yours.",
+    disclosureLine:
+      "A paying client, owned by a member of our founder's family. We disclose it because you should know.",
     disclosure:
-      "Full disclosure: Interceptor Rapid Response is our own commercial security division within the Meridian Holdings Group. We're showing it because it's the most honest demonstration we can offer — this is how we build when it's our own money and our own reputation on the line. Your site gets built the same way.",
+      "Full disclosure: Interceptor Rapid Response is a paying client of Meridian Digital, and it is owned by a member of our founder's family. We show it because it is a real, live build with our name on it, and we would rather tell you about the relationship than have you discover it. Your site gets built the same way.",
     brief:
       "Reposition a PSIRA-registered security company toward commercial manned guarding (business parks, shopping centres, industrial multi-tenants) and give it a web presence that wins procurement-level trust.",
     whatWeBuilt:

@@ -4,7 +4,6 @@ export type PricingPackage = {
   sub: string;
   items: readonly string[];
   best: string;
-  bonus?: boolean;
 };
 
 export const WEBSITE_PACKAGES: readonly PricingPackage[] = [
@@ -37,7 +36,7 @@ export const WEBSITE_PACKAGES: readonly PricingPackage[] = [
   {
     name: "Get Chosen",
     price: "R7,500",
-    sub: "once-off build + R6,500/month + growth bonus",
+    sub: "once-off build + R6,500/month",
     items: [
       "Everything in Get Found",
       "AI search visibility",
@@ -46,7 +45,91 @@ export const WEBSITE_PACKAGES: readonly PricingPackage[] = [
       "Quarterly strategy review",
     ],
     best: "Full SEO, AI visibility and growth tracking.",
-    bonus: true,
+  },
+];
+
+export const ECOMMERCE_BUILDS: readonly PricingPackage[] = [
+  {
+    name: "Shop Starter",
+    price: "R14,000",
+    sub: "once-off build",
+    items: [
+      "Up to 30 products",
+      "Theme-based, mobile-first design",
+      "South African payment gateway set up",
+      "Shipping rules and shop policy pages",
+      "Analytics set up",
+      "2 rounds of revisions",
+    ],
+    best: "A first online store with a focused product range.",
+  },
+  {
+    name: "Shop Growth",
+    price: "R28,000",
+    sub: "once-off build",
+    items: [
+      "Up to 150 products",
+      "Custom on-brand design",
+      "Product import, categories and filters",
+      "Abandoned-cart emails",
+      "Product and category SEO",
+      "Courier integration",
+      "3 rounds of revisions",
+    ],
+    best: "Established businesses moving more of their sales online.",
+  },
+  {
+    name: "Shop Custom",
+    price: "From R60,000",
+    sub: "quoted after a scoping call",
+    items: [
+      "More than 150 products",
+      "Accounting or stock integrations",
+      "Marketplace feeds",
+      "B2B pricing",
+      "Custom features",
+    ],
+    best: "Large catalogues and stores that need to connect to other systems.",
+  },
+];
+
+export const ECOMMERCE_CARE: readonly PricingPackage[] = [
+  {
+    name: "Shop Care Essential",
+    price: "R1,800",
+    sub: "per month",
+    items: [
+      "Software and plugin updates",
+      "Security scans",
+      "Off-site backups",
+      "Uptime monitoring",
+      "2 hours of changes a month",
+    ],
+    best: "Keeping a small store safe, up to date and online.",
+  },
+  {
+    name: "Shop Care Plus",
+    price: "R3,200",
+    sub: "per month",
+    items: [
+      "Everything in Shop Care Essential",
+      "5 hours of changes a month",
+      "Monthly performance report",
+      "Checkout and payment test",
+    ],
+    best: "Stores that add products and run promotions regularly.",
+  },
+  {
+    name: "Shop Care Pro",
+    price: "R5,500",
+    sub: "per month",
+    items: [
+      "Everything in Shop Care Plus",
+      "10 hours of changes a month",
+      "Sale and campaign page set-up",
+      "Quarterly conversion review",
+    ],
+    best: "Busy stores where uptime and steady improvement matter.",
   },
 ];
 
@@ -67,7 +150,7 @@ export const VISIBILITY_PACKAGES: readonly PricingPackage[] = [
   {
     name: "SEO + AI Growth",
     price: "R6,500",
-    sub: "per month + growth bonus",
+    sub: "per month",
     items: [
       "Everything in SEO Essentials",
       "AI search visibility",
@@ -76,6 +159,5 @@ export const VISIBILITY_PACKAGES: readonly PricingPackage[] = [
       "Quarterly strategy review",
     ],
     best: "Businesses that want full visibility and growth tracking.",
-    bonus: true,
   },
 ];

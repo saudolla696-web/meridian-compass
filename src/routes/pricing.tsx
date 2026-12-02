@@ -1,7 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PricingPackageCard } from "../components/site/PricingPackageCard";
 import { Reveal } from "../components/site/Reveal";
-import { VISIBILITY_PACKAGES, WEBSITE_PACKAGES } from "../lib/pricing";
+import {
+  ECOMMERCE_BUILDS,
+  ECOMMERCE_CARE,
+  VISIBILITY_PACKAGES,
+  WEBSITE_PACKAGES,
+} from "../lib/pricing";
 import { buildBreadcrumbJsonLd, SITE_URL } from "../lib/site-content";
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -16,7 +21,7 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "Clear website design, SEO and AI visibility pricing for South African businesses. Choose a package that fits where you are today.",
+          "Clear website design, online store, SEO and AI visibility pricing for South African businesses. Choose a package that fits where you are today.",
       },
       { property: "og:title", content: "Packages & Pricing | Meridian Digital" },
       {
@@ -44,6 +49,56 @@ function PricingPage() {
             <p className="mx-auto mt-7 max-w-2xl text-base font-light leading-relaxed text-ivory/70 md:text-[1.05rem]">
               Pick the starting point that matches your business today. Every package is built around
               clear work, clear reporting and a direct line to the people doing it.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <div className="text-center">
+              <div className="label-eyebrow mb-4">Online Stores</div>
+              <h2 className="font-serif text-3xl text-ivory md:text-4xl">
+                Sell online, without the guesswork.
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl font-light leading-relaxed text-ivory/65">
+                E-commerce websites for South African businesses. Pick the build that matches your
+                catalogue, then decide whether you want us to look after the store once it is live.
+              </p>
+            </div>
+          </Reveal>
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {ECOMMERCE_BUILDS.map((pkg, index) => (
+              <Reveal key={pkg.name} delay={index * 0.08}>
+                <PricingPackageCard pkg={pkg} />
+              </Reveal>
+            ))}
+          </div>
+          <Reveal>
+            <div className="mt-16 text-center">
+              <div className="label-eyebrow mb-4">Store Care</div>
+              <h3 className="font-serif text-2xl text-ivory md:text-3xl">
+                Keep the store safe, current and selling.
+              </h3>
+              <p className="mx-auto mt-4 max-w-2xl font-light leading-relaxed text-ivory/65">
+                Optional monthly care for stores we build. Month-to-month, with a plain monthly
+                summary of what we did.
+              </p>
+            </div>
+          </Reveal>
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {ECOMMERCE_CARE.map((pkg, index) => (
+              <Reveal key={pkg.name} delay={index * 0.08}>
+                <PricingPackageCard pkg={pkg} />
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={0.1}>
+            <p className="mx-auto mt-8 max-w-3xl text-center text-xs font-light leading-relaxed text-slate-muted">
+              Extra work beyond the included hours is R550 an hour, quoted before we start. Unused
+              hours do not roll over. Platform subscriptions, payment gateway fees, domain renewals
+              and premium plugin licences are paid by you directly to the provider.
             </p>
           </Reveal>
         </div>
@@ -108,9 +163,6 @@ function PricingPage() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-6 text-center text-xs text-slate-muted">
-            *Growth bonus is R75 per tracked lead above the agreed monthly baseline, capped monthly.
-          </p>
           <Reveal delay={0.18}>
             <div className="mt-10 text-center">
               <Link to="/contact" className="btn-gold btn-gold-hover">

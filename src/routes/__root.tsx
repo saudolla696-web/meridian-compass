@@ -26,7 +26,13 @@ const professionalServiceJsonLd = {
     "Pietermaritzburg",
     "Pinetown",
   ],
-  parentOrganization: { "@type": "Organization", name: "Meridian Holdings Group" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Durban",
+    addressRegion: "KwaZulu-Natal",
+    addressCountry: "ZA",
+  },
+  founder: { "@type": "Person", name: "Saud Zeyn Olla", jobTitle: "Founder" },
   image: `${SITE_URL}/logo-lockup.png`,
   logo: `${SITE_URL}/logo-mark.png`,
   sameAs: [

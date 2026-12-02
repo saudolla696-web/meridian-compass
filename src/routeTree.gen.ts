@@ -10,9 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as WebDesignBallitoRouteImport } from './routes/web-design-ballito'
 import { Route as WebDesignDurbanRouteImport } from './routes/web-design-durban'
 import { Route as WebDesignPietermaritzburgRouteImport } from './routes/web-design-pietermaritzburg'
@@ -39,6 +41,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -52,6 +59,11 @@ const FaqRoute = FaqRouteImport.update({
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WebDesignBallitoRoute = WebDesignBallitoRouteImport.update({
@@ -160,9 +172,11 @@ const ServicesWebDesignRoute = ServicesWebDesignRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/web-design-ballito': typeof WebDesignBallitoRoute
   '/web-design-durban': typeof WebDesignDurbanRoute
   '/web-design-pietermaritzburg': typeof WebDesignPietermaritzburgRoute
@@ -186,9 +200,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/web-design-ballito': typeof WebDesignBallitoRoute
   '/web-design-durban': typeof WebDesignDurbanRoute
   '/web-design-pietermaritzburg': typeof WebDesignPietermaritzburgRoute
@@ -213,9 +229,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/web-design-ballito': typeof WebDesignBallitoRoute
   '/web-design-durban': typeof WebDesignDurbanRoute
   '/web-design-pietermaritzburg': typeof WebDesignPietermaritzburgRoute
@@ -241,9 +259,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/contact'
     | '/faq'
     | '/pricing'
+    | '/privacy'
     | '/web-design-ballito'
     | '/web-design-durban'
     | '/web-design-pietermaritzburg'
@@ -267,9 +287,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/contact'
     | '/faq'
     | '/pricing'
+    | '/privacy'
     | '/web-design-ballito'
     | '/web-design-durban'
     | '/web-design-pietermaritzburg'
@@ -293,9 +315,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/contact'
     | '/faq'
     | '/pricing'
+    | '/privacy'
     | '/web-design-ballito'
     | '/web-design-durban'
     | '/web-design-pietermaritzburg'
@@ -320,9 +344,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
   WebDesignBallitoRoute: typeof WebDesignBallitoRoute
   WebDesignDurbanRoute: typeof WebDesignDurbanRoute
   WebDesignPietermaritzburgRoute: typeof WebDesignPietermaritzburgRoute
@@ -354,6 +380,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -373,6 +406,13 @@ declare module '@tanstack/react-router' {
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/web-design-ballito': {
@@ -520,9 +560,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
   WebDesignBallitoRoute: WebDesignBallitoRoute,
   WebDesignDurbanRoute: WebDesignDurbanRoute,
   WebDesignPietermaritzburgRoute: WebDesignPietermaritzburgRoute,

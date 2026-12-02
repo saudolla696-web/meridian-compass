@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: "What are the SEO package options?",
-    a: "For an existing site, start with the R1,500 Visibility Audit. SEO Essentials is R3,500/month with no lock-in. SEO + AI Growth is R6,500/month plus a growth bonus and adds AI visibility, local map ranking, lead tracking and quarterly strategy reviews.",
+    a: "For an existing site, start with the R1,500 Visibility Audit. SEO Essentials is R3,500/month with no lock-in. SEO + AI Growth is R6,500/month and adds AI visibility, local map ranking, lead tracking and quarterly strategy reviews.",
   },
 ];
 
@@ -159,8 +159,8 @@ function SeoPage() {
               <p className="text-ivory/70 leading-relaxed font-light">
                 Existing sites begin with a R1,500 Visibility Audit, credited toward the first month
                 if you proceed. SEO Essentials is R3,500/month with Google Business Profile
-                management and local optimisation. SEO + AI Growth is R6,500/month plus a growth
-                bonus, adding AI visibility, local map ranking and lead tracking.
+                management and local optimisation. SEO + AI Growth is R6,500/month, adding AI
+                visibility, local map ranking and lead tracking.
               </p>
             </div>
           </Reveal>

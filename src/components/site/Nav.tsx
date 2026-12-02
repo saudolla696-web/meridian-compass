@@ -7,6 +7,7 @@ const logoMarkUrl = "/logo-mark.png";
 const NAV_LINKS = [
   { to: "/services" as const, label: "Services" },
   { to: "/case-studies" as const, label: "Case Studies" },
+  { to: "/about" as const, label: "About" },
   { to: "/insights" as const, label: "Insights" },
   { to: "/pricing" as const, label: "Pricing" },
   { to: "/faq" as const, label: "FAQ" },

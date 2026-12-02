@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { ContactForm } from "../components/site/ContactForm";
 import { SITE_URL, buildBreadcrumbJsonLd } from "../lib/site-content";
@@ -49,9 +49,26 @@ function ContactPage() {
               We’ll tell you plainly what is working, what needs attention, and whether your site
               needs rebuilding before we recommend a plan.
             </p>
+            <p className="mt-5 max-w-md text-sm font-light leading-relaxed text-slate-muted">
+              Meridian Digital is run by{" "}
+              <Link to="/about" className="text-gold hover:text-gold-soft transition-colors">
+                Saud Zeyn Olla
+              </Link>{" "}
+              in Durban, KwaZulu-Natal. For general questions, email{" "}
+              <a
+                href="mailto:info@meridiandigital.co.za"
+                className="text-gold hover:text-gold-soft transition-colors"
+              >
+                info@meridiandigital.co.za
+              </a>
+              .
+            </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="tel:+27658839408" className="btn-ghost-gold">
                 065 883 9408
+              </a>
+              <a href="mailto:sales@meridiandigital.co.za" className="btn-ghost-gold">
+                sales@meridiandigital.co.za
               </a>
               <a
                 href="https://wa.me/27658839408"

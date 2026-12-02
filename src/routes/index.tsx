@@ -3,8 +3,6 @@ import { useReducedMotion } from "framer-motion";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { FaqAccordion, buildFaqJsonLd } from "../components/site/FaqAccordion";
-import { PricingPackageCard } from "../components/site/PricingPackageCard";
-import { VISIBILITY_PACKAGES, WEBSITE_PACKAGES } from "../lib/pricing";
 import { SERVICES, FAQS, SITE_URL } from "../lib/site-content";
 
 const HOME_FAQ_QUESTIONS = [
@@ -184,7 +182,7 @@ function Hero() {
           need more qualified enquiries — not another pretty site that sits unnoticed.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
-          <Link to="/contact" className="btn-gold btn-gold-hover">
+          <Link to="/pricing" className="btn-gold btn-gold-hover">
             See Packages & Pricing
           </Link>
           <a
@@ -306,25 +304,6 @@ function ServicesPreview() {
   );
 }
 
-/* ---------------- Packages ---------------- */
-function Pricing() {
-  return (
-    <section id="pricing" className="py-24 px-6 bg-[#060D18]">
-      <div className="max-w-6xl mx-auto text-center">
-        <Reveal>
-          <div className="label-eyebrow mb-4">Packages & Pricing</div>
-          <h2 className="font-serif text-ivory text-3xl md:text-5xl max-w-3xl mx-auto leading-tight">
-            Choose where you are. <span className="italic text-gold-soft">We’ll take it from there.</span>
-          </h2>
-        </Reveal>
-        <Reveal delay={0.12}><h3 className="font-serif text-ivory text-2xl mt-14 mb-6">Website + Visibility</h3><p className="text-ivory/65 max-w-2xl mx-auto mb-8">For a new website or one that needs replacing. Every tier includes a custom build; the difference is what happens after launch.</p><div className="grid grid-cols-1 md:grid-cols-3 gap-5">{WEBSITE_PACKAGES.map((pkg) => <PricingPackageCard key={pkg.name} pkg={pkg} />)}</div></Reveal>
-        <Reveal delay={0.18}><div className="mt-14 border border-gold/30 bg-[#11203A] p-7"><div className="label-eyebrow mb-3">Existing Website?</div><h3 className="font-serif text-ivory text-2xl">Visibility Audit — R1,500 once-off</h3><p className="text-ivory/70 max-w-2xl mx-auto mt-3 font-light">We check your site’s technical health, local search presence and AI visibility. It is credited toward your first month if you proceed.</p></div></Reveal>
-        <Reveal delay={0.22}><h3 className="font-serif text-ivory text-2xl mt-14 mb-6">SEO & AI Visibility</h3><div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">{VISIBILITY_PACKAGES.map((pkg) => <PricingPackageCard key={pkg.name} pkg={pkg} />)}</div><p className="text-slate-muted text-xs mt-6">*Growth bonus is R75 per tracked lead above the agreed monthly baseline, capped monthly.</p><Link to="/contact" className="btn-gold btn-gold-hover mt-8">Talk through your package</Link></Reveal>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- Home FAQ ---------------- */
 function HomeFaq() {
   return (
@@ -396,7 +375,6 @@ function Page() {
       <Hero />
       <Problem />
       <ServicesPreview />
-      <Pricing />
       <HomeFaq />
       <ClosingCta />
     </>
