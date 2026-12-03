@@ -88,24 +88,24 @@ export function Nav() {
             onClick={() => setOpen((o) => !o)}
             className="text-ivory p-3 -mr-1 relative z-[60]"
           >
-          <div
-            className="w-6 h-[2px] bg-ivory mb-1.5"
-            style={{
-              transform: open ? "translateY(7px) rotate(45deg)" : "none",
-              transition: "transform .25s",
-            }}
-          />
-          <div
-            className="w-6 h-[2px] bg-ivory mb-1.5"
-            style={{ opacity: open ? 0 : 1, transition: "opacity .2s" }}
-          />
-          <div
-            className="w-6 h-[2px] bg-ivory"
-            style={{
-              transform: open ? "translateY(-7px) rotate(-45deg)" : "none",
-              transition: "transform .25s",
-            }}
-          />
+            <div
+              className="w-6 h-[2px] bg-ivory mb-1.5"
+              style={{
+                transform: open ? "translateY(7px) rotate(45deg)" : "none",
+                transition: "transform .25s",
+              }}
+            />
+            <div
+              className="w-6 h-[2px] bg-ivory mb-1.5"
+              style={{ opacity: open ? 0 : 1, transition: "opacity .2s" }}
+            />
+            <div
+              className="w-6 h-[2px] bg-ivory"
+              style={{
+                transform: open ? "translateY(-7px) rotate(-45deg)" : "none",
+                transition: "transform .25s",
+              }}
+            />
           </button>
         </div>
       </div>
@@ -122,10 +122,11 @@ export function Nav() {
               aria-hidden
             />
             <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden bg-[#060D18] border-t border-white/5 relative z-[56] lg:absolute lg:top-[68px] lg:right-6 lg:w-[23rem] lg:border lg:border-white/10 lg:shadow-2xl"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.24, ease: "easeOut" }}
+              className="fixed inset-x-0 top-[68px] z-[56] max-h-[calc(100dvh-68px)] overflow-x-hidden overflow-y-auto overscroll-contain border-t border-white/5 bg-[#060D18] shadow-2xl xl:inset-x-auto xl:right-6 xl:w-[23rem] xl:border xl:border-white/10"
             >
               <nav className="px-6 py-4 flex flex-col">
                 {NAV_LINKS.map((l) => (
