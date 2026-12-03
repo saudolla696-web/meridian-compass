@@ -19,6 +19,7 @@ const SERVICE_AREA_LINKS = [
   { to: "/web-design-umhlanga" as const, label: "Web Design Umhlanga" },
   { to: "/web-design-pinetown" as const, label: "Web Design Pinetown" },
   { to: "/web-design-ballito" as const, label: "Web Design Ballito" },
+  { to: "/dubai" as const, label: "Dubai & UAE (remote)" },
 ];
 
 export function Nav() {

@@ -71,17 +71,17 @@ function HeroCanvas() {
     window.addEventListener("mousemove", onMove);
 
     const waves = [
-      { color: "#C9A84C", opacity: 0.34, amp: 38, freq: 0.0042, speed: 0.0009, offset: 0.5 },
-      { color: "#00B4D8", opacity: 0.18, amp: 50, freq: 0.0033, speed: 0.0006, offset: 0.58 },
-      { color: "#E8D8A8", opacity: 0.14, amp: 30, freq: 0.0055, speed: 0.0011, offset: 0.46 },
-      { color: "#E07B00", opacity: 0.1, amp: 60, freq: 0.0028, speed: 0.0004, offset: 0.66 },
+      { color: "#C39750", opacity: 0.32, amp: 38, freq: 0.0042, speed: 0.0009, offset: 0.5 },
+      { color: "#EAD5AF", opacity: 0.16, amp: 50, freq: 0.0033, speed: 0.0006, offset: 0.58 },
+      { color: "#7E9DB2", opacity: 0.13, amp: 30, freq: 0.0055, speed: 0.0011, offset: 0.46 },
+      { color: "#C39750", opacity: 0.1, amp: 60, freq: 0.0028, speed: 0.0004, offset: 0.66 },
     ];
 
     const draw = (t: number) => {
       // bg gradient
       const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, "#0A1628");
-      g.addColorStop(1, "#060D18");
+      g.addColorStop(0, "#10253A");
+      g.addColorStop(1, "#08192B");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
 
@@ -195,8 +195,8 @@ function Hero() {
           </a>
         </div>
         <p className="mt-6 text-slate-muted text-xs md:text-sm max-w-md mx-auto">
-          Based in KZN. Built for South Africa. Already have a website? Start with a R1,500 Visibility
-          Audit, credited toward your first month when you proceed.
+          Based in KZN. Built for South Africa. Already have a website? Start with a R1,500
+          Visibility Audit, credited toward your first month when you proceed.
         </p>
       </div>
     </section>
@@ -241,7 +241,8 @@ function Problem() {
         <Reveal delay={0.3}>
           <div className="text-center mt-14">
             <p className="text-ivory/80 font-light text-lg mb-8">
-              Already have a website? We'll show you exactly what is working before you commit to a plan.
+              Already have a website? We'll show you exactly what is working before you commit to a
+              plan.
             </p>
             <Link to="/contact" className="btn-gold btn-gold-hover">
               Book a Visibility Audit
@@ -344,7 +345,8 @@ function ClosingCta() {
             Start with a <span className="italic text-gold-soft">Visibility Audit.</span>
           </h2>
           <p className="text-ivory/70 leading-relaxed font-light text-[1.02rem] max-w-md mx-auto mb-10">
-            R1,500 once-off for an honest view of your website, local search and AI visibility — credited toward your first month when you proceed.
+            R1,500 once-off for an honest view of your website, local search and AI visibility —
+            credited toward your first month when you proceed.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
             <Link to="/contact" className="btn-gold btn-gold-hover">

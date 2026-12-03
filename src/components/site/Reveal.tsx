@@ -40,8 +40,10 @@ export function Reveal({
       className={className}
       style={{
         opacity: shown ? 1 : 0,
-        transform: shown ? "translateY(0)" : "translateY(18px)",
-        transition: reduce ? "none" : `opacity 0.8s ease ${delay}s, transform 0.8s ease ${delay}s`,
+        transform: shown ? "translateY(0) scale(1)" : "translateY(28px) scale(0.985)",
+        transition: reduce
+          ? "none"
+          : `opacity 1s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
       }}
     >
       {children}

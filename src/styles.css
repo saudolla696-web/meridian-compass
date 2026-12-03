@@ -3,32 +3,34 @@
 @import "tw-animate-css";
 
 @theme {
-  --color-navy: #0a1628;
-  --color-navy-deep: #060d18;
-  --color-navy-soft: #11203a;
-  --color-gold: #c9a84c;
-  --color-gold-soft: #e8d8a8;
-  --color-teal: #00b4d8;
-  --color-amber: #e07b00;
-  --color-ivory: #f4efe6;
-  --color-slate-muted: #94a0b4;
+  --color-navy: #10253a;
+  --color-navy-deep: #08192b;
+  --color-navy-soft: #17344f;
+  --color-gold: #c39750;
+  --color-gold-soft: #ead5af;
+  --color-teal: #7e9db2;
+  --color-amber: #c39750;
+  --color-ivory: #f7f1e7;
+  --color-slate-muted: #aeb9c4;
   --font-serif: "Cormorant Garamond", serif;
   --font-sans: "Raleway", sans-serif;
 }
 
 :root {
-  --background: #0a1628;
-  --foreground: #f4efe6;
+  --background: #10253a;
+  --foreground: #f7f1e7;
 }
 
 @layer base {
   html {
-    background-color: #0a1628;
+    background-color: #10253a;
     scroll-behavior: smooth;
   }
   body {
-    background-color: #0a1628;
-    color: #f4efe6;
+    background:
+      radial-gradient(circle at 84% 4%, rgba(195, 151, 80, 0.09), transparent 21rem),
+      #10253a;
+    color: #f7f1e7;
     font-family: "Raleway", sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
@@ -40,6 +42,7 @@
   h4 {
     font-family: "Cormorant Garamond", serif;
     font-weight: 400;
+    letter-spacing: -0.018em;
   }
   :focus-visible {
     outline: 2px solid #c9a84c;
@@ -54,7 +57,7 @@
   letter-spacing: 0.22em;
   font-size: 0.72rem;
   font-weight: 500;
-  color: #c9a84c;
+  color: #c39750;
 }
 
 @utility btn-gold {
@@ -62,22 +65,26 @@
   align-items: center;
   justify-content: center;
   padding: 0.85rem 1.6rem;
-  background: #c9a84c;
-  color: #0a1628;
+  background: #c39750;
+  color: #08192b;
   font-family: "Raleway", sans-serif;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 0.78rem;
-  border-radius: 2px;
+  border-radius: 0;
   min-height: 44px;
   transition:
-    background 0.25s ease,
-    transform 0.25s ease;
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
 }
 @utility btn-gold-hover {
   &:hover {
-    background: #e8d8a8;
+    background: #ead5af;
+    transform: translateY(-2px);
+    box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.2);
   }
 }
 
@@ -87,20 +94,22 @@
   justify-content: center;
   padding: 0.8rem 1.55rem;
   background: transparent;
-  color: #c9a84c;
-  border: 1px solid #c9a84c;
+  color: #c39750;
+  border: 1px solid #c39750;
   font-family: "Raleway", sans-serif;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-size: 0.74rem;
-  border-radius: 2px;
+  border-radius: 0;
   min-height: 44px;
   transition:
-    background 0.25s ease,
-    color 0.25s ease;
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   &:hover {
-    background: rgba(201, 168, 76, 0.1);
+    background: rgba(195, 151, 80, 0.13);
+    transform: translateY(-2px);
   }
 }
 
@@ -154,25 +163,25 @@
 .ambient-orb-gold {
   top: -14rem;
   right: -12rem;
-  background: radial-gradient(circle, rgba(201, 168, 76, 0.75), transparent 68%);
+  background: radial-gradient(circle, rgba(195, 151, 80, 0.5), transparent 68%);
   animation: ambient-float-gold 18s ease-in-out infinite alternate;
 }
 
 .ambient-orb-teal {
   bottom: -17rem;
   left: -15rem;
-  background: radial-gradient(circle, rgba(0, 180, 216, 0.42), transparent 70%);
+  background: radial-gradient(circle, rgba(126, 157, 178, 0.24), transparent 70%);
   animation: ambient-float-teal 23s ease-in-out infinite alternate;
 }
 
 .ambient-grid {
   position: absolute;
   inset: 0;
-  opacity: 0.18;
+  opacity: 0.13;
   background-image:
-    linear-gradient(rgba(201, 168, 76, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201, 168, 76, 0.07) 1px, transparent 1px);
-  background-size: 3.75rem 3.75rem;
+    linear-gradient(rgba(195, 151, 80, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(195, 151, 80, 0.08) 1px, transparent 1px);
+  background-size: 5.5rem 5.5rem;
   mask-image: linear-gradient(to bottom, transparent, black 24%, black 76%, transparent);
 }
 
@@ -209,6 +218,138 @@
   transform: translateX(75%) rotate(7deg);
 }
 
+.compass-watermark {
+  position: fixed;
+  z-index: 10;
+  top: 50%;
+  right: -8rem;
+  width: min(52vw, 42rem);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  opacity: 0.25;
+  pointer-events: none;
+  color: #c39750;
+  mix-blend-mode: screen;
+  animation: compass-turn 90s linear infinite;
+}
+
+.compass-ring,
+.compass-axis,
+.compass-needle {
+  position: absolute;
+  display: block;
+}
+
+.compass-ring {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.compass-ring-outer { inset: 0; }
+.compass-ring-inner { inset: 19%; }
+
+.compass-axis-horizontal {
+  top: 50%;
+  left: -7%;
+  width: 114%;
+  border-top: 1px solid currentColor;
+}
+
+.compass-axis-vertical {
+  top: -7%;
+  left: 50%;
+  height: 114%;
+  border-left: 1px solid currentColor;
+}
+
+.compass-needle {
+  top: 50%;
+  left: 50%;
+  width: 39%;
+  height: 39%;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translate(-2px, -2px) rotate(-45deg);
+  transform-origin: top left;
+}
+
+.compass-point {
+  position: absolute;
+  font-family: "Raleway", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.compass-point-n { top: -1.8rem; left: 50%; transform: translateX(-50%); }
+.compass-point-e { top: 50%; right: -1.8rem; transform: translateY(-50%); }
+.compass-point-s { bottom: -1.8rem; left: 50%; transform: translateX(-50%); }
+.compass-point-w { top: 50%; left: -1.8rem; transform: translateY(-50%); }
+
+@keyframes compass-turn {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+main,
+footer,
+header {
+  position: relative;
+  z-index: 1;
+}
+
+.services-preview > div > div:last-of-type > div {
+  transition:
+    border-color 0.45s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s ease;
+}
+
+.services-preview > div > div:last-of-type > div:hover {
+  transform: translateY(-0.6rem);
+  border-color: rgba(195, 151, 80, 0.68);
+  box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.2);
+}
+
+main > section {
+  border-color: rgba(195, 151, 80, 0.1);
+}
+
+main > section:not(:first-child)::before {
+  content: "";
+  display: block;
+  width: min(100% - 3rem, 72rem);
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, rgba(195, 151, 80, 0.42), transparent);
+}
+
+header {
+  box-shadow: inset 0 -1px 0 rgba(195, 151, 80, 0.1);
+}
+
+footer {
+  background:
+    linear-gradient(135deg, rgba(195, 151, 80, 0.05), transparent 36%),
+    #08192b !important;
+}
+
+footer > div::before {
+  content: "MERIDIAN DIGITAL / STRATEGY • SEARCH • GROWTH";
+  display: block;
+  margin: 0 auto 2.5rem;
+  color: rgba(234, 213, 175, 0.72);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+::selection {
+  background: #c39750;
+  color: #08192b;
+}
+
 @keyframes ambient-float-gold {
   from {
     transform: translate3d(0, 0, 0) scale(1);
@@ -227,6 +368,39 @@
   }
 }
 
+@media (max-width: 40rem) {
+  body {
+    font-size: 1rem;
+  }
+
+  .compass-watermark {
+    top: 73%;
+    right: -7rem;
+    width: 19rem;
+    opacity: 0.18;
+  }
+
+  .btn-gold,
+  .btn-ghost-gold {
+    width: min(100%, 21rem);
+    padding-inline: 1rem;
+  }
+
+  main > section:not(:first-child)::before {
+    width: calc(100% - 2.5rem);
+  }
+
+  .services-preview > div > div:last-of-type > div:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .case-browser-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-spin-slow,
   .ambient-orb,
@@ -234,6 +408,9 @@
   .case-card-sheen {
     animation: none;
     transition: none;
+  }
+  .compass-watermark {
+    animation: none;
   }
   html {
     scroll-behavior: auto;

@@ -16,6 +16,15 @@ export function Footer() {
         <p className="text-slate-muted text-xs tracking-wide mb-1">
           Durban, KwaZulu-Natal, South Africa
         </p>
+        <p className="text-slate-muted text-xs tracking-wide mb-1">
+          Working with a UAE business?{" "}
+          <Link
+            to="/dubai"
+            className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+          >
+            See how we work with Dubai clients
+          </Link>
+        </p>
         <div className="flex items-center justify-center gap-x-4 gap-y-1 flex-wrap">
           <a
             href="mailto:info@meridiandigital.co.za"
@@ -161,6 +170,12 @@ export function Footer() {
                 className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
               >
                 Web Design Ballito
+              </Link>
+              <Link
+                to="/dubai"
+                className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
+              >
+                Dubai &amp; UAE (remote)
               </Link>
             </nav>
           </div>

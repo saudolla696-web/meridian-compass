@@ -7,6 +7,7 @@ import { SITE_URL, ORGANIZATION_ID } from "../lib/site-content";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { NotFound } from "../components/site/NotFound";
+import { CompassWatermark } from "../components/site/CompassWatermark";
 
 const appleTouchIconUrl = "/apple-touch-icon.png";
 
@@ -25,6 +26,8 @@ const professionalServiceJsonLd = {
     "Ballito",
     "Pietermaritzburg",
     "Pinetown",
+    "Dubai",
+    "United Arab Emirates",
   ],
   address: {
     "@type": "PostalAddress",
@@ -47,7 +50,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#0A1628" },
+      { name: "theme-color", content: "#10253A" },
       { title: "Meridian Digital — Web Design, SEO & AEO in South Africa" },
       {
         name: "description",
@@ -123,6 +126,7 @@ function RootComponent() {
       >
         Skip to content
       </a>
+      <CompassWatermark />
       <Nav />
       <main id="main">
         <Outlet />
