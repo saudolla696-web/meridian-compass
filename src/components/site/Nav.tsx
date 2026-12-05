@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 
 const logoMarkUrl = "/logo-mark.png";
@@ -19,12 +19,12 @@ const SERVICE_AREA_LINKS = [
   { to: "/web-design-umhlanga" as const, label: "Web Design Umhlanga" },
   { to: "/web-design-pinetown" as const, label: "Web Design Pinetown" },
   { to: "/web-design-ballito" as const, label: "Web Design Ballito" },
-  { to: "/dubai" as const, label: "Dubai & UAE (remote)" },
 ];
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -55,9 +55,9 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-[#0A1628]/85 backdrop-blur-md border-b border-white/5" : "bg-transparent"}`}
+      className={`fixed top-0 left-0 right-0 z-50 motion-safe:transition-colors motion-safe:duration-300 ${scrolled ? "bg-[#0A1628]/85 backdrop-blur-md border-b border-white/5" : "bg-transparent"}`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[68px] flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between">
         <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
           <img src={logoMarkUrl} alt="" className="h-7 w-auto" />
           <span className="font-serif text-ivory text-xl tracking-wide leading-none">MERIDIAN</span>
@@ -71,8 +71,6 @@ export function Nav() {
               <Link
                 key={l.label}
                 to={l.to}
-                hash={l.hash}
-                hashScrollIntoViewOptions={{ behavior: "smooth" }}
                 className="text-ivory/80 hover:text-gold text-sm tracking-wide transition-colors"
               >
                 {l.label}
@@ -92,18 +90,18 @@ export function Nav() {
               className="w-6 h-[2px] bg-ivory mb-1.5"
               style={{
                 transform: open ? "translateY(7px) rotate(45deg)" : "none",
-                transition: "transform .25s",
+                transition: reduce ? "none" : "transform .25s",
               }}
             />
             <div
               className="w-6 h-[2px] bg-ivory mb-1.5"
-              style={{ opacity: open ? 0 : 1, transition: "opacity .2s" }}
+              style={{ opacity: open ? 0 : 1, transition: reduce ? "none" : "opacity .2s" }}
             />
             <div
               className="w-6 h-[2px] bg-ivory"
               style={{
                 transform: open ? "translateY(-7px) rotate(-45deg)" : "none",
-                transition: "transform .25s",
+                transition: reduce ? "none" : "transform .25s",
               }}
             />
           </button>
@@ -117,6 +115,7 @@ export function Nav() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: reduce ? 0 : 0.2 }}
               className="fixed inset-0 top-[68px] bg-black/40 z-[55]"
               onClick={() => setOpen(false)}
               aria-hidden
@@ -125,7 +124,7 @@ export function Nav() {
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.24, ease: "easeOut" }}
+              transition={{ duration: reduce ? 0 : 0.24, ease: "easeOut" }}
               className="fixed inset-x-0 top-[68px] z-[56] max-h-[calc(100dvh-68px)] overflow-x-hidden overflow-y-auto overscroll-contain border-t border-white/5 bg-[#060D18] shadow-2xl xl:inset-x-auto xl:right-6 xl:w-[23rem] xl:border xl:border-white/10"
             >
               <nav className="px-6 py-4 flex flex-col">
@@ -133,8 +132,6 @@ export function Nav() {
                   <Link
                     key={l.label}
                     to={l.to}
-                    hash={l.hash}
-                    hashScrollIntoViewOptions={{ behavior: "smooth" }}
                     onClick={() => setOpen(false)}
                     className="text-ivory/90 text-base tracking-wide py-3.5 border-b border-white/5 active:bg-white/5 transition-colors"
                   >

@@ -68,7 +68,7 @@ function Page() {
           <Reveal>
             <div className="label-eyebrow mb-4">Attorneys & Law Firms</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Findable for the search <span className="italic text-gold-soft">that matters.</span>
+              Websites and search for law firms
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
               Someone searching for legal help searches specifically — "conveyancing attorney

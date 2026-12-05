@@ -81,7 +81,7 @@ function WebDesignPage() {
           <Reveal>
             <div className="label-eyebrow mb-4">Web Design</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              A site that works as hard as <span className="italic text-gold-soft">you do.</span>
+              Websites that make it easy to enquire
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
               Most small business websites don't lose customers because the business is bad — they

@@ -175,8 +175,7 @@ function Page() {
           <Reveal>
             <div className="label-eyebrow mb-4">Dubai &amp; the UAE</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Be the business Dubai finds,{" "}
-              <span className="italic text-gold-soft">and the one AI recommends.</span>
+              Web design and search for Dubai businesses
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
               More and more buyers compare options on Google Maps, ask AI assistants like ChatGPT,
@@ -291,10 +290,10 @@ function Page() {
                 >
                   case studies
                 </Link>{" "}
-                are South African builds, and one of them is owned by a member of our founder's
-                family, which we disclose on its page. We do not have a UAE case study to show you
-                yet, and we will not pretend otherwise. What we hold ourselves to is the same
-                standard everywhere: real figures only, reported openly.
+                include a website built for Interceptor Rapid Response, a PSIRA-registered
+                commercial security company in KwaZulu-Natal. We do not have a UAE case study to
+                show you yet, and we will not pretend otherwise. What we hold ourselves to is the
+                same standard everywhere: real figures only, reported openly.
               </p>
             </div>
           </Reveal>
@@ -312,7 +311,7 @@ function Page() {
         </div>
       </section>
 
-      <section className="py-24 px-6 text-center border-t border-white/5">
+      <section className="py-24 px-6 text-center">
         <Reveal>
           <h2 className="font-serif text-ivory text-3xl md:text-4xl mb-8">
             Want to know what AI says about your business today?

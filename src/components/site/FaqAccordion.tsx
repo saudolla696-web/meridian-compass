@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "./Reveal";
 
 export type FaqItem = { q: string; a: string };
@@ -18,6 +18,7 @@ export function buildFaqJsonLd(items: FaqItem[]) {
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [open, setOpen] = useState<number | null>(0);
+  const reduce = useReducedMotion();
   return (
     <div className="divide-y divide-white/10 border-y border-white/10">
       {items.map((f, i) => {
@@ -34,7 +35,8 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                   {f.q}
                 </span>
                 <span
-                  className="text-gold text-2xl leading-none mt-1 shrink-0 transition-transform duration-300"
+                  aria-hidden="true"
+                  className="text-gold text-2xl leading-none mt-1 shrink-0 motion-safe:transition-transform motion-safe:duration-300"
                   style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}
                 >
                   +
@@ -43,7 +45,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               <motion.div
                 initial={false}
                 animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: reduce ? 0 : 0.3 }}
                 className="overflow-hidden"
                 aria-hidden={!isOpen}
               >

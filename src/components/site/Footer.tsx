@@ -2,187 +2,149 @@ import { Link } from "@tanstack/react-router";
 
 const logoMarkUrl = "/logo-mark.png";
 
+const linkClass =
+  "block text-sm leading-relaxed text-slate-muted transition-colors hover:text-gold-soft";
+const headingClass = "mb-5 text-sm font-semibold uppercase tracking-[0.12em] text-ivory";
+
 export function Footer() {
   return (
-    <footer className="bg-[#060D18] border-t border-white/5 py-14 px-6">
-      <div className="max-w-6xl mx-auto text-center">
-        <div className="flex items-center justify-center gap-2.5 mb-4">
-          <img src={logoMarkUrl} alt="" className="h-6 w-auto" />
-          <span className="font-serif text-ivory text-lg tracking-wide">MERIDIAN</span>
-          <span className="text-slate-muted text-[0.55rem] tracking-[0.25em] uppercase mt-1">
-            Digital
-          </span>
-        </div>
-        <p className="text-slate-muted text-xs tracking-wide mb-1">
-          Durban, KwaZulu-Natal, South Africa
-        </p>
-        <p className="text-slate-muted text-xs tracking-wide mb-1">
-          Working with a UAE business?{" "}
-          <Link
-            to="/dubai"
-            className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-          >
-            See how we work with Dubai clients
-          </Link>
-        </p>
-        <div className="flex items-center justify-center gap-x-4 gap-y-1 flex-wrap">
-          <a
-            href="mailto:info@meridiandigital.co.za"
-            className="text-slate-muted hover:text-gold text-xs tracking-wide underline underline-offset-2 transition-colors"
-          >
-            info@meridiandigital.co.za
-          </a>
-          <a
-            href="https://www.linkedin.com/company/meridian-digital-holdings/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-slate-muted hover:text-gold text-xs tracking-wide underline underline-offset-2 transition-colors"
-          >
-            Follow on LinkedIn
-          </a>
-          <a
-            href="https://www.instagram.com/meridian_digital_/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-slate-muted hover:text-gold text-xs tracking-wide underline underline-offset-2 transition-colors"
-          >
-            Follow on Instagram
-          </a>
-        </div>
-        <div className="mt-8 mb-2">
-          <Link to="/contact" className="btn-gold btn-gold-hover">
-            Book a Visibility Audit
-          </Link>
-        </div>
-        <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-6 mb-6">
-          <Link
-            to="/services"
-            className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
-          >
-            Services
-          </Link>
-          <Link
-            to="/case-studies"
-            className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
-          >
-            Case Studies
-          </Link>
-          <Link
-            to="/about"
-            className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
-          >
-            About
-          </Link>
-          <Link
-            to="/insights"
-            className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
-          >
-            Insights
-          </Link>
-          <Link
-            to="/pricing"
-            className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
-          >
-            Pricing
-          </Link>
-          <Link
-            to="/faq"
-            className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
-          >
-            FAQ
-          </Link>
-          <Link
-            to="/contact"
-            className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
-          >
-            Contact
-          </Link>
-          <Link
-            to="/privacy"
-            className="text-slate-muted hover:text-gold text-xs tracking-wide transition-colors"
-          >
-            Privacy Policy
-          </Link>
-        </nav>
-        <div className="mt-6 mb-6 pt-6 border-t border-white/5 max-w-2xl mx-auto">
-          <div className="mb-6">
-            <div className="text-slate-muted/50 text-[0.6rem] uppercase tracking-[0.2em] mb-3">
-              Services
-            </div>
-            <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-              <Link
-                to="/services/web-design"
-                className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
+    <footer className="border-t border-white/5 bg-[#060D18] px-6 py-16 md:py-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-x-8 gap-y-12 md:grid-cols-[1.55fr_1fr_1fr_1fr_1fr] md:gap-y-0 lg:gap-x-12">
+          <div className="max-w-sm">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2.5"
+              aria-label="Meridian Digital home"
+            >
+              <img src={logoMarkUrl} alt="" className="h-8 w-auto" />
+              <span className="font-serif text-2xl tracking-wide text-ivory">MERIDIAN</span>
+              <span className="mt-1 text-[0.6rem] uppercase tracking-[0.25em] text-slate-muted">
+                Digital
+              </span>
+            </Link>
+            <p className="mt-7 text-base font-light leading-relaxed text-slate-muted">
+              Websites, Google visibility and AI search for KwaZulu-Natal businesses that need to be
+              found and chosen.
+            </p>
+            <div className="mt-6 space-y-2">
+              <a href="mailto:info@meridiandigital.co.za" className={linkClass}>
+                info@meridiandigital.co.za
+              </a>
+              <a href="tel:+27658839408" className={linkClass}>
+                065 883 9408
+              </a>
+              <a
+                href="https://wa.me/27658839408"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
               >
+                WhatsApp Meridian
+              </a>
+            </div>
+          </div>
+
+          <nav aria-label="Services">
+            <h2 className={headingClass}>Services</h2>
+            <div className="space-y-3">
+              <Link to="/services/web-design" className={linkClass}>
                 Web Design
               </Link>
-              <Link
-                to="/services/seo"
-                className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
-              >
+              <Link to="/services/seo" className={linkClass}>
                 SEO
               </Link>
-              <Link
-                to="/services/aeo"
-                className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
-              >
-                AEO
-              </Link>
-              <Link
-                to="/services/google-business-profile"
-                className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
-              >
+              <Link to="/services/google-business-profile" className={linkClass}>
                 Google Business Profile
               </Link>
-            </nav>
-          </div>
-          <div>
-            <div className="text-slate-muted/50 text-[0.6rem] uppercase tracking-[0.2em] mb-3">
-              Service Areas
+              <Link to="/services/aeo" className={linkClass}>
+                AEO
+              </Link>
             </div>
-            <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-              <Link
-                to="/web-design-durban"
-                className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
-              >
-                Web Design Durban
+          </nav>
+
+          <nav aria-label="Explore">
+            <h2 className={headingClass}>Explore</h2>
+            <div className="space-y-3">
+              <Link to="/about" className={linkClass}>
+                About
               </Link>
-              <Link
-                to="/web-design-pietermaritzburg"
-                className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
-              >
-                Web Design Pietermaritzburg
+              <Link to="/case-studies" className={linkClass}>
+                Case Studies
               </Link>
-              <Link
-                to="/web-design-umhlanga"
-                className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
-              >
-                Web Design Umhlanga
+              <Link to="/pricing" className={linkClass}>
+                Pricing
               </Link>
-              <Link
-                to="/web-design-pinetown"
-                className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
-              >
-                Web Design Pinetown
+              <Link to="/contact" className={linkClass}>
+                Contact
               </Link>
-              <Link
-                to="/web-design-ballito"
-                className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
-              >
-                Web Design Ballito
+            </div>
+          </nav>
+
+          <nav aria-label="Resources">
+            <h2 className={headingClass}>Resources</h2>
+            <div className="space-y-3">
+              <Link to="/insights" className={linkClass}>
+                Insights
               </Link>
-              <Link
-                to="/dubai"
-                className="text-slate-muted/70 hover:text-gold text-[0.7rem] tracking-wide transition-colors"
-              >
-                Dubai &amp; UAE (remote)
+              <Link to="/faq" className={linkClass}>
+                FAQ
               </Link>
-            </nav>
+              <Link to="/privacy" className={linkClass}>
+                Privacy Policy
+              </Link>
+            </div>
+          </nav>
+
+          <nav aria-label="Service areas">
+            <h2 className={headingClass}>Areas</h2>
+            <div className="space-y-3">
+              <Link to="/web-design-durban" className={linkClass}>
+                Durban
+              </Link>
+              <Link to="/web-design-pietermaritzburg" className={linkClass}>
+                Pietermaritzburg
+              </Link>
+              <Link to="/web-design-umhlanga" className={linkClass}>
+                Umhlanga
+              </Link>
+              <Link to="/web-design-pinetown" className={linkClass}>
+                Pinetown
+              </Link>
+              <Link to="/web-design-ballito" className={linkClass}>
+                Ballito
+              </Link>
+            </div>
+          </nav>
+        </div>
+
+        <div className="mt-14 flex flex-col gap-5 border-t border-white/10 pt-6 text-xs leading-relaxed text-slate-muted md:flex-row md:items-center md:justify-between">
+          <p>
+            © 2026 Meridian Digital. Operated by Saud Zeyn Olla. Durban, KwaZulu-Natal, South
+            Africa.
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <a
+              href="https://www.linkedin.com/company/meridian-digital-holdings/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-gold-soft"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://www.instagram.com/meridian_digital_/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-gold-soft"
+            >
+              Instagram
+            </a>
+            <Link to="/contact" className="text-gold transition-colors hover:text-gold-soft">
+              Book a Visibility Audit
+            </Link>
           </div>
         </div>
-        <p className="text-slate-muted/70 text-xs">
-          © 2026 Meridian Digital. Operated by Saud Zeyn Olla. Durban, KwaZulu-Natal, South Africa.
-        </p>
       </div>
     </footer>
   );

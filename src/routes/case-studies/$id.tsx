@@ -1,9 +1,13 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
+import { PROOF_CONTENT } from "../../lib/proof-content";
 import { CASE_STUDIES, SITE_URL, buildBreadcrumbJsonLd } from "../../lib/site-content";
 
 export const Route = createFileRoute("/case-studies/$id")({
   loader: ({ params }) => {
+    if (params.id === "ghost-portuguese-inspired") {
+      throw redirect({ to: "/case-studies", statusCode: 301 });
+    }
     const study = CASE_STUDIES.find((c) => c.id === params.id);
     if (!study) throw notFound();
     return study;
@@ -42,47 +46,101 @@ export const Route = createFileRoute("/case-studies/$id")({
 
 function CaseStudyPage() {
   const study = Route.useLoaderData();
+  const isInterceptor = study.id === "interceptor-rapid-response";
+  const homepage = PROOF_CONTENT.caseStudy.fullPageScreenshot;
   return (
-    <section className="py-28 px-6">
-      <div className="max-w-4xl mx-auto">
+    <section className="px-4 py-28 sm:px-6">
+      <div className={isInterceptor ? "mx-auto max-w-6xl" : "mx-auto max-w-4xl"}>
         <Reveal>
-          <div className="mb-10">
+          <div className="mx-auto mb-10 max-w-4xl">
             <div className="label-eyebrow mb-4">Case Study</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-3">{study.name}</h1>
             <p className="text-slate-muted text-sm tracking-wide">{study.meta}</p>
           </div>
         </Reveal>
-        <Reveal delay={0.1}>
-          <div className="bg-[#0c1a30] border border-white/8 overflow-hidden mb-10">
-            <div className="bg-[#060D18] border-b border-white/8 px-4 py-2.5 flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#3a4a60]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#3a4a60]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#3a4a60]" />
-              <div className="ml-3 flex-1 bg-[#0A1628] rounded-sm px-3 py-1 text-[0.7rem] text-slate-muted truncate font-mono">
-                {study.domain}
+        {isInterceptor ? (
+          <div className="mb-10 overflow-hidden rounded-xl border border-white/15 bg-navy text-ivory shadow-lg">
+            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-5 sm:px-7">
+              <div>
+                <h2 id="interceptor-showcase" className="font-serif text-3xl">
+                  Interceptor website showcase
+                </h2>
+                <p
+                  id="interceptor-showcase-help"
+                  className="mt-1 text-sm leading-relaxed text-slate-muted"
+                >
+                  Scroll inside to see the full homepage. Phone numbers are redacted.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-x-5">
+                <a
+                  href={homepage.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+                >
+                  View full-size capture
+                </a>
+                <a
+                  href={`https://${study.domain}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+                >
+                  Open live website
+                </a>
               </div>
             </div>
             <div
-              className="relative aspect-[16/9] flex items-center justify-center overflow-hidden"
-              style={{
-                background: "linear-gradient(135deg, #0A1628 0%, #11203A 60%, #0c1a30 100%)",
-              }}
+              role="region"
+              tabIndex={0}
+              aria-labelledby="interceptor-showcase"
+              aria-describedby="interceptor-showcase-help"
+              className="max-h-[min(76svh,46rem)] overflow-y-auto border-t border-white/15 [color-scheme:dark] [scrollbar-gutter:stable] focus-visible:outline-offset-[-3px]"
             >
-              {study.image ? (
-                <img
-                  src={study.image}
-                  alt={`${study.name} website screenshot`}
-                  className="absolute inset-0 w-full h-full object-cover object-top"
-                  loading="lazy"
-                />
-              ) : (
-                <span className="font-serif italic text-gold-soft/40 text-8xl select-none">
-                  {study.initials}
-                </span>
-              )}
+              <img
+                src={homepage.src}
+                width={homepage.width}
+                height={homepage.height}
+                alt="Full desktop capture of the Interceptor homepage, from its navigation and hero through services, coverage, site assessment and footer."
+                className="block h-auto w-full"
+                decoding="async"
+              />
             </div>
           </div>
-        </Reveal>
+        ) : (
+          <Reveal delay={0.1}>
+            <div className="bg-[#0c1a30] border border-white/8 overflow-hidden mb-10">
+              <div className="bg-[#060D18] border-b border-white/8 px-4 py-2.5 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#3a4a60]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#3a4a60]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#3a4a60]" />
+                <div className="ml-3 flex-1 bg-[#0A1628] rounded-sm px-3 py-1 text-[0.7rem] text-slate-muted truncate font-mono">
+                  {study.domain}
+                </div>
+              </div>
+              <div
+                className="relative aspect-[16/9] flex items-center justify-center overflow-hidden"
+                style={{
+                  background: "linear-gradient(135deg, #0A1628 0%, #11203A 60%, #0c1a30 100%)",
+                }}
+              >
+                {study.image ? (
+                  <img
+                    src={study.image}
+                    alt={`${study.name} website screenshot`}
+                    className="absolute inset-0 w-full h-full object-cover object-top"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span className="font-serif italic text-gold-soft/40 text-8xl select-none">
+                    {study.initials}
+                  </span>
+                )}
+              </div>
+            </div>
+          </Reveal>
+        )}
         {study.disclosure && (
           <Reveal delay={0.15}>
             <div className="bg-[#11203A] border border-gold/25 p-6 mb-10">
@@ -94,7 +152,7 @@ function CaseStudyPage() {
         )}
 
         {study.brief || study.whatWeBuilt || study.trustEngineering || study.results ? (
-          <div className="space-y-10">
+          <div className="mx-auto max-w-4xl space-y-10">
             {study.brief && (
               <Reveal delay={0.2}>
                 <div>
@@ -135,7 +193,21 @@ function CaseStudyPage() {
             <p className="text-ivory/70 leading-relaxed font-light text-lg">{study.body}</p>
           </Reveal>
         )}
-        {/* TESTIMONIAL PENDING — confirm with client before publishing */}
+        <div className="mx-auto mt-10 flex max-w-4xl flex-col items-start gap-3 sm:flex-row">
+          {!isInterceptor && (
+            <a
+              href={`https://${study.domain}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost-gold"
+            >
+              Visit the live website
+            </a>
+          )}
+          <Link to="/contact" className="btn-gold btn-gold-hover">
+            Discuss your website
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -16,15 +16,18 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-slate-muted text-[0.7rem] tracking-[0.2em] uppercase mb-2">
+      <label htmlFor={name} className="mb-2 block text-sm text-ivory/80">
         {label}
       </label>
       <input
+        id={name}
         name={name}
+        autoComplete={name === "name" ? "name" : name === "business" ? "organization" : undefined}
+        inputMode={name === "website" ? "url" : undefined}
         required={required}
         placeholder={placeholder}
         type="text"
-        className="w-full bg-[#0A1628] border border-white/10 px-4 py-3 text-ivory text-sm focus:border-gold transition-colors outline-none placeholder:text-slate-muted/50"
+        className="min-h-11 w-full bg-[#0A1628] border border-white/20 px-4 py-3 text-ivory text-base focus:border-gold transition-colors placeholder:text-slate-muted"
       />
     </div>
   );
@@ -39,7 +42,9 @@ export function ContactForm() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    if (status === "sending") return;
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     const payload = {
       name: String(fd.get("name") || ""),
       business: String(fd.get("business") || ""),
@@ -54,7 +59,7 @@ export function ContactForm() {
       const result = await submitContactForm(payload);
       if (result.ok) {
         setStatus("ok");
-        (e.target as HTMLFormElement).reset();
+        form.reset();
       } else setStatus("err");
     } catch {
       setStatus("err");
@@ -65,7 +70,7 @@ export function ContactForm() {
     <Reveal delay={0.1}>
       <form
         onSubmit={onSubmit}
-        className="bg-[#0c1a30] border border-white/8 p-8 md:p-10 space-y-5"
+        className="bg-[#0c1a30] border border-white/10 p-5 sm:p-8 md:p-10 space-y-5"
       >
         {/* honeypot - off-screen, not display:none */}
         <div
@@ -92,15 +97,16 @@ export function ContactForm() {
           name="website"
           placeholder="Leave blank if you don't have one — that's fine"
         />
-        <Field label="Phone or email — where should we send the audit?" name="contact" required />
+        <Field label="Phone or email" name="contact" required />
         <div>
-          <label className="block text-slate-muted text-[0.7rem] tracking-[0.2em] uppercase mb-2">
-            Anything specific bothering you?
+          <label htmlFor="message" className="mb-2 block text-sm text-ivory/80">
+            What would you like to improve?
           </label>
           <textarea
+            id="message"
             name="message"
             rows={4}
-            className="w-full bg-[#0A1628] border border-white/10 px-4 py-3 text-ivory text-sm focus:border-gold transition-colors outline-none resize-none"
+            className="w-full resize-y bg-[#0A1628] border border-white/20 px-4 py-3 text-ivory text-base focus:border-gold transition-colors"
           />
         </div>
         <p className="text-slate-muted text-xs leading-relaxed">
@@ -122,14 +128,22 @@ export function ContactForm() {
           {status === "sending" ? "Sending…" : "Book My Visibility Audit"}
         </button>
         {status === "ok" && (
-          <p className="text-teal text-sm">
-            Got it. We’ll be in touch about your Visibility Audit within 2 business days. If you gave us a phone
-            number, it'll arrive on WhatsApp.
+          <p role="status" className="text-teal text-sm">
+            Got it. We’ll be in touch about your Visibility Audit within 2 business days. If you
+            gave us a phone number, it'll arrive on WhatsApp.
           </p>
         )}
         {status === "err" && (
-          <p className="text-amber text-sm">
-            Something went wrong. Please try the phone or WhatsApp link.
+          <p role="alert" className="text-amber text-sm">
+            We couldn’t send your request. Please try again,{" "}
+            <a className="underline underline-offset-4" href="mailto:saud@meridiandigital.co.za">
+              email Saud
+            </a>{" "}
+            or{" "}
+            <a className="underline underline-offset-4" href="https://wa.me/27658839408">
+              message us on WhatsApp
+            </a>
+            .
           </p>
         )}
       </form>

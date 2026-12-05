@@ -19,7 +19,10 @@ export const Route = createFileRoute("/case-studies/")({
           "See how Meridian Digital builds trust, visibility and conversion paths for South African businesses — including real KZN client work.",
       },
       { property: "og:title", content: "Case Studies | Meridian Digital" },
-      { property: "og:description", content: "A look at how we build. Same route, every time." },
+      {
+        property: "og:description",
+        content: "See a Meridian website build and its Google Search Console results.",
+      },
       { property: "og:url", content: `${SITE_URL}/case-studies` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/case-studies` }],
@@ -37,12 +40,11 @@ function CaseStudiesIndex() {
           <div className="text-center mb-16">
             <div className="label-eyebrow mb-4">Case Studies</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl max-w-3xl mx-auto leading-tight">
-              A look at how we build.{" "}
-              <span className="italic text-gold-soft">Same route, every time.</span>
+              See what we built
             </h1>
           </div>
         </Reveal>
-        <div className="grid grid-cols-2 gap-4 sm:gap-8">
+        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6">
           {CASE_STUDIES.map((p, i) => (
             <div key={p.id} className="min-w-0">
               <BrowserCard p={p} i={i} />

@@ -80,7 +80,7 @@ function SeoPage() {
           <Reveal>
             <div className="label-eyebrow mb-4">SEO</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Found by the people <span className="italic text-gold-soft">already looking.</span>
+              Help customers find you on Google
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
               Every day, people in your area search for exactly what you sell. Some of them find

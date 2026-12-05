@@ -38,7 +38,7 @@ function ContactPage() {
           <div>
             <div className="label-eyebrow mb-4">Visibility Audit</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Start with a <span className="italic text-gold-soft">Visibility Audit.</span>
+              Book a Visibility Audit
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-[1.02rem] max-w-md mb-5">
               For R1,500 once-off, we check your existing site’s technical health, local search
@@ -67,8 +67,8 @@ function ContactPage() {
               <a href="tel:+27658839408" className="btn-ghost-gold">
                 065 883 9408
               </a>
-              <a href="mailto:sales@meridiandigital.co.za" className="btn-ghost-gold">
-                sales@meridiandigital.co.za
+              <a href="mailto:saud@meridiandigital.co.za" className="btn-ghost-gold">
+                Email Saud directly
               </a>
               <a
                 href="https://wa.me/27658839408"
@@ -85,7 +85,10 @@ function ContactPage() {
           <ContactForm />
           <p className="text-slate-muted text-sm mt-6 text-center">
             Prefer to talk? Call or WhatsApp{" "}
-            <a href="tel:+27658839408" className="text-gold hover:text-gold-soft transition-colors">
+            <a
+              href="https://wa.me/27658839408"
+              className="text-gold hover:text-gold-soft transition-colors"
+            >
               065 883 9408
             </a>
             .

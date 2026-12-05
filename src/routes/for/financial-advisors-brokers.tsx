@@ -71,8 +71,7 @@ function Page() {
           <Reveal>
             <div className="label-eyebrow mb-4">Financial Advisors & Brokers</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Credibility for financial brokers,{" "}
-              <span className="italic text-gold-soft">before the first call.</span>
+              Websites for financial advisers and brokers
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
               Whether you're a financial broker or a financial advisor, a prospective client

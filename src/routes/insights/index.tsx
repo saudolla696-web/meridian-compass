@@ -48,7 +48,7 @@ function InsightsIndex() {
           <div className="text-center mb-16">
             <div className="label-eyebrow mb-4">Insights</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl leading-tight">
-              Notes on getting <span className="italic text-gold-soft">found.</span>
+              Guides to websites and search
             </h1>
           </div>
         </Reveal>

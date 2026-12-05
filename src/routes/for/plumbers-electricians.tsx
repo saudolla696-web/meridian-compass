@@ -71,8 +71,7 @@ function Page() {
           <Reveal>
             <div className="label-eyebrow mb-4">Plumbers & Electricians</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Digital marketing for plumbers,{" "}
-              <span className="italic text-gold-soft">done properly.</span>
+              Websites and local search for plumbers and electricians
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
               You're PIRB-registered or DoL-registered, you show up on time, and you do the job

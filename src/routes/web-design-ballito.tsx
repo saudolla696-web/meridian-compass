@@ -64,7 +64,7 @@ function Page() {
           <Reveal>
             <div className="label-eyebrow mb-4">Ballito</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Web design for <span className="italic text-gold-soft">the North Coast.</span>
+              Web design for Ballito businesses
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
               Ballito is one of the fastest-growing towns on the KwaZulu-Natal coast — a wave of new
@@ -141,8 +141,7 @@ function Page() {
               <p className="text-ivory/70 leading-relaxed font-light">
                 Same process everywhere: discovery, build, launch, ongoing care — live in days, not
                 months. Get Online is R10,000 once-off plus R999/month Meridian Care; visibility
-                packages start at R7,500 once-off plus R3,500/month. See
-                the full breakdown on the{" "}
+                packages start at R7,500 once-off plus R3,500/month. See the full breakdown on the{" "}
                 <a
                   href="/services/web-design"
                   className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"

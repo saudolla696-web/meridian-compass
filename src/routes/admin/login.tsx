@@ -3,6 +3,12 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "../../lib/supabase";
 
 export const Route = createFileRoute("/admin/login")({
+  head: () => ({
+    meta: [
+      { title: "Admin Sign In | Meridian Digital" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   component: AdminLoginPage,
 });
 
@@ -91,7 +97,11 @@ function AdminLoginPage() {
             />
           </label>
           {status === "error" && <p className="text-sm text-red-300">{message}</p>}
-          <button className="btn-gold w-full justify-center" type="submit" disabled={status === "loading"}>
+          <button
+            className="btn-gold w-full justify-center"
+            type="submit"
+            disabled={status === "loading"}
+          >
             {status === "loading" ? "Signing in…" : "Sign in"}
           </button>
         </form>
@@ -103,7 +113,10 @@ function AdminLoginPage() {
           Forgot your password?
         </Link>
 
-        <Link to="/" className="mt-5 inline-block text-sm text-slate-muted underline underline-offset-4 hover:text-gold">
+        <Link
+          to="/"
+          className="mt-5 inline-block text-sm text-slate-muted underline underline-offset-4 hover:text-gold"
+        >
           Return to website
         </Link>
       </section>

@@ -10,11 +10,10 @@ const allowedOrigins = new Set([
 
 function corsHeaders(origin: string | null) {
   return {
-    "Access-Control-Allow-Origin": origin && allowedOrigins.has(origin)
-      ? origin
-      : "https://www.meridiandigital.co.za",
+    "Access-Control-Allow-Origin":
+      origin && allowedOrigins.has(origin) ? origin : "https://www.meridiandigital.co.za",
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-    "Vary": "Origin",
+    Vary: "Origin",
   };
 }
 
@@ -49,7 +48,10 @@ Deno.serve(async (request) => {
   const authClient = createClient(projectUrl, anonKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
-  const { data: { user }, error: userError } = await authClient.auth.getUser(token);
+  const {
+    data: { user },
+    error: userError,
+  } = await authClient.auth.getUser(token);
 
   if (userError || !user) {
     return json({ error: "Your session has expired. Please sign in again." }, 401, headers);

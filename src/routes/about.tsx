@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
-import { ORGANIZATION_ID, SITE_URL, buildBreadcrumbJsonLd } from "../lib/site-content";
+import { ORGANIZATION_ID, SITE_URL, STEPS, buildBreadcrumbJsonLd } from "../lib/site-content";
 
 /** Set to the founder headshot path once the photo is in /public. */
 const FOUNDER_PHOTO: string | null = null;
@@ -43,25 +43,6 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const STEPS = [
-  {
-    title: "Start with a R1,500 Visibility Audit",
-    body: "If you already have a website, we review its technical health, local search presence and AI visibility. If you go ahead with a monthly plan, the audit is credited toward your first month.",
-  },
-  {
-    title: "Get a plain-English plan",
-    body: "We tell you what is working, what is not, and whether the site needs rebuilding, before recommending anything.",
-  },
-  {
-    title: "Nothing goes live without your sign-off",
-    body: "You see the work before it launches and you approve it.",
-  },
-  {
-    title: "Get a monthly report",
-    body: "On monthly plans, each month you see what we did and what moved.",
-  },
-];
-
 function AboutPage() {
   return (
     <>
@@ -91,7 +72,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/5 bg-[#0c1a30]/70 px-6 py-20">
+      <section className="bg-[#0c1a30]/70 px-6 py-20">
         <div className="mx-auto max-w-3xl">
           <Reveal>
             <h2 className="font-serif text-3xl text-ivory md:text-4xl">
@@ -141,10 +122,10 @@ function AboutPage() {
                   </a>{" "}
                   ·{" "}
                   <a
-                    href="mailto:sales@meridiandigital.co.za"
+                    href="mailto:info@meridiandigital.co.za"
                     className="text-gold hover:text-gold-soft"
                   >
-                    sales@meridiandigital.co.za
+                    info@meridiandigital.co.za
                   </a>
                 </dd>
               </div>
@@ -157,14 +138,6 @@ function AboutPage() {
                   >
                     saud@meridiandigital.co.za
                   </a>
-                  . For general questions:{" "}
-                  <a
-                    href="mailto:info@meridiandigital.co.za"
-                    className="text-gold hover:text-gold-soft"
-                  >
-                    info@meridiandigital.co.za
-                  </a>
-                  .
                 </dd>
               </div>
             </dl>
@@ -172,7 +145,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/5 bg-[#0c1a30]/70 px-6 py-20">
+      <section className="bg-[#0c1a30]/70 px-6 py-20">
         <div className="mx-auto max-w-3xl">
           <Reveal>
             <h2 className="font-serif text-3xl text-ivory md:text-4xl">How we work</h2>
@@ -206,9 +179,8 @@ function AboutPage() {
                 Meridian Digital is a young agency. We would rather say so than pretend otherwise.
               </li>
               <li>
-                Interceptor Rapid Response, a PSIRA-registered security company, is a paying client
-                owned by a member of our founder&apos;s family. We show it because it is a real,
-                live build, and we disclose the relationship on{" "}
+                We have permission to show the website built for Interceptor Rapid Response, a
+                PSIRA-registered commercial security company in KwaZulu-Natal, on{" "}
                 <Link
                   to="/case-studies/$id"
                   params={{ id: "interceptor-rapid-response" }}
@@ -227,7 +199,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-white/5 bg-[#0c1a30]/70 px-6 py-20">
+      <section className="bg-[#0c1a30]/70 px-6 py-20">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
             <div className="border border-gold/30 bg-[#11203A] p-7 md:p-10">

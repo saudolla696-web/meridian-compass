@@ -315,15 +315,6 @@ main > section {
   border-color: rgba(195, 151, 80, 0.1);
 }
 
-main > section:not(:first-child)::before {
-  content: "";
-  display: block;
-  width: min(100% - 3rem, 72rem);
-  height: 1px;
-  margin: 0 auto;
-  background: linear-gradient(90deg, transparent, rgba(195, 151, 80, 0.42), transparent);
-}
-
 header {
   box-shadow: inset 0 -1px 0 rgba(195, 151, 80, 0.1);
 }
@@ -332,16 +323,6 @@ footer {
   background:
     linear-gradient(135deg, rgba(195, 151, 80, 0.05), transparent 36%),
     #08192b !important;
-}
-
-footer > div::before {
-  content: "MERIDIAN DIGITAL / STRATEGY • SEARCH • GROWTH";
-  display: block;
-  margin: 0 auto 2.5rem;
-  color: rgba(234, 213, 175, 0.72);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
 }
 
 ::selection {
@@ -372,6 +353,25 @@ footer > div::before {
     font-size: 1rem;
   }
 
+  main > section:not(:first-child) {
+    padding-block: clamp(3rem, 10vw, 4.5rem);
+  }
+
+  main h1, main h2 {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  main p {
+    text-wrap: pretty;
+  }
+
+  footer nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .compass-watermark {
     top: 73%;
     right: -7rem;
@@ -383,10 +383,6 @@ footer > div::before {
   .btn-ghost-gold {
     width: min(100%, 21rem);
     padding-inline: 1rem;
-  }
-
-  main > section:not(:first-child)::before {
-    width: calc(100% - 2.5rem);
   }
 
   .services-preview > div > div:last-of-type > div:hover {
@@ -413,5 +409,16 @@ footer > div::before {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+@keyframes content-reveal {
+  from {
+    opacity: 0.72;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

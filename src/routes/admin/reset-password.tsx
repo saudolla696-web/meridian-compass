@@ -3,6 +3,12 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "../../lib/supabase";
 
 export const Route = createFileRoute("/admin/reset-password")({
+  head: () => ({
+    meta: [
+      { title: "Reset Password | Meridian Digital" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   component: ResetPasswordPage,
 });
 
@@ -50,9 +56,13 @@ function ResetPasswordPage() {
     if (error) {
       setStatus("error");
       if (error.status === 429 || /rate limit|too many requests/i.test(error.message)) {
-        setMessage("A reset email was requested recently. Wait one minute, then use the newest reset email only.");
+        setMessage(
+          "A reset email was requested recently. Wait one minute, then use the newest reset email only.",
+        );
       } else {
-        setMessage("We could not send the reset email. Please check your connection and try again.");
+        setMessage(
+          "We could not send the reset email. Please check your connection and try again.",
+        );
       }
       return;
     }
@@ -124,7 +134,11 @@ function ResetPasswordPage() {
               />
             </label>
             {status === "error" && <p className="text-sm text-red-300">{message}</p>}
-            <button className="btn-gold w-full justify-center" type="submit" disabled={status === "loading"}>
+            <button
+              className="btn-gold w-full justify-center"
+              type="submit"
+              disabled={status === "loading"}
+            >
               {status === "loading" ? "Saving…" : "Save new password"}
             </button>
           </form>
@@ -143,13 +157,20 @@ function ResetPasswordPage() {
             </label>
             {status === "error" && <p className="text-sm text-red-300">{message}</p>}
             {status === "sent" && <p className="text-sm text-emerald-200">{message}</p>}
-            <button className="btn-gold w-full justify-center" type="submit" disabled={status === "loading"}>
+            <button
+              className="btn-gold w-full justify-center"
+              type="submit"
+              disabled={status === "loading"}
+            >
               {status === "loading" ? "Sending…" : "Send reset link"}
             </button>
           </form>
         )}
 
-        <Link to="/admin/login" className="mt-7 inline-block text-sm text-slate-muted underline underline-offset-4 hover:text-gold">
+        <Link
+          to="/admin/login"
+          className="mt-7 inline-block text-sm text-slate-muted underline underline-offset-4 hover:text-gold"
+        >
           Return to sign in
         </Link>
       </section>

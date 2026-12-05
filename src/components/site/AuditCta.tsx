@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 
 export function AuditCta({ heading = "Want to know where yours stands?" }: { heading?: string }) {
   return (
-    <section className="py-24 px-6 text-center border-t border-white/5">
+    <section className="py-24 px-6 text-center">
       <Reveal>
         <h2 className="font-serif text-ivory text-3xl md:text-4xl mb-8">{heading}</h2>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-5">

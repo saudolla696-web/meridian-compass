@@ -1,5 +1,10 @@
+import { PROOF_CONTENT } from "./proof-content";
+
 export const SITE_URL = "https://www.meridiandigital.co.za";
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const POSITIONING = "Web design, Google and AI search for KwaZulu-Natal businesses.";
+export const AUDIT_LABEL = "Book a Visibility Audit (R1,500)";
+export const AUDIT_CREDIT = "Credited toward your first month when you proceed.";
 
 export function buildBreadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
@@ -16,51 +21,39 @@ export function buildBreadcrumbJsonLd(items: { name: string; path: string }[]) {
 
 export const SERVICES = [
   {
-    bearing: "000°",
-    dir: "North",
     title: "Web Design",
-    body: "A fast, professional site that works on every phone and turns visitors into phone calls. Live in days, not months.",
+    body: "Give customers a clear idea of what you do and an easy way to enquire from their phones.",
     to: "/services/web-design",
   },
   {
-    bearing: "090°",
-    dir: "East",
     title: "SEO",
-    body: "Show up when people in your area search for what you do. Rankings you can see, explained in plain language.",
+    body: "Help people find your services when they search on Google. See what changed in plain-English reports.",
     to: "/services/seo",
   },
   {
-    bearing: "180°",
-    dir: "South",
     title: "Google Business Profile",
-    body: "The map listing that drives local calls. Set up properly, optimised, and kept active.",
+    body: "Make it easy for people on Google Maps to find your hours, location and contact details.",
     to: "/services/google-business-profile",
   },
   {
-    bearing: "270°",
-    dir: "West",
-    title: "AEO",
-    body: 'When people ask AI assistants "who\'s a good [your trade] near me," your business is the answer. We structure your site so machines can recommend you.',
+    title: "AI Search (AEO)",
+    body: "Make your services easier for AI assistants to understand when people ask about businesses like yours.",
     to: "/services/aeo",
   },
 ] as const;
 
 export const STEPS = [
   {
-    title: "Chart",
-    body: "We map your business, your customers, and your competitors before a single pixel is placed.",
+    title: "Audit",
+    body: "If you have a site, we review what works and what needs attention. Starting from scratch? We agree on what the new site needs.",
   },
   {
     title: "Build",
-    body: "Your site takes shape in days, not months — brand-matched, written with intent, built on modern infrastructure.",
+    body: "We build the site and make it easy to enquire. You review the work and approve it before launch.",
   },
   {
-    title: "Calibrate",
-    body: "SEO, AEO, Google Business Profile, and CRM are wired in, so the build doesn't sit idle the moment it's live.",
-  },
-  {
-    title: "Launch",
-    body: "You go live — and we stay on, checking the instruments every month so growth doesn't quietly stall.",
+    title: "Grow",
+    body: "On a monthly plan, we improve your visibility and explain what we did and what changed.",
   },
 ];
 
@@ -83,19 +76,19 @@ export const FAQS = [
   },
   {
     q: "What is Answer Engine Optimisation (AEO), in plain terms?",
-    a: "SEO gets you ranked in a list of links. AEO gets your business named directly when someone asks an AI assistant a question — 'best coffee shop in Pietermaritzburg,' 'Toyota dealership near Harding.' It's structuring your site and listings so the answer engines have a clear, correct answer to give, with your business as the source.",
+    a: "AEO makes your services, location and business information easier for AI assistants to understand. We structure that information clearly so it can be used when relevant. Mentions and recommendations vary by search.",
   },
   {
     q: "Do you have client case studies?",
-    a: "Yes. Ghost Portuguese Inspired in Ballito, and Interceptor Rapid Response, a paying client owned by a member of our founder's family, which we disclose on its page. We'd rather show you honest work than pad the page.",
+    a: "Yes. We have permission to show the website built for Interceptor Rapid Response, a PSIRA-registered commercial security company in KwaZulu-Natal.",
   },
   {
     q: "Do you only work with businesses in KwaZulu-Natal?",
-    a: "No — we work with businesses across South Africa. KwaZulu-Natal is home turf and where we meet clients in person, but the build process itself works the same way regardless of postcode.",
+    a: "KwaZulu-Natal is home turf and where we meet clients in person. We also build and optimise remotely for businesses elsewhere in South Africa.",
   },
   {
-    q: "I already have a website. Is there a point talking to you?",
-    a: "Usually, yes — most existing sites we review are missing Google Business Profile setup, have no AEO structure, or haven't been touched since they were built. Start with the R1,500 Visibility Audit and we’ll tell you plainly what’s working before recommending anything.",
+    q: "Can you improve my existing website?",
+    a: "Yes. The R1,500 Visibility Audit shows what is working and what needs attention. We use it to recommend targeted improvements or a rebuild, depending on what your site needs.",
   },
   {
     q: "Is there a contract on the monthly plans?",
@@ -124,41 +117,15 @@ export type CaseStudy = {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: "ghost-portuguese-inspired",
-    domain: "ghostportugueseinspired.co.za",
-    initials: "GPI",
-    name: "Ghost Portuguese Inspired",
-    meta: "Portuguese-Inspired Restaurant · Ballito, KwaZulu-Natal",
-    body: "Full website build for a SANHA-certified Halaal restaurant in Ballito — designed to bring the brand's flame-grilled food, reservation journey, and local presence together in one memorable experience.",
-    image: "/proof-ghost-portuguese-inspired.png",
-    brief:
-      "Create a premium digital home for Ghost Portuguese Inspired that reflects its Portuguese soul and Ballito heart, while making it effortless for hungry guests to explore the menu, reserve a table, and find the restaurant.",
-    whatWeBuilt:
-      "A bold, mobile-first restaurant website that leads with the food and brand story, gives guests clear paths to the menu and table enquiries, and keeps key practical details — including location, Halaal certification, and WhatsApp contact — immediately accessible.",
-    trustEngineering:
-      "SANHA-certified Halaal dining is made visible from the first screen, alongside the restaurant's Gregory Park location and direct contact route. These details give new guests the confidence to choose Ghost before they even arrive.",
-    results:
-      "The new site gives Ghost a distinctive, conversion-focused home for its Ballito audience — built to turn local discovery into menu exploration, table enquiries, and visits.",
-  },
-  {
     id: "interceptor-rapid-response",
     domain: "interceptorsecurity.co.za",
     initials: "IRR",
     name: "Interceptor Rapid Response",
     meta: "PSIRA-Registered Commercial Security · KwaZulu-Natal",
-    body: "Full site build for a commercial guarding and access-control provider — service breakdowns, coverage-area pages, and a capability statement download, live and verified at interceptorsecurity.co.za.",
-    image: "/proof-interceptor.jpg",
-    disclosureLine:
-      "A paying client, owned by a member of our founder's family. We disclose it because you should know.",
-    disclosure:
-      "Full disclosure: Interceptor Rapid Response is a paying client of Meridian Digital, and it is owned by a member of our founder's family. We show it because it is a real, live build with our name on it, and we would rather tell you about the relationship than have you discover it. Your site gets built the same way.",
-    brief:
-      "Reposition a PSIRA-registered security company toward commercial manned guarding (business parks, shopping centres, industrial multi-tenants) and give it a web presence that wins procurement-level trust.",
-    whatWeBuilt:
-      "Nine pages — home, about, coverage areas, capability statement, blog, insights, contact, plus privacy policy and terms of service — mobile-first, with WhatsApp integration pre-filled for site-assessment enquiries and a downloadable capability statement for procurement-level review.",
-    trustEngineering:
-      "PSIRA registration (number 4509059) displayed prominently across the site, a downloadable capability statement, and coverage-area detail built for corporate and business-park decision-makers — the same regulatory-trust-signal approach we bring to licensed trades: PIRB-registered plumbers, DoL-registered electricians, FSP-licensed brokers.",
-    results:
-      "The rebuilt site went live in May 2026. We'll publish traffic and enquiry numbers here as they accumulate — real figures only, the same standard we'll hold your reporting to.",
+    body: "Website built for Interceptor Rapid Response, a PSIRA-registered commercial security company in KwaZulu-Natal.",
+    image: "/proof-interceptor-desktop.png",
+    brief: "Interceptor Rapid Response did not have a website before this work.",
+    whatWeBuilt: "Website build, SEO optimisation, AEO optimisation and company email setup.",
+    results: `${PROOF_CONTENT.caseStudy.metrics.source} · ${PROOF_CONTENT.caseStudy.metrics.dateRange}: ${PROOF_CONTENT.caseStudy.metrics.items.join(" · ")}.`,
   },
 ];

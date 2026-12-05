@@ -30,7 +30,7 @@ const FAQS = [
 export const Route = createFileRoute("/services/aeo")({
   head: () => ({
     meta: [
-      { title: "AEO Agency in South Africa | Meridian Digital" },
+      { title: "AI Search Optimisation in KwaZulu-Natal | Meridian Digital" },
       {
         name: "description",
         content:
@@ -80,7 +80,7 @@ function AeoPage() {
           <Reveal>
             <div className="label-eyebrow mb-4">AEO Agency — South Africa</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Be the answer, <span className="italic text-gold-soft">not the link.</span>
+              Make your business easier to find in AI search
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
               Meridian Digital is an AEO agency based in South Africa. More people are starting

@@ -7,7 +7,6 @@ import { SITE_URL, ORGANIZATION_ID } from "../lib/site-content";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { NotFound } from "../components/site/NotFound";
-import { CompassWatermark } from "../components/site/CompassWatermark";
 
 const appleTouchIconUrl = "/apple-touch-icon.png";
 
@@ -17,18 +16,8 @@ const professionalServiceJsonLd = {
   "@id": ORGANIZATION_ID,
   name: "Meridian Digital",
   telephone: "+27658839408",
-  email: "sales@meridiandigital.co.za",
-  areaServed: [
-    "South Africa",
-    "KwaZulu-Natal",
-    "Durban",
-    "Umhlanga",
-    "Ballito",
-    "Pietermaritzburg",
-    "Pinetown",
-    "Dubai",
-    "United Arab Emirates",
-  ],
+  email: "info@meridiandigital.co.za",
+  areaServed: ["KwaZulu-Natal", "Durban", "Umhlanga", "Ballito", "Pietermaritzburg", "Pinetown"],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Durban",
@@ -51,20 +40,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#10253A" },
-      { title: "Meridian Digital — Web Design, SEO & AEO in South Africa" },
+      { title: "Meridian Digital — Web Design, SEO & AI Search in KwaZulu-Natal" },
       {
         name: "description",
-        content:
-          "Custom websites, SEO and AI search visibility packages for South African businesses.",
+        content: "Websites, SEO and AI search visibility for KwaZulu-Natal businesses.",
       },
       {
         property: "og:title",
-        content: "Meridian Digital — Web Design, SEO & AEO in South Africa",
+        content: "Meridian Digital — Web Design, SEO & AI Search in KwaZulu-Natal",
       },
       {
         property: "og:description",
-        content:
-          "Websites, SEO, Google visibility and AI search packages for South African businesses.",
+        content: "Websites, SEO, Google visibility and AI search for KwaZulu-Natal businesses.",
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_ZA" },
@@ -76,7 +63,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "Meridian Digital" },
       {
         name: "twitter:description",
-        content: "Web design, SEO & AEO for South African businesses.",
+        content: "Web design, SEO & AEO for KwaZulu-Natal businesses.",
       },
       { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
     ],
@@ -126,7 +113,6 @@ function RootComponent() {
       >
         Skip to content
       </a>
-      <CompassWatermark />
       <Nav />
       <main id="main">
         <Outlet />

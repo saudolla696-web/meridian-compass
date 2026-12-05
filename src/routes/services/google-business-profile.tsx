@@ -80,7 +80,7 @@ function GbpPage() {
           <Reveal>
             <div className="label-eyebrow mb-4">Google Business Profile</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              The map listing that <span className="italic text-gold-soft">drives calls.</span>
+              Help local customers find you on Google Maps
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
               When someone searches "plumber near me" or "attorney in Pietermaritzburg," the first

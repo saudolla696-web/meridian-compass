@@ -44,17 +44,40 @@ function PricingPage() {
           <Reveal>
             <div className="label-eyebrow mb-5">Packages & Pricing</div>
             <h1 className="font-serif text-4xl leading-tight text-ivory md:text-6xl">
-              Invest in being <span className="italic text-gold-soft">found and chosen.</span>
+              Website and search packages
             </h1>
             <p className="mx-auto mt-7 max-w-2xl text-base font-light leading-relaxed text-ivory/70 md:text-[1.05rem]">
-              Pick the starting point that matches your business today. Every package is built around
-              clear work, clear reporting and a direct line to the people doing it.
+              Compare once-off builds, monthly plans and the Visibility Audit. Each package shows
+              the price and what’s included.
             </p>
+            <nav
+              aria-label="Choose a pricing section"
+              className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-gold-soft"
+            >
+              <a
+                href="#website-packages"
+                className="inline-flex min-h-11 items-center underline underline-offset-4"
+              >
+                New website
+              </a>
+              <a
+                href="#existing-website"
+                className="inline-flex min-h-11 items-center underline underline-offset-4"
+              >
+                Improve an existing site
+              </a>
+              <a
+                href="#online-stores"
+                className="inline-flex min-h-11 items-center underline underline-offset-4"
+              >
+                Online store
+              </a>
+            </nav>
           </Reveal>
         </div>
       </section>
 
-      <section className="px-6 py-20">
+      <section id="online-stores" className="scroll-mt-24 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <div className="text-center">
@@ -104,15 +127,18 @@ function PricingPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/5 bg-[#0c1a30]/70 px-6 py-20">
+      <section id="website-packages" className="scroll-mt-24 bg-[#0c1a30]/70 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <div className="text-center">
               <div className="label-eyebrow mb-4">Website + Visibility</div>
-              <h2 className="font-serif text-3xl text-ivory md:text-4xl">Start with the right foundation.</h2>
+              <h2 className="font-serif text-3xl text-ivory md:text-4xl">
+                Start with the right foundation.
+              </h2>
               <p className="mx-auto mt-4 max-w-2xl font-light leading-relaxed text-ivory/65">
-                For a new website or one that needs replacing. Every tier includes a custom build;
-                the difference is the visibility support that follows launch.
+                For a new website or one that needs replacing. Get Online includes monthly website
+                care. Get Found and Get Chosen have a lower upfront build fee and a higher monthly
+                fee for ongoing search work.
               </p>
             </div>
           </Reveal>
@@ -123,10 +149,18 @@ function PricingPage() {
               </Reveal>
             ))}
           </div>
+          <div className="mt-8 text-center">
+            <a
+              href="mailto:saud@meridiandigital.co.za?subject=New%20website%20enquiry"
+              className="btn-gold btn-gold-hover"
+            >
+              Discuss a new website
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="px-6 py-20">
+      <section id="existing-website" className="scroll-mt-24 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <div className="border border-gold/30 bg-[#11203A] p-7 text-center md:p-10">
@@ -149,7 +183,9 @@ function PricingPage() {
           <Reveal>
             <div className="text-center">
               <div className="label-eyebrow mb-4">SEO + AI Visibility</div>
-              <h2 className="font-serif text-3xl text-ivory md:text-4xl">Grow what you already have.</h2>
+              <h2 className="font-serif text-3xl text-ivory md:text-4xl">
+                Grow what you already have.
+              </h2>
               <p className="mx-auto mt-4 max-w-2xl font-light leading-relaxed text-ivory/65">
                 For existing sites that need to show up more consistently in Google, Maps and AI
                 search results.

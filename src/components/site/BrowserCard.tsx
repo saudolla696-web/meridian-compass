@@ -24,7 +24,7 @@ export function BrowserCard({ p, i }: { p: CaseStudy; i: number }) {
               <img
                 src={p.image}
                 alt={`${p.name} website screenshot`}
-                className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                className="absolute inset-0 w-full h-full object-cover object-top motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-[1.035]"
                 loading="lazy"
               />
             ) : (
