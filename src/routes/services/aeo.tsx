@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
 import { AuditCta } from "../../components/site/AuditCta";
 import { FaqAccordion, buildFaqJsonLd } from "../../components/site/FaqAccordion";
@@ -6,12 +6,16 @@ import { SITE_URL, ORGANIZATION_ID, buildBreadcrumbJsonLd } from "../../lib/site
 
 const FAQS = [
   {
+    q: "What does the Visibility Audit check for AI search?",
+    a: "The R1,500 Visibility Audit checks technical health, local search and AI visibility on your existing site. We review whether key pages and answers can be crawled, whether business details agree and what can be observed in search checks. The audit is credited toward your first month when you proceed.",
+  },
+  {
     q: "What is Answer Engine Optimisation (AEO), in plain terms?",
-    a: "SEO gets you ranked in a list of links. AEO gets your business named directly when someone asks an AI assistant a question — 'best coffee shop in Pietermaritzburg,' 'Toyota dealership near Harding.' It's structuring your site and listings so the answer engines have a clear, correct answer to give, with your business as the source.",
+    a: "AEO makes your services, coverage and evidence easier for AI-assisted search to understand. It builds on sound SEO. Each search system decides what it shows or cites.",
   },
   {
     q: "Why does it matter if my content is 'server-rendered'?",
-    a: "AI assistants and search crawlers generally read the HTML a server sends them the first time, before any JavaScript runs. If your key content only appears after a script loads it into the page, a lot of these systems never see it at all — they see a blank shell. This site is built specifically so every page's real content is present on the very first response.",
+    a: "Server-rendered HTML includes important content in the first response. Crawlers that read HTML can see service descriptions, links and FAQs without waiting for JavaScript.",
   },
   {
     q: "What is structured data / schema markup, and why does it help?",
@@ -22,24 +26,24 @@ const FAQS = [
     a: "No — they work together. Good AEO structure (clean HTML, clear answers, schema markup) tends to help traditional SEO too, and a technically solid SEO foundation is what makes AEO possible in the first place. We don't treat them as separate budgets.",
   },
   {
-    q: "Can you actually prove this site does what you're describing?",
-    a: "Yes — this is the working example. Every FAQ answer on this site is present in the raw HTML before any JavaScript runs, and the FAQ and business schema are both server-rendered, not injected after the page loads. Ask an AI assistant about Meridian Digital and you're testing the exact approach we build for you.",
+    q: "How do you check whether the work is helping?",
+    a: "We check that your key pages can be crawled, then log dated search and citation checks. Where data is available, we report search clicks, referral traffic and enquiries separately.",
   },
 ];
 
 export const Route = createFileRoute("/services/aeo")({
   head: () => ({
     meta: [
-      { title: "AI Search Optimisation in KwaZulu-Natal | Meridian Digital" },
+      { title: "AI Search Optimisation (AEO) for SA Businesses | Meridian Digital" },
       {
         name: "description",
         content:
-          "Help ChatGPT and Google AI understand and recommend your business. Practical Answer Engine Optimisation for South African companies.",
+          "AI search optimisation for KZN businesses. Make your services, coverage and evidence clear to search systems and learn how to measure visibility.",
       },
       { property: "og:title", content: "AEO | Meridian Digital" },
       {
         property: "og:description",
-        content: "We structure your site so AI assistants can find and recommend you.",
+        content: "Clear site content and structured data for AI-assisted search.",
       },
       { property: "og:url", content: `${SITE_URL}/services/aeo` },
     ],
@@ -53,7 +57,8 @@ export const Route = createFileRoute("/services/aeo")({
           serviceType: "Answer Engine Optimisation",
           provider: { "@id": ORGANIZATION_ID },
           areaServed: ["South Africa", "Durban", "Pietermaritzburg"],
-          description: "We structure sites so AI assistants can find and recommend the business.",
+          description:
+            "Answer Engine Optimisation for clear, crawlable service content and accurate structured data.",
         }),
       },
       { type: "application/ld+json", children: JSON.stringify(buildFaqJsonLd(FAQS)) },
@@ -83,11 +88,10 @@ function AeoPage() {
               Make your business easier to find in AI search
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              Meridian Digital is an AEO agency based in South Africa. More people are starting
-              their search for a business by asking an AI assistant directly, instead of scrolling a
-              page of links. "Who's a good electrician near me," "which security company covers
-              Durban business parks" — the assistant picks one or two answers and names them. AEO is
-              the work of making sure your business is one of the names it gives.
+              Answer Engine Optimisation helps search systems understand what you offer, where you
+              work and what supports your claims. We start with clear service pages, direct answers
+              to customer questions and crawlable content. AI search tools choose when to cite a
+              source.
             </p>
           </Reveal>
 
@@ -97,13 +101,9 @@ function AeoPage() {
                 Why served HTML matters
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Many websites build their content with JavaScript that runs after the page loads —
-                fine for a human with a modern browser, invisible to a lot of crawlers and AI
-                systems that read the very first response from the server and don't wait around for
-                scripts to finish. If your FAQ answers, service descriptions, or key details only
-                appear after that script runs, a meaningful slice of the systems trying to recommend
-                you never see them at all. Every page on this site is built so its real content is
-                already there in that first response — no JavaScript required to read it.
+                We check the first HTML response for the page's headings, services, links and FAQs.
+                That content is available to crawlers that read HTML, even if they skip JavaScript.
+                We also check where indexing or crawler settings could prevent discovery.
               </p>
             </div>
           </Reveal>
@@ -126,15 +126,12 @@ function AeoPage() {
 
           <Reveal delay={0.2}>
             <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                This site is the working example
-              </h2>
+              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">What we measure</h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                We don't just describe AEO — every page here demonstrates it. The FAQ answers on
-                this site are present in the raw HTML before any script runs. This page's business
-                schema and FAQ schema are rendered server-side, not injected after the fact. If you
-                want proof this works rather than a sales pitch about it, ask an AI assistant about
-                Meridian Digital and see what comes back.
+                We test repeatable questions about a service or location and record the date,
+                wording and any citation. We check referrals where the source is available. A
+                citation, a visit and an enquiry are different measures and can change
+                independently.
               </p>
             </div>
           </Reveal>
@@ -152,7 +149,36 @@ function AeoPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#060D18]">
+      <Reveal>
+        <div className="mx-auto max-w-3xl space-y-4 px-6 pt-12 text-base leading-relaxed text-ivory/75">
+          <p>
+            See how clear service descriptions and FAQs make a page easier to understand.{" "}
+            <Link
+              to="/insights/$slug"
+              params={{ slug: "what-is-aeo-and-why-it-matters-for-local-businesses" }}
+              className="text-gold-soft underline underline-offset-4"
+            >
+              Read the guide to AI search optimisation
+            </Link>
+            .
+          </p>
+          <p>
+            <Link
+              to="/case-studies/$id"
+              params={{ id: "interceptor-rapid-response" }}
+              className="text-gold-soft underline underline-offset-4"
+            >
+              See how we built clear service and coverage information into Interceptor’s website
+            </Link>
+            .
+          </p>
+          <Link to="/pricing" className="btn-ghost-gold">
+            Compare packages
+          </Link>
+        </div>
+      </Reveal>
+
+      <section className="mt-12 py-24 px-6 bg-[#060D18]">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">

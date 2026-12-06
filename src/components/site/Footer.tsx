@@ -3,15 +3,16 @@ import { Link } from "@tanstack/react-router";
 const logoMarkUrl = "/logo-mark.png";
 
 const linkClass =
-  "block text-sm leading-relaxed text-slate-muted transition-colors hover:text-gold-soft";
-const headingClass = "mb-5 text-sm font-semibold uppercase tracking-[0.12em] text-ivory";
+  "flex min-h-11 items-center text-sm leading-relaxed text-slate-muted transition-colors hover:text-gold-soft lg:block lg:min-h-0";
+const headingClass =
+  "mb-1 font-sans text-sm font-semibold uppercase tracking-[0.1em] text-ivory lg:mb-5";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-[#060D18] px-6 py-16 md:py-20">
+    <footer className="border-t border-white/5 bg-[#060D18] px-4 py-12 sm:px-6 lg:py-20">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-x-8 gap-y-12 md:grid-cols-[1.55fr_1fr_1fr_1fr_1fr] md:gap-y-0 lg:gap-x-12">
-          <div className="max-w-sm">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-7 lg:grid-cols-[1.55fr_1fr_1fr_1fr_1fr] lg:gap-x-8 xl:gap-x-12">
+          <div className="col-span-2 max-w-sm lg:col-span-1">
             <Link
               to="/"
               className="inline-flex items-center gap-2.5"
@@ -23,11 +24,11 @@ export function Footer() {
                 Digital
               </span>
             </Link>
-            <p className="mt-7 text-base font-light leading-relaxed text-slate-muted">
+            <p className="mt-4 text-base leading-relaxed text-slate-muted lg:mt-7">
               Websites, Google visibility and AI search for KwaZulu-Natal businesses that need to be
               found and chosen.
             </p>
-            <div className="mt-6 space-y-2">
+            <div className="mt-3 lg:mt-6 lg:space-y-2">
               <a href="mailto:info@meridiandigital.co.za" className={linkClass}>
                 info@meridiandigital.co.za
               </a>
@@ -47,7 +48,7 @@ export function Footer() {
 
           <nav aria-label="Services">
             <h2 className={headingClass}>Services</h2>
-            <div className="space-y-3">
+            <div className="lg:space-y-3">
               <Link to="/services/web-design" className={linkClass}>
                 Web Design
               </Link>
@@ -65,7 +66,7 @@ export function Footer() {
 
           <nav aria-label="Explore">
             <h2 className={headingClass}>Explore</h2>
-            <div className="space-y-3">
+            <div className="lg:space-y-3">
               <Link to="/about" className={linkClass}>
                 About
               </Link>
@@ -83,7 +84,7 @@ export function Footer() {
 
           <nav aria-label="Resources">
             <h2 className={headingClass}>Resources</h2>
-            <div className="space-y-3">
+            <div className="lg:space-y-3">
               <Link to="/insights" className={linkClass}>
                 Insights
               </Link>
@@ -98,7 +99,7 @@ export function Footer() {
 
           <nav aria-label="Service areas">
             <h2 className={headingClass}>Areas</h2>
-            <div className="space-y-3">
+            <div className="lg:space-y-3">
               <Link to="/web-design-durban" className={linkClass}>
                 Durban
               </Link>
@@ -118,7 +119,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-5 border-t border-white/10 pt-6 text-xs leading-relaxed text-slate-muted md:flex-row md:items-center md:justify-between">
+        <div className="mt-9 flex flex-col gap-2 border-t border-white/10 pt-6 text-sm leading-relaxed text-slate-muted lg:mt-14 lg:flex-row lg:items-center lg:justify-between lg:text-xs">
           <p>
             © 2026 Meridian Digital. Operated by Saud Zeyn Olla. Durban, KwaZulu-Natal, South
             Africa.
@@ -128,7 +129,7 @@ export function Footer() {
               href="https://www.linkedin.com/company/meridian-digital-holdings/"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-gold-soft"
+              className={linkClass}
             >
               LinkedIn
             </a>
@@ -136,11 +137,14 @@ export function Footer() {
               href="https://www.instagram.com/meridian_digital_/"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-gold-soft"
+              className={linkClass}
             >
               Instagram
             </a>
-            <Link to="/contact" className="text-gold transition-colors hover:text-gold-soft">
+            <Link
+              to="/contact"
+              className="flex min-h-11 items-center text-gold-soft transition-colors hover:text-ivory lg:min-h-0"
+            >
               Book a Visibility Audit
             </Link>
           </div>

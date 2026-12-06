@@ -140,13 +140,14 @@ function WebDesignPage() {
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">What's included</h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                A mobile-first design that actually looks and works properly on a phone, not just a
-                shrunk-down desktop layout. Clear calls to action so visitors know what to do next —
-                call, WhatsApp, or enquire. Fast load times, because a slow site loses visitors
-                before they ever read your copy. Brand-true design that looks like your business,
-                not a template with your logo dropped in. And the technical groundwork — structured
-                data, a sitemap, mobile responsiveness — that search engines and AI assistants both
-                need to find and recommend you.
+                We agree on the pages, services and enquiry options before we build. The site
+                includes a design tailored to your business, mobile layouts, contact actions and
+                search foundations such as a sitemap and relevant structured data.
+              </p>
+              <p className="mt-4 text-ivory/70 leading-relaxed font-light">
+                You review the site before launch. At handover we confirm how to request changes and
+                what hosting, maintenance and support your package covers. We agree any additional
+                work with you before it starts.
               </p>
             </div>
           </Reveal>
@@ -208,7 +209,43 @@ function WebDesignPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#060D18]">
+      <Reveal>
+        <div className="mx-auto max-w-3xl space-y-4 px-6 pt-12 text-base leading-relaxed text-ivory/75">
+          <p>
+            Use the guide to plan your homepage message, proof and contact options.{" "}
+            <Link
+              to="/insights/$slug"
+              params={{ slug: "what-makes-a-small-business-website-convert" }}
+              className="text-gold-soft underline underline-offset-4"
+            >
+              See what helps a small-business website turn visits into enquiries
+            </Link>
+            .
+          </p>
+          <p>
+            <Link
+              to="/web-design-pietermaritzburg"
+              className="text-gold-soft underline underline-offset-4"
+            >
+              Explore web design for Pietermaritzburg businesses
+            </Link>{" "}
+            or{" "}
+            <Link
+              to="/case-studies/$id"
+              params={{ id: "interceptor-rapid-response" }}
+              className="text-gold-soft underline underline-offset-4"
+            >
+              see the Interceptor website
+            </Link>
+            .
+          </p>
+          <Link to="/pricing" className="btn-ghost-gold">
+            Compare packages
+          </Link>
+        </div>
+      </Reveal>
+
+      <section className="mt-12 py-24 px-6 bg-[#060D18]">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">

@@ -14,13 +14,15 @@ export const Route = createFileRoute("/case-studies/$id")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
-    const title = `${loaderData.name} — Case Study | Meridian Digital`;
+    const title = `${loaderData.name} Website Case Study | Meridian Digital`;
+    const description =
+      "How Meridian Digital built Interceptor Rapid Response’s first website, set up company email and prepared the site for Google and AI search.";
     return {
       meta: [
         { title },
-        { name: "description", content: loaderData.body },
+        { name: "description", content: description },
         { property: "og:title", content: title },
-        { property: "og:description", content: loaderData.body },
+        { property: "og:description", content: description },
         { property: "og:url", content: `${SITE_URL}/case-studies/${loaderData.id}` },
         ...(loaderData.image
           ? [{ property: "og:image", content: `${SITE_URL}${loaderData.image}` }]
@@ -56,6 +58,13 @@ function CaseStudyPage() {
             <div className="label-eyebrow mb-4">Case Study</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-3">{study.name}</h1>
             <p className="text-slate-muted text-sm tracking-wide">{study.meta}</p>
+            {isInterceptor && (
+              <p className="mt-4 max-w-2xl leading-relaxed text-ivory/75">
+                We built the Durban commercial security company’s first website so businesses across
+                KwaZulu-Natal could check its guarding and site coverage and request a site
+                assessment.
+              </p>
+            )}
           </div>
         </Reveal>
         {isInterceptor ? (
@@ -100,6 +109,8 @@ function CaseStudyPage() {
             >
               <img
                 src={homepage.src}
+                srcSet={`${homepage.smallSrc} ${homepage.smallWidth}w, ${homepage.src} ${homepage.width}w`}
+                sizes="(min-width: 1200px) 1152px, calc(100vw - 2rem)"
                 width={homepage.width}
                 height={homepage.height}
                 alt="Full desktop capture of the Interceptor homepage, from its navigation and hero through services, coverage, site assessment and footer."
@@ -156,7 +167,7 @@ function CaseStudyPage() {
             {study.brief && (
               <Reveal delay={0.2}>
                 <div>
-                  <h2 className="font-serif text-ivory text-xl mb-2">The brief</h2>
+                  <h2 className="font-serif text-ivory text-xl mb-2">Before the build</h2>
                   <p className="text-ivory/70 leading-relaxed font-light">{study.brief}</p>
                 </div>
               </Reveal>
@@ -184,6 +195,13 @@ function CaseStudyPage() {
                 <div>
                   <h2 className="font-serif text-ivory text-xl mb-2">Results</h2>
                   <p className="text-ivory/70 leading-relaxed font-light">{study.results}</p>
+                  {isInterceptor && (
+                    <p className="mt-3 text-sm leading-relaxed text-ivory/75">
+                      These figures describe visibility and clicks in Google web search during the
+                      supplied three-month report. The separate 17 July snapshot is a single day.
+                      Enquiry counts and AI citations were outside this report.
+                    </p>
+                  )}
                 </div>
               </Reveal>
             )}
@@ -207,6 +225,11 @@ function CaseStudyPage() {
           <Link to="/contact" className="btn-gold btn-gold-hover">
             Discuss your website
           </Link>
+          {isInterceptor && (
+            <Link to="/web-design-pietermaritzburg" className="btn-ghost-gold">
+              Web design for Pietermaritzburg businesses
+            </Link>
+          )}
         </div>
       </div>
     </section>

@@ -81,10 +81,12 @@ export function Nav() {
             </Link>
           </nav>
           <button
+            type="button"
             aria-label="Toggle menu"
             aria-expanded={open}
+            aria-controls={open ? "site-menu" : undefined}
             onClick={() => setOpen((o) => !o)}
-            className="text-ivory p-3 -mr-1 relative z-[60]"
+            className="relative z-[60] -mr-1 grid min-h-11 min-w-11 place-content-center p-2 text-ivory"
           >
             <div
               className="w-6 h-[2px] bg-ivory mb-1.5"
@@ -127,18 +129,22 @@ export function Nav() {
               transition={{ duration: reduce ? 0 : 0.24, ease: "easeOut" }}
               className="fixed inset-x-0 top-[68px] z-[56] max-h-[calc(100dvh-68px)] overflow-x-hidden overflow-y-auto overscroll-contain border-t border-white/5 bg-[#060D18] shadow-2xl xl:inset-x-auto xl:right-6 xl:w-[23rem] xl:border xl:border-white/10"
             >
-              <nav className="px-6 py-4 flex flex-col">
+              <nav
+                id="site-menu"
+                aria-label="Site menu"
+                className="flex flex-col px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6"
+              >
                 {NAV_LINKS.map((l) => (
                   <Link
                     key={l.label}
                     to={l.to}
                     onClick={() => setOpen(false)}
-                    className="text-ivory/90 text-base tracking-wide py-3.5 border-b border-white/5 active:bg-white/5 transition-colors"
+                    className="flex min-h-12 items-center border-b border-white/10 py-2.5 text-base font-medium text-ivory transition-colors active:bg-white/5"
                   >
                     {l.label}
                   </Link>
                 ))}
-                <div className="text-slate-muted/50 text-[0.65rem] uppercase tracking-[0.2em] pt-4 pb-1">
+                <div className="pt-5 pb-1 text-xs font-semibold tracking-[0.12em] text-slate-muted uppercase">
                   Service Areas
                 </div>
                 {SERVICE_AREA_LINKS.map((l) => (
@@ -146,16 +152,16 @@ export function Nav() {
                     key={l.label}
                     to={l.to}
                     onClick={() => setOpen(false)}
-                    className="text-ivory/70 text-sm tracking-wide py-2.5 border-b border-white/5 active:bg-white/5 transition-colors"
+                    className="flex min-h-11 items-center border-b border-white/10 py-2.5 text-base text-ivory/85 transition-colors active:bg-white/5"
                   >
                     {l.label}
                   </Link>
                 ))}
-                <div className="mt-4 border-t border-white/10 pt-3">
+                <div className="mt-3">
                   <Link
                     to="/admin/login"
                     onClick={() => setOpen(false)}
-                    className="inline-flex items-center gap-2 text-ivory/65 hover:text-gold text-sm tracking-wide transition-colors"
+                    className="inline-flex min-h-11 items-center gap-2 text-base text-ivory/85 transition-colors hover:text-gold-soft"
                   >
                     <span aria-hidden="true">↗</span>
                     Admin sign in

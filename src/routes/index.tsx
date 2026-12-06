@@ -1,15 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { FaqAccordion, buildFaqJsonLd } from "../components/site/FaqAccordion";
-import {
-  AUDIT_CREDIT,
-  AUDIT_LABEL,
-  FAQS,
-  POSITIONING,
-  SERVICES,
-  SITE_URL,
-  STEPS,
-} from "../lib/site-content";
+import { AUDIT_CREDIT, AUDIT_LABEL, FAQS, HOME_URL, SERVICES, STEPS } from "../lib/site-content";
 import { PROOF_CONTENT } from "../lib/proof-content";
 
 const HOME_FAQ_QUESTIONS = [
@@ -35,9 +27,9 @@ export const Route = createFileRoute("/")({
         content:
           "Websites that get found on Google and AI search, and turn visitors into enquiries, for KwaZulu-Natal businesses.",
       },
-      { property: "og:url", content: SITE_URL },
+      { property: "og:url", content: HOME_URL },
     ],
-    links: [{ rel: "canonical", href: SITE_URL }],
+    links: [{ rel: "canonical", href: HOME_URL }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(buildFaqJsonLd(HOME_FAQS)) }],
   }),
   component: HomePage,
@@ -50,10 +42,11 @@ function Hero() {
       <div className="relative mx-auto max-w-5xl text-center">
         <div className="label-eyebrow mb-6">Meridian Digital · Durban, KwaZulu-Natal</div>
         <h1 className="mx-auto max-w-3xl text-balance font-serif text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.12] text-ivory">
-          A website that gets found and gets you enquiries.
+          Web design and search visibility for KwaZulu-Natal businesses
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-ivory/80 md:text-lg">
-          {POSITIONING}
+          We build websites and improve how customers find you on Google, Maps and AI search. Based
+          in Durban, with remote delivery available.
         </p>
         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link to="/pricing" hash="website-packages" className="btn-gold btn-gold-hover">
@@ -73,6 +66,15 @@ function Hero() {
         </div>
         <p className="mt-5 text-sm text-ivory/75">{AUDIT_CREDIT}</p>
         <p className="mt-2 text-sm text-slate-muted">Run by Saud Zeyn Olla · Durban, KZN</p>
+        {PROOF_CONTENT.caseStudy.permissionConfirmed && (
+          <Link
+            to="/case-studies/$id"
+            params={{ id: "interceptor-rapid-response" }}
+            className="mt-2 inline-flex min-h-11 items-center text-sm text-gold-soft underline underline-offset-4"
+          >
+            See the website built for Interceptor Rapid Response
+          </Link>
+        )}
       </div>
     </section>
   );
@@ -87,10 +89,13 @@ function Proof() {
         <Reveal className="order-2 md:order-first">
           <div className="mx-auto max-w-[20rem] overflow-hidden border border-gold/25 bg-[#060D18] p-2">
             <img
-              src={proof.screenshot}
+              src={proof.screenshot.src}
+              width={proof.screenshot.width}
+              height={proof.screenshot.height}
               alt="Mobile website built for Interceptor Rapid Response"
               className="h-auto w-full"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </Reveal>

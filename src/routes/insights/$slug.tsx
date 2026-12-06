@@ -2,7 +2,12 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
 import { AuditCta } from "../../components/site/AuditCta";
 import { INSIGHTS } from "../../lib/insights-content";
-import { SITE_URL, ORGANIZATION_ID, buildBreadcrumbJsonLd } from "../../lib/site-content";
+import {
+  SITE_URL,
+  ORGANIZATION_ID,
+  FOUNDER_ID,
+  buildBreadcrumbJsonLd,
+} from "../../lib/site-content";
 
 export const Route = createFileRoute("/insights/$slug")({
   loader: ({ params }) => {
@@ -20,8 +25,8 @@ export const Route = createFileRoute("/insights/$slug")({
       headline: loaderData.title,
       description: loaderData.excerpt,
       datePublished: loaderData.date,
-      dateModified: loaderData.date,
-      author: { "@type": "Person", name: "Saud Zeyn Olla" },
+      dateModified: loaderData.updatedOn,
+      author: { "@type": "Person", "@id": FOUNDER_ID, name: "Saud Zeyn Olla", url: FOUNDER_ID },
       publisher: { "@id": ORGANIZATION_ID },
       mainEntityOfPage: url,
       url,
@@ -56,6 +61,7 @@ export const Route = createFileRoute("/insights/$slug")({
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-ZA", {
+    timeZone: "Africa/Johannesburg",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -78,6 +84,18 @@ function InsightPost() {
               <h1 className="font-serif text-ivory text-4xl md:text-5xl leading-tight">
                 {post.title}
               </h1>
+              <p className="mt-4 text-sm leading-relaxed text-ivory/75">
+                By{" "}
+                <Link
+                  to="/about"
+                  hash="saud-zeyn-olla"
+                  className="text-gold-soft underline underline-offset-4"
+                >
+                  Saud Zeyn Olla
+                </Link>
+                , founder of Meridian Digital. Updated{" "}
+                <time dateTime={post.updatedOn}>{formatDate(post.updatedOn)}</time>.
+              </p>
             </div>
           </Reveal>
 
@@ -87,6 +105,35 @@ function InsightPost() {
                 <p className="text-ivory/70 leading-relaxed font-light text-lg">{paragraph}</p>
               </Reveal>
             ))}
+            <h2 className="font-serif text-2xl text-ivory">A practical example</h2>
+            <p className="text-lg font-light leading-relaxed text-ivory/75">
+              {post.example}
+              {post.exampleLink && (
+                <>
+                  {" "}
+                  <a
+                    href={post.exampleLink.href}
+                    className="text-gold-soft underline underline-offset-4"
+                  >
+                    {post.exampleLink.label}
+                  </a>
+                  .
+                </>
+              )}
+            </p>
+            <p className="text-ivory/75">
+              <Link to={post.serviceTo} className="text-gold-soft underline underline-offset-4">
+                {post.serviceLabel}
+              </Link>
+              .
+            </p>
+            <p className="text-sm text-ivory/75">
+              Further reading{" "}
+              <a href={post.source.href} className="text-gold-soft underline underline-offset-4">
+                {post.source.label}
+              </a>
+              .
+            </p>
           </div>
 
           <Reveal delay={0.1}>

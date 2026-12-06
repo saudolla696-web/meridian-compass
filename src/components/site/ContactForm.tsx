@@ -16,7 +16,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={name} className="mb-2 block text-sm text-ivory/80">
+      <label htmlFor={name} className="mb-2 block text-base font-medium text-ivory/90">
         {label}
       </label>
       <input
@@ -99,7 +99,7 @@ export function ContactForm() {
         />
         <Field label="Phone or email" name="contact" required />
         <div>
-          <label htmlFor="message" className="mb-2 block text-sm text-ivory/80">
+          <label htmlFor="message" className="mb-2 block text-base font-medium text-ivory/90">
             What would you like to improve?
           </label>
           <textarea
@@ -109,7 +109,7 @@ export function ContactForm() {
             className="w-full resize-y bg-[#0A1628] border border-white/20 px-4 py-3 text-ivory text-base focus:border-gold transition-colors"
           />
         </div>
-        <p className="text-slate-muted text-xs leading-relaxed">
+        <p className="text-sm leading-relaxed text-slate-muted">
           By submitting this form you agree that Meridian Digital may use your details to reply to
           your enquiry. See our{" "}
           <Link

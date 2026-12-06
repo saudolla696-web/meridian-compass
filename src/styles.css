@@ -11,7 +11,7 @@
   --color-teal: #7e9db2;
   --color-amber: #c39750;
   --color-ivory: #f7f1e7;
-  --color-slate-muted: #aeb9c4;
+  --color-slate-muted: #bdc8d2;
   --font-serif: "Cormorant Garamond", serif;
   --font-sans: "Raleway", sans-serif;
 }
@@ -41,7 +41,7 @@
   h3,
   h4 {
     font-family: "Cormorant Garamond", serif;
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: -0.018em;
   }
   :focus-visible {
@@ -54,10 +54,10 @@
 @utility label-eyebrow {
   font-family: "Raleway", sans-serif;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: #c39750;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ead5af;
 }
 
 @utility btn-gold {
@@ -94,7 +94,7 @@
   justify-content: center;
   padding: 0.8rem 1.55rem;
   background: transparent;
-  color: #c39750;
+  color: #ead5af;
   border: 1px solid #c39750;
   font-family: "Raleway", sans-serif;
   font-weight: 500;
@@ -298,6 +298,20 @@ footer {
   z-index: 1;
 }
 
+:where(main, footer) .font-light {
+  font-weight: 400;
+}
+
+:where(main, footer)
+  :is(
+    [class~="text-ivory/60"],
+    [class~="text-ivory/65"],
+    [class~="text-ivory/70"],
+    [class~="text-ivory/75"]
+  ) {
+  color: color-mix(in srgb, var(--color-ivory) 86%, transparent);
+}
+
 .services-preview > div > div:last-of-type > div {
   transition:
     border-color 0.45s ease,
@@ -349,16 +363,27 @@ footer {
 }
 
 @media (max-width: 40rem) {
-  body {
-    font-size: 1rem;
+  main > section {
+    padding-inline: clamp(1rem, 5vw, 1.5rem);
+  }
+
+  main > section:first-child {
+    padding-top: 6.5rem;
   }
 
   main > section:not(:first-child) {
     padding-block: clamp(3rem, 10vw, 4.5rem);
   }
 
-  main h1, main h2 {
+  main h1,
+  main h2 {
     text-wrap: balance;
+  }
+
+  main h1,
+  main h2,
+  main p,
+  footer a {
     overflow-wrap: anywhere;
   }
 
@@ -366,10 +391,9 @@ footer {
     text-wrap: pretty;
   }
 
-  footer nav a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
+  main :is(p, ul, ol).text-sm {
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   .compass-watermark {
@@ -383,6 +407,7 @@ footer {
   .btn-ghost-gold {
     width: min(100%, 21rem);
     padding-inline: 1rem;
+    text-align: center;
   }
 
   .services-preview > div > div:last-of-type > div:hover {

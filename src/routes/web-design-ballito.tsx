@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { AuditCta } from "../components/site/AuditCta";
 import { FaqAccordion, buildFaqJsonLd } from "../components/site/FaqAccordion";
@@ -66,13 +66,20 @@ function Page() {
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
               Web design for Ballito businesses
             </h1>
-            <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              Ballito is one of the fastest-growing towns on the KwaZulu-Natal coast — a wave of new
-              residents relocating from Durban and further afield, a strong holiday and second-home
-              market, and a local economy that's expanded well beyond its beach-town origins. A
-              business here is often competing for customers who are new to the area and actively
-              searching for who to trust.
+            <p className="text-ivory/75 leading-relaxed text-lg">
+              We build websites for Ballito businesses that serve residents and visitors. A
+              restaurant site can put the current menu, holiday hours, directions and booking link
+              within reach on a phone. A home services site can spell out coverage, availability and
+              how to get a quote.
             </p>
+            <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row">
+              <Link to="/pricing" hash="website-packages" className="btn-gold btn-gold-hover">
+                Compare website packages
+              </Link>
+              <Link to="/services/web-design" className="btn-ghost-gold">
+                See what a website includes
+              </Link>
+            </div>
           </Reveal>
 
           <Reveal delay={0.1}>

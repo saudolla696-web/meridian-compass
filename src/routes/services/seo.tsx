@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
 import { AuditCta } from "../../components/site/AuditCta";
 import { FaqAccordion, buildFaqJsonLd } from "../../components/site/FaqAccordion";
@@ -7,7 +7,7 @@ import { SITE_URL, ORGANIZATION_ID, buildBreadcrumbJsonLd } from "../../lib/site
 const FAQS = [
   {
     q: "How long until we see results?",
-    a: "Honestly — months, not weeks. SEO is not instant, and anyone who promises page-one rankings in days is either exaggerating or doing something Google will eventually penalise. Most local businesses see meaningful movement within two to four months, with steady improvement after that as the work compounds.",
+    a: "We establish a baseline first. Search engines can take weeks or months to revisit pages and show measurable changes. The starting point, competition and demand all affect that timing.",
   },
   {
     q: "What does the monthly reporting actually look like?",
@@ -30,7 +30,7 @@ const FAQS = [
 export const Route = createFileRoute("/services/seo")({
   head: () => ({
     meta: [
-      { title: "SEO Services in KZN That Bring Local Leads | Meridian Digital" },
+      { title: "Local SEO Services in KwaZulu-Natal | Meridian Digital" },
       {
         name: "description",
         content:
@@ -83,10 +83,9 @@ function SeoPage() {
               Help customers find you on Google
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              Every day, people in your area search for exactly what you sell. Some of them find
-              you. Most of them find whoever ranks first — regardless of who actually does better
-              work. SEO is the difference between being the answer to that search and being
-              invisible to it.
+              We help KwaZulu-Natal businesses improve the pages people find when searching for a
+              service locally. We start with what Google can crawl and what customers can find, then
+              prioritise fixes that make it easier to enquire.
             </p>
           </Reveal>
 
@@ -96,12 +95,9 @@ function SeoPage() {
                 What local SEO actually means
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                "SEO" gets used as a catch-all term, but for a local business it comes down to a
-                handful of concrete things: does Google understand what you do and where you do it,
-                does your site load fast and work on mobile, does your content actually answer the
-                questions people are searching, and is your Google Business Profile set up properly.
-                Get those right and rankings follow. Skip them and no amount of "SEO magic" will
-                make up the difference.
+                We check which pages Google can index, how services and locations are described, and
+                whether your Google Business Profile and website agree. We then improve the pages
+                that answer real searches and make it easy to call, message or submit an enquiry.
               </p>
             </div>
           </Reveal>
@@ -112,12 +108,9 @@ function SeoPage() {
                 A realistic timeline
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                We'll say this plainly because most agencies won't: SEO takes months, not weeks. The
-                technical fixes happen fast, but search engines take time to re-crawl, re-index, and
-                trust a site's new signals. Most local businesses start seeing measurable movement
-                within two to four months, with the gains compounding from there. Anyone promising
-                page-one rankings in days is either exaggerating the claim or using tactics that put
-                your site at risk of a penalty later.
+                The first phase establishes a Search Console baseline and fixes crawl and indexing
+                issues. We then review how key pages perform as Google revisits them. We report on
+                changes over comparable periods and account for seasonal demand and small samples.
               </p>
             </div>
           </Reveal>
@@ -128,10 +121,9 @@ function SeoPage() {
                 Reporting you can actually read
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Every month you get a plain-language update: which searches you're showing up for,
-                whether your position is moving up or down, and what we changed that month and why.
-                No jargon-filled dashboard exports you have to decode yourself — if a number moved,
-                we tell you what it means for your business.
+                Each monthly update shows the searches and landing pages gaining visibility,
+                relevant changes in impressions and clicks, the work completed and the next
+                priority. Where tracking is available, we report enquiries separately from traffic.
               </p>
             </div>
           </Reveal>
@@ -142,13 +134,9 @@ function SeoPage() {
                 What we usually find on an existing site
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Most existing small business sites we audit have never had proper technical SEO work
-                done at all — no meaningful title tags, duplicate or missing meta descriptions,
-                images with no alt text, and a sitemap that's either missing or years out of date.
-                None of that is unusual, and none of it takes long to fix properly. What takes
-                longer is the content and structural work that follows: making sure the site
-                actually answers the specific questions your customers are searching, rather than
-                describing your business in the abstract terms owners tend to use about themselves.
+                A visibility audit checks for practical issues such as missing titles, duplicate
+                pages, weak internal links and an incomplete sitemap. It also checks whether
+                customers can find a relevant service page and take the next step on a phone.
               </p>
             </div>
           </Reveal>
@@ -158,16 +146,51 @@ function SeoPage() {
               <h2 className="font-serif text-ivory text-xl mb-3">How it's priced</h2>
               <p className="text-ivory/70 leading-relaxed font-light">
                 Existing sites begin with a R1,500 Visibility Audit, credited toward the first month
-                if you proceed. SEO Essentials is R3,500/month with Google Business Profile
-                management and local optimisation. SEO + AI Growth is R6,500/month, adding AI
-                visibility, local map ranking and lead tracking.
+                if you proceed. SEO Essentials is R3,500/month with{" "}
+                <Link
+                  to="/services/google-business-profile"
+                  className="text-gold-soft underline underline-offset-4"
+                >
+                  Google Business Profile management
+                </Link>{" "}
+                and local optimisation. SEO + AI Growth is R6,500/month, adding AI visibility, local
+                map ranking and lead tracking.
               </p>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#060D18]">
+      <Reveal>
+        <div className="mx-auto max-w-3xl space-y-4 px-6 pt-12 text-base leading-relaxed text-ivory/75">
+          <p>
+            Start with practical checks for your service pages, profile and search visibility.{" "}
+            <Link
+              to="/insights/$slug"
+              params={{ slug: "local-seo-checklist-kzn-businesses" }}
+              className="text-gold-soft underline underline-offset-4"
+            >
+              Use the KwaZulu-Natal local SEO checklist
+            </Link>
+            .
+          </p>
+          <p>
+            <Link
+              to="/case-studies/$id"
+              params={{ id: "interceptor-rapid-response" }}
+              className="text-gold-soft underline underline-offset-4"
+            >
+              See Interceptor’s website Search Console figures and reporting period
+            </Link>
+            .
+          </p>
+          <Link to="/pricing" className="btn-ghost-gold">
+            Compare packages
+          </Link>
+        </div>
+      </Reveal>
+
+      <section className="mt-12 py-24 px-6 bg-[#060D18]">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">

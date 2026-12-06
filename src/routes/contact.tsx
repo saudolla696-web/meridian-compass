@@ -33,7 +33,7 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   return (
     <section className="py-28 px-6">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-24">
         <Reveal>
           <div>
             <div className="label-eyebrow mb-4">Visibility Audit</div>
@@ -63,7 +63,7 @@ function ContactPage() {
               </a>
               .
             </p>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-7 grid gap-2 sm:flex sm:flex-wrap sm:gap-3 lg:mt-10">
               <a href="tel:+27658839408" className="btn-ghost-gold">
                 065 883 9408
               </a>

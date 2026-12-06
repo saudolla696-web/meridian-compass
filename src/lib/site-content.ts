@@ -1,7 +1,9 @@
 import { PROOF_CONTENT } from "./proof-content";
 
 export const SITE_URL = "https://www.meridiandigital.co.za";
+export const HOME_URL = `${SITE_URL}/`;
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const FOUNDER_ID = `${SITE_URL}/about#saud-zeyn-olla`;
 export const POSITIONING = "Web design, Google and AI search for KwaZulu-Natal businesses.";
 export const AUDIT_LABEL = "Book a Visibility Audit (R1,500)";
 export const AUDIT_CREDIT = "Credited toward your first month when you proceed.";
@@ -65,6 +67,7 @@ export const FAQS = [
   {
     q: "What is the Visibility Audit?",
     a: "It is a R1,500 once-off review for businesses with an existing website. We check technical health, local search presence and AI visibility before recommending a monthly plan. If you proceed, the fee is credited toward your first month.",
+    link: { href: "/contact", label: "Book a Visibility Audit" },
   },
   {
     q: "Do you guarantee Google rankings?",
@@ -73,14 +76,20 @@ export const FAQS = [
   {
     q: "Do you build online stores?",
     a: "Yes. Starter shops start at R14,000 once-off and growth shops at R28,000, with optional monthly care from R1,800. The full breakdown is in the online stores section of our pricing page.",
+    link: { href: "/pricing#online-stores", label: "Compare online store packages" },
   },
   {
     q: "What is Answer Engine Optimisation (AEO), in plain terms?",
     a: "AEO makes your services, location and business information easier for AI assistants to understand. We structure that information clearly so it can be used when relevant. Mentions and recommendations vary by search.",
+    link: { href: "/services/aeo", label: "See our AI search optimisation service" },
   },
   {
     q: "Do you have client case studies?",
     a: "Yes. We have permission to show the website built for Interceptor Rapid Response, a PSIRA-registered commercial security company in KwaZulu-Natal.",
+    link: {
+      href: "/case-studies/interceptor-rapid-response",
+      label: "Read the Interceptor case study",
+    },
   },
   {
     q: "Do you only work with businesses in KwaZulu-Natal?",
@@ -89,6 +98,7 @@ export const FAQS = [
   {
     q: "Can you improve my existing website?",
     a: "Yes. The R1,500 Visibility Audit shows what is working and what needs attention. We use it to recommend targeted improvements or a rebuild, depending on what your site needs.",
+    link: { href: "/contact", label: "Request a website review" },
   },
   {
     q: "Is there a contract on the monthly plans?",

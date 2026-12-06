@@ -74,12 +74,10 @@ function Page() {
               Websites and local search for plumbers and electricians
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              You're PIRB-registered or DoL-registered, you show up on time, and you do the job
-              properly. What you need is digital marketing for plumbers that actually gets you found
-              — starting with a website for plumbers in South Africa that works as hard as you do.
-              None of that licensing or reliability matters if the person searching "emergency
-              plumber near me" at 11pm can't find you, or finds you but can't tell you're actually
-              licensed before they call someone else instead.
+              We build websites for established plumbing and electrical businesses in KwaZulu-Natal.
+              Customers can check what you do, where you work and whether you take urgent call-outs
+              before they call. For planned jobs, a quote form can ask for the suburb, job type and
+              timing so your team has enough information to respond.
             </p>
           </Reveal>
 

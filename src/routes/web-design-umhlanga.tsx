@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { AuditCta } from "../components/site/AuditCta";
 import { FaqAccordion, buildFaqJsonLd } from "../components/site/FaqAccordion";
@@ -66,13 +66,19 @@ function Page() {
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
               Web design for Umhlanga businesses
             </h1>
-            <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              Umhlanga has grown from a seaside suburb into one of Durban's most competitive
-              business addresses — corporate offices moving up the coast from the CBD, a retail and
-              hospitality scene built around Gateway and the beachfront, and a customer base that
-              expects a polished, professional web presence to match. A site that looks like an
-              afterthought stands out here for the wrong reasons.
+            <p className="text-ivory/75 leading-relaxed text-lg">
+              We build websites for Umhlanga businesses that rely on consultations, appointments or
+              bookings. A professional practice can explain what to bring to a first appointment. A
+              hotel or restaurant can make directions and reservations easy to find on a phone.
             </p>
+            <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row">
+              <Link to="/pricing" hash="website-packages" className="btn-gold btn-gold-hover">
+                Compare website packages
+              </Link>
+              <Link to="/services/web-design" className="btn-ghost-gold">
+                See what a website includes
+              </Link>
+            </div>
           </Reveal>
 
           <Reveal delay={0.1}>

@@ -14,6 +14,13 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Pricing", path: "/pricing" },
 ]);
 
+const pricingSections = [
+  { href: "#online-stores", label: "Online store" },
+  { href: "#website-packages", label: "New website" },
+  { href: "#existing-website", label: "Improve an existing site" },
+  { href: "#seo-aeo", label: "SEO & AEO" },
+] as const;
+
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
@@ -52,26 +59,18 @@ function PricingPage() {
             </p>
             <nav
               aria-label="Choose a pricing section"
-              className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-gold-soft"
+              className="mx-auto mt-7 grid gap-2 sm:grid-cols-2 md:grid-cols-4"
             >
-              <a
-                href="#website-packages"
-                className="inline-flex min-h-11 items-center underline underline-offset-4"
-              >
-                New website
-              </a>
-              <a
-                href="#existing-website"
-                className="inline-flex min-h-11 items-center underline underline-offset-4"
-              >
-                Improve an existing site
-              </a>
-              <a
-                href="#online-stores"
-                className="inline-flex min-h-11 items-center underline underline-offset-4"
-              >
-                Online store
-              </a>
+              {pricingSections.map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="flex min-h-12 items-center justify-between gap-3 border border-gold/35 bg-navy-deep/35 px-4 py-3 text-left text-base font-semibold text-gold-soft transition-colors hover:border-gold hover:bg-navy-deep/70 sm:text-sm"
+                >
+                  {label}
+                  <span aria-hidden="true">↓</span>
+                </a>
+              ))}
             </nav>
           </Reveal>
         </div>
@@ -91,7 +90,7 @@ function PricingPage() {
               </p>
             </div>
           </Reveal>
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 md:mt-12 md:gap-5 lg:grid-cols-3">
             {ECOMMERCE_BUILDS.map((pkg, index) => (
               <Reveal key={pkg.name} delay={index * 0.08}>
                 <PricingPackageCard pkg={pkg} />
@@ -110,7 +109,7 @@ function PricingPage() {
               </p>
             </div>
           </Reveal>
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 md:mt-10 md:gap-5 lg:grid-cols-3">
             {ECOMMERCE_CARE.map((pkg, index) => (
               <Reveal key={pkg.name} delay={index * 0.08}>
                 <PricingPackageCard pkg={pkg} />
@@ -118,7 +117,7 @@ function PricingPage() {
             ))}
           </div>
           <Reveal delay={0.1}>
-            <p className="mx-auto mt-8 max-w-3xl text-center text-xs font-light leading-relaxed text-slate-muted">
+            <p className="mx-auto mt-8 max-w-3xl text-sm leading-relaxed text-slate-muted sm:text-center">
               Extra work beyond the included hours is R550 an hour, quoted before we start. Unused
               hours do not roll over. Platform subscriptions, payment gateway fees, domain renewals
               and premium plugin licences are paid by you directly to the provider.
@@ -142,7 +141,7 @@ function PricingPage() {
               </p>
             </div>
           </Reveal>
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 md:mt-12 md:gap-5 lg:grid-cols-3">
             {WEBSITE_PACKAGES.map((pkg, index) => (
               <Reveal key={pkg.name} delay={index * 0.08}>
                 <PricingPackageCard pkg={pkg} />
@@ -163,7 +162,7 @@ function PricingPage() {
       <section id="existing-website" className="scroll-mt-24 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <div className="border border-gold/30 bg-[#11203A] p-7 text-center md:p-10">
+            <div className="border border-gold/30 bg-[#11203A] p-5 text-center sm:p-7 md:p-10">
               <div className="label-eyebrow mb-3">Existing Website?</div>
               <h2 className="font-serif text-3xl text-ivory">Visibility Audit — R1,500 once-off</h2>
               <p className="mx-auto mt-4 max-w-2xl font-light leading-relaxed text-ivory/70">
@@ -178,11 +177,11 @@ function PricingPage() {
         </div>
       </section>
 
-      <section className="bg-[#0c1a30]/70 px-6 py-20">
+      <section id="seo-aeo" className="scroll-mt-24 bg-[#0c1a30]/70 px-6 py-20">
         <div className="mx-auto max-w-4xl">
           <Reveal>
             <div className="text-center">
-              <div className="label-eyebrow mb-4">SEO + AI Visibility</div>
+              <div className="label-eyebrow mb-4">SEO &amp; AEO</div>
               <h2 className="font-serif text-3xl text-ivory md:text-4xl">
                 Grow what you already have.
               </h2>

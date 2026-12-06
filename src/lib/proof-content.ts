@@ -17,9 +17,11 @@ export const PROOF_CONTENT = {
     description: "PSIRA-registered commercial security company in KwaZulu-Natal.",
     before: "Interceptor Rapid Response did not have a website before this work.",
     work: ["Website build", "SEO optimisation", "AEO optimisation", "Company email setup"],
-    screenshot: "/proof-interceptor-mobile.png",
+    screenshot: { src: "/proof-interceptor-mobile-640.jpg", width: 640, height: 1210 },
     fullPageScreenshot: {
       src: "/proof-interceptor-homepage.jpg",
+      smallSrc: "/proof-interceptor-homepage-780.jpg",
+      smallWidth: 780,
       width: 1269,
       height: 5848,
     },

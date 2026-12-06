@@ -50,7 +50,10 @@ function AboutPage() {
         <div className="mx-auto max-w-3xl">
           <Reveal>
             <div className="label-eyebrow mb-5">About</div>
-            <h1 className="font-serif text-4xl leading-tight text-ivory md:text-6xl">
+            <h1
+              id="saud-zeyn-olla"
+              className="scroll-mt-28 font-serif text-4xl leading-tight text-ivory md:text-6xl"
+            >
               Who runs <span className="italic text-gold-soft">Meridian Digital</span>
             </h1>
             <div className={FOUNDER_PHOTO ? "mt-8 flex flex-col gap-8 md:flex-row" : "mt-8"}>

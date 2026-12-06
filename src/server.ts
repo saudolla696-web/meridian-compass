@@ -40,9 +40,29 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      const isPreview =
+        /^(localhost|127\.0\.0\.1|\[::1\])$/.test(url.hostname) ||
+        url.hostname.endsWith(".vercel.app");
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const result = await normalizeCatastrophicSsrResponse(response);
+      const location = result.headers.get("location");
+      const canonicalPath = url.pathname.replace(/\/+$/, "");
+      const isSlashRedirect =
+        result.status === 307 &&
+        (request.method === "GET" || request.method === "HEAD") &&
+        canonicalPath !== "" &&
+        canonicalPath !== url.pathname &&
+        location === `${canonicalPath}${url.search}`;
+      if (!isPreview && !isSlashRedirect) return result;
+      const headers = new Headers(result.headers);
+      if (isPreview) headers.set("X-Robots-Tag", "noindex");
+      return new Response(result.body, {
+        status: isSlashRedirect ? 308 : result.status,
+        statusText: isSlashRedirect ? "Permanent Redirect" : result.statusText,
+        headers,
+      });
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

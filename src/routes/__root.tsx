@@ -3,7 +3,7 @@ import { Outlet, createRootRouteWithContext, HeadContent, Scripts } from "@tanst
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { SITE_URL, ORGANIZATION_ID } from "../lib/site-content";
+import { SITE_URL, HOME_URL, FOUNDER_ID, ORGANIZATION_ID } from "../lib/site-content";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { NotFound } from "../components/site/NotFound";
@@ -24,14 +24,20 @@ const professionalServiceJsonLd = {
     addressRegion: "KwaZulu-Natal",
     addressCountry: "ZA",
   },
-  founder: { "@type": "Person", name: "Saud Zeyn Olla", jobTitle: "Founder" },
+  founder: {
+    "@type": "Person",
+    "@id": FOUNDER_ID,
+    name: "Saud Zeyn Olla",
+    jobTitle: "Founder",
+    url: `${SITE_URL}/about`,
+  },
   image: `${SITE_URL}/logo-lockup.png`,
   logo: `${SITE_URL}/logo-mark.png`,
   sameAs: [
     "https://www.linkedin.com/company/meridian-digital-holdings/",
     "https://www.instagram.com/meridian_digital_/",
   ],
-  url: SITE_URL,
+  url: HOME_URL,
 };
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -55,7 +61,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_ZA" },
-      { property: "og:url", content: SITE_URL },
+      { property: "og:url", content: HOME_URL },
       { property: "og:image", content: `${SITE_URL}/og-image.png` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },

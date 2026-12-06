@@ -283,17 +283,17 @@ function Page() {
                 Our track record, stated plainly
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Our published{" "}
+                See the{" "}
                 <Link
-                  to="/case-studies"
+                  to="/case-studies/$id"
+                  params={{ id: "interceptor-rapid-response" }}
                   className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
                 >
-                  case studies
+                  Interceptor Rapid Response case study
                 </Link>{" "}
-                include a website built for Interceptor Rapid Response, a PSIRA-registered
-                commercial security company in KwaZulu-Natal. We do not have a UAE case study to
-                show you yet, and we will not pretend otherwise. What we hold ourselves to is the
-                same standard everywhere: real figures only, reported openly.
+                for a commercial security company in KwaZulu-Natal, South Africa. It shows how we
+                organised its services, coverage and site assessment enquiry. Dubai projects are
+                delivered remotely from South Africa.
               </p>
             </div>
           </Reveal>

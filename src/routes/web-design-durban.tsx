@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { AuditCta } from "../components/site/AuditCta";
 import { FaqAccordion, buildFaqJsonLd } from "../components/site/FaqAccordion";
@@ -66,12 +66,26 @@ function Page() {
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
               Web design for <span className="italic text-gold-soft">greater Durban.</span>
             </h1>
-            <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              Durban is KwaZulu-Natal's biggest, busiest market — which means more customers
-              searching, but also more competitors showing up in the same results. A website that
-              merely exists isn't enough here. It has to load fast, work properly on a phone, and be
-              specific about where in the metro you actually operate.
+            <p className="text-ivory/75 leading-relaxed text-lg">
+              We build websites for Durban businesses that need to show where they work and make
+              quote requests easy. A commercial team might need separate pages for guarding and
+              access control, a clear coverage area and one site assessment form.
             </p>
+            <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row">
+              <Link to="/pricing" hash="website-packages" className="btn-gold btn-gold-hover">
+                Compare website packages
+              </Link>
+              <Link to="/services/web-design" className="btn-ghost-gold">
+                See what a website includes
+              </Link>
+            </div>
+            <Link
+              to="/case-studies/$id"
+              params={{ id: "interceptor-rapid-response" }}
+              className="mt-4 inline-flex min-h-11 items-center text-gold-soft underline underline-offset-4"
+            >
+              See the website we built for Durban’s Interceptor Rapid Response
+            </Link>
           </Reveal>
 
           <Reveal delay={0.1}>

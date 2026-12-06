@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
 import { AuditCta } from "../../components/site/AuditCta";
 import { FaqAccordion, buildFaqJsonLd } from "../../components/site/FaqAccordion";
@@ -11,7 +11,7 @@ const FAQS = [
   },
   {
     q: "How do reviews affect ranking?",
-    a: "Review count, rating, and how recently you responded all factor into the local map ranking, alongside how relevant and complete your profile is. A profile with five recent, replied-to reviews often outperforms one with fifty ignored ones.",
+    a: "Google says review count and positive ratings can help local ranking. Relevance, distance and prominence also play a role. Thoughtful replies help customers see how you handle feedback.",
   },
   {
     q: "What's the difference between setup and ongoing management?",
@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: "Can you help if my listing was suspended or flagged?",
-    a: "Often, yes — most suspensions come down to inconsistent business information across the web or a policy issue with the listing itself. We'll tell you plainly what's wrong before promising a fix.",
+    a: "We can review your profile and the notice Google sent, help correct policy issues and explain the appeal options. Google decides whether to reinstate a listing.",
   },
   {
     q: "Do you handle review responses for me?",
@@ -83,24 +83,21 @@ function GbpPage() {
               Help local customers find you on Google Maps
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              When someone searches "plumber near me" or "attorney in Pietermaritzburg," the first
-              thing they see isn't a list of websites — it's the map pack: three businesses with a
-              star rating, a photo, and a phone number. If you're not in it, or your listing is thin
-              and outdated, you're invisible at exactly the moment someone's ready to call.
+              Your Google Business Profile gives local customers a place to check hours, services,
+              reviews and contact details in Search and Maps. We help eligible KwaZulu-Natal
+              businesses set up accurate profiles and keep them current.
             </p>
           </Reveal>
 
           <Reveal delay={0.1}>
             <div className="mt-16">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Why the map pack matters more than most websites
+                How Maps and your website work together
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                For local searches — "near me," a suburb name, a town name — Google increasingly
-                shows the map pack above the regular organic results. People trust it because it
-                shows real signals at a glance: rating, review count, hours, distance. A business
-                with a properly optimised profile can out-rank a competitor with a far more
-                expensive website, simply because the profile is complete, accurate, and active.
+                Your profile answers quick questions about location, availability and how to reach
+                you. Your website can explain the job, share examples and take an enquiry. Accurate
+                details across both help customers move from a local search to a decision.
               </p>
             </div>
           </Reveal>
@@ -129,14 +126,12 @@ function GbpPage() {
           <Reveal delay={0.2}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                A review strategy that doesn't feel fake
+                A straightforward review process
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Reviews aren't just social proof — they're a ranking signal, and how you respond
-                matters as much as the star rating itself. We help set up a simple, honest way to
-                ask happy customers for a review at the right moment, and we write considered,
-                specific responses to the reviews you get — good and bad — instead of a generic
-                copy-pasted line that makes it obvious nobody's reading them.
+                We help set up a consistent way to invite genuine customers to leave honest
+                feedback. We respond to positive and critical reviews with the same care. This gives
+                prospects a clearer picture of the work and how you handle concerns.
               </p>
             </div>
           </Reveal>
@@ -147,11 +142,10 @@ function GbpPage() {
                 The most common mistakes we see
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Wrong or outdated business categories, service areas that don't match where the
-                business actually operates, hours that haven't been updated since a public holiday
-                two years ago, and photos that are either missing or years old. Individually each
-                one looks minor. Together they tell Google — and the customer looking at the listing
-                — that nobody's actively managing it, which quietly costs both ranking and trust.
+                We check your primary category, service areas, holiday hours, working phone number
+                and website link. Each should reflect how your business operates today. For a
+                service-area business, we check whether the address should be hidden under Google's
+                guidelines.
               </p>
             </div>
           </Reveal>
@@ -169,7 +163,33 @@ function GbpPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#060D18]">
+      <Reveal>
+        <div className="mx-auto max-w-3xl space-y-4 px-6 pt-12 text-base leading-relaxed text-ivory/75">
+          <p>
+            Use the guide to review categories, hours and contact details before updating your
+            listing.{" "}
+            <Link
+              to="/insights/$slug"
+              params={{ slug: "how-google-business-profile-drives-local-calls" }}
+              className="text-gold-soft underline underline-offset-4"
+            >
+              Read the Google Business Profile guide
+            </Link>
+            .
+          </p>
+          <p>
+            <Link to="/services/seo" className="text-gold-soft underline underline-offset-4">
+              See how profile management fits into local SEO
+            </Link>
+            .
+          </p>
+          <Link to="/pricing" className="btn-ghost-gold">
+            Compare packages
+          </Link>
+        </div>
+      </Reveal>
+
+      <section className="mt-12 py-24 px-6 bg-[#060D18]">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">

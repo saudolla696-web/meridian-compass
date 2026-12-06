@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { AuditCta } from "../components/site/AuditCta";
 import { FaqAccordion, buildFaqJsonLd } from "../components/site/FaqAccordion";
@@ -66,13 +66,19 @@ function Page() {
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
               Web design for Pinetown businesses
             </h1>
-            <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              Pinetown has been one of KwaZulu-Natal's key industrial and manufacturing hubs for
-              decades, and that history still shapes the business mix today — trades, light
-              manufacturing, and owner-run SMEs alongside its retail and residential areas. It's a
-              market where being found for a practical, specific search matters more than looking
-              impressive in the abstract.
+            <p className="text-ivory/75 leading-relaxed text-lg">
+              We build websites for Pinetown trades, manufacturers and suppliers that need better
+              quote requests. Clear service specifications, coverage and a form that captures the
+              size or type of job help customers send the right information the first time.
             </p>
+            <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row">
+              <Link to="/pricing" hash="website-packages" className="btn-gold btn-gold-hover">
+                Compare website packages
+              </Link>
+              <Link to="/services/web-design" className="btn-ghost-gold">
+                See what a website includes
+              </Link>
+            </div>
           </Reveal>
 
           <Reveal delay={0.1}>
