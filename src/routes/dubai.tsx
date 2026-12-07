@@ -5,20 +5,12 @@ import { PricingPackageCard } from "../components/site/PricingPackageCard";
 import { Reveal } from "../components/site/Reveal";
 import { WebsiteShowcase } from "../components/site/WebsiteShowcase";
 import { DUBAI_PACKAGES, DUBAI_VISIBILITY_PACKAGE } from "../lib/pricing";
-import { PROOF_CONTENT } from "../lib/proof-content";
+import { GHOST_HOMEPAGE, PROOF_CONTENT } from "../lib/proof-content";
 import { SITE_URL, buildBreadcrumbJsonLd } from "../lib/site-content";
 
 const WHATSAPP_URL =
   "https://wa.me/27658839408?text=" +
   encodeURIComponent("Hi Saud, I'm a business in Dubai and I'd like to talk about a website.");
-
-const ghostHomepage = {
-  src: "/proof-ghost-homepage.jpg",
-  smallSrc: "/proof-ghost-homepage-780.jpg",
-  smallWidth: 780,
-  width: 1280,
-  height: 4248,
-};
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Home", path: "/" },
@@ -170,7 +162,7 @@ function DubaiPage() {
                 title="Ghost Portuguese Inspired"
                 description="Restaurant in Ballito, South Africa. Scroll inside to see the full homepage."
                 websiteUrl="https://www.ghostportugueseinspired.co.za/"
-                screenshot={ghostHomepage}
+                screenshot={GHOST_HOMEPAGE}
                 alt="Full Ghost homepage capture, including menu links, the restaurant story, location, reservations and footer."
                 loading="lazy"
               />

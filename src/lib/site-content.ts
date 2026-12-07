@@ -1,4 +1,4 @@
-import { PROOF_CONTENT } from "./proof-content";
+import { GHOST_HOMEPAGE, PROOF_CONTENT, type WebsiteScreenshot } from "./proof-content";
 
 export const SITE_URL = "https://www.meridiandigital.co.za";
 export const HOME_URL = `${SITE_URL}/`;
@@ -114,6 +114,13 @@ export type CaseStudy = {
   meta: string;
   body: string;
   image?: string;
+  showcase: {
+    id: string;
+    title: string;
+    description: string;
+    screenshot: WebsiteScreenshot;
+    alt: string;
+  };
   /** One-line affiliation disclosure shown on the case-studies index card. */
   disclosureLine?: string;
   /** Full-page structured content. If present, the case-study page renders
@@ -134,8 +141,35 @@ export const CASE_STUDIES: CaseStudy[] = [
     meta: "PSIRA-Registered Commercial Security · KwaZulu-Natal",
     body: "Website built for Interceptor Rapid Response, a PSIRA-registered commercial security company in KwaZulu-Natal.",
     image: "/proof-interceptor-desktop.png",
+    showcase: {
+      id: "interceptor-showcase",
+      title: "Interceptor website showcase",
+      description: "Scroll inside to see the full homepage. Phone numbers are redacted.",
+      screenshot: PROOF_CONTENT.caseStudy.fullPageScreenshot,
+      alt: "Full desktop capture of the Interceptor homepage, from its navigation and hero through services, coverage, site assessment and footer.",
+    },
     brief: "Interceptor Rapid Response did not have a website before this work.",
     whatWeBuilt: "Website build, SEO optimisation, AEO optimisation and company email setup.",
     results: `${PROOF_CONTENT.caseStudy.metrics.source} · ${PROOF_CONTENT.caseStudy.metrics.dateRange}: ${PROOF_CONTENT.caseStudy.metrics.items.join(" · ")}.`,
+  },
+  {
+    id: "ghost-portuguese-inspired",
+    domain: "ghostportugueseinspired.co.za",
+    initials: "GPI",
+    name: "Ghost Portuguese Inspired",
+    meta: "Portuguese-Inspired Restaurant · Ballito, KwaZulu-Natal",
+    body: "A website for Ghost Portuguese Inspired in Ballito, with menu links, table enquiries, directions and WhatsApp contact.",
+    image: "/proof-ghost-desktop.jpg",
+    showcase: {
+      id: "ghost-showcase",
+      title: "Ghost website showcase",
+      description: "Scroll inside to see the full homepage.",
+      screenshot: GHOST_HOMEPAGE,
+      alt: "Full desktop capture of the Ghost homepage, from its navigation and menu links through the restaurant story, location, reservations and footer.",
+    },
+    brief:
+      "Give diners a clear way to browse the menu, find the restaurant in Ballito and enquire about a table.",
+    whatWeBuilt:
+      "A mobile-friendly restaurant website with prominent menu and reservation links, the restaurant’s story, opening hours, directions and a direct WhatsApp enquiry option.",
   },
 ];

@@ -1,4 +1,5 @@
 import { cn } from "../../lib/utils";
+import type { WebsiteScreenshot } from "../../lib/proof-content";
 
 type WebsiteShowcaseProps = {
   id: string;
@@ -6,13 +7,7 @@ type WebsiteShowcaseProps = {
   headingAs?: "h2" | "h3";
   description: string;
   websiteUrl: string;
-  screenshot: {
-    src: string;
-    smallSrc: string;
-    smallWidth: number;
-    width: number;
-    height: number;
-  };
+  screenshot: WebsiteScreenshot;
   alt: string;
   loading?: "eager" | "lazy";
   className?: string;

@@ -1,6 +1,22 @@
+export type WebsiteScreenshot = {
+  src: string;
+  smallSrc: string;
+  smallWidth: number;
+  width: number;
+  height: number;
+};
+
 /**
  * Publish only verified evidence. `null` means the related UI must remain hidden.
  */
+export const GHOST_HOMEPAGE = {
+  src: "/proof-ghost-homepage.jpg",
+  smallSrc: "/proof-ghost-homepage-780.jpg",
+  smallWidth: 780,
+  width: 1280,
+  height: 4248,
+} as const;
+
 export const PROOF_CONTENT = {
   founder: {
     name: "Saud Zeyn Olla",

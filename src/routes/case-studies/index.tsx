@@ -21,7 +21,8 @@ export const Route = createFileRoute("/case-studies/")({
       { property: "og:title", content: "Case Studies | Meridian Digital" },
       {
         property: "og:description",
-        content: "See a Meridian website build and its Google Search Console results.",
+        content:
+          "Explore Meridian Digital’s website builds for Interceptor Rapid Response and Ghost Portuguese Inspired.",
       },
       { property: "og:url", content: `${SITE_URL}/case-studies` },
     ],
