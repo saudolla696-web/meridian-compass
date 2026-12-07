@@ -1,12 +1,27 @@
-import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
 import { PROOF_CONTENT } from "../../lib/proof-content";
-import { CASE_STUDIES, SITE_URL, buildBreadcrumbJsonLd } from "../../lib/site-content";
+import {
+  CASE_STUDIES,
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  type CaseStudy,
+} from "../../lib/site-content";
+
+const ghostCaseStudy: CaseStudy = {
+  id: "ghost-portuguese-inspired",
+  domain: "ghostportugueseinspired.co.za",
+  initials: "GPI",
+  name: "Ghost Portuguese Inspired",
+  meta: "Portuguese-Inspired Restaurant · Ballito, KwaZulu-Natal",
+  body: "Restaurant website built for Ghost Portuguese Inspired in Ballito, with the menu, table enquiries, location and WhatsApp contact on the first screen.",
+  image: "/proof-ghost-portuguese-inspired.png",
+};
 
 export const Route = createFileRoute("/case-studies/$id")({
   loader: ({ params }) => {
-    if (params.id === "ghost-portuguese-inspired") {
-      throw redirect({ to: "/case-studies", statusCode: 301 });
+    if (params.id === ghostCaseStudy.id) {
+      return ghostCaseStudy;
     }
     const study = CASE_STUDIES.find((c) => c.id === params.id);
     if (!study) throw notFound();
@@ -15,12 +30,15 @@ export const Route = createFileRoute("/case-studies/$id")({
   head: ({ loaderData }) => {
     if (!loaderData) return {};
     const title = `${loaderData.name} Website Case Study | Meridian Digital`;
-    const description =
-      "How Meridian Digital built Interceptor Rapid Response’s first website, set up company email and prepared the site for Google and AI search.";
+    const isGhost = loaderData.id === ghostCaseStudy.id;
+    const description = isGhost
+      ? loaderData.body
+      : "How Meridian Digital built Interceptor Rapid Response’s first website, set up company email and prepared the site for Google and AI search.";
     return {
       meta: [
         { title },
         { name: "description", content: description },
+        ...(isGhost ? [{ name: "robots", content: "noindex, follow" }] : []),
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: `${SITE_URL}/case-studies/${loaderData.id}` },

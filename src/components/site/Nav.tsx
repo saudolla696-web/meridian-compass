@@ -21,10 +21,11 @@ const SERVICE_AREA_LINKS = [
   { to: "/web-design-ballito" as const, label: "Web Design Ballito" },
 ];
 
-export function Nav() {
+export function Nav({ showLocalOffers = true }: { showLocalOffers?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
+  const links = showLocalOffers ? NAV_LINKS : NAV_LINKS.filter(({ to }) => to !== "/pricing");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -67,7 +68,7 @@ export function Nav() {
         </Link>
         <div className="flex items-center gap-2 lg:gap-4">
           <nav className="hidden lg:flex items-center gap-6">
-            {NAV_LINKS.map((l) => (
+            {links.map((l) => (
               <Link
                 key={l.label}
                 to={l.to}
@@ -76,9 +77,11 @@ export function Nav() {
                 {l.label}
               </Link>
             ))}
-            <Link to="/contact" className="btn-ghost-gold">
-              Book a Visibility Audit
-            </Link>
+            {showLocalOffers && (
+              <Link to="/contact" className="btn-ghost-gold">
+                Book a Visibility Audit
+              </Link>
+            )}
           </nav>
           <button
             type="button"
@@ -134,7 +137,7 @@ export function Nav() {
                 aria-label="Site menu"
                 className="flex flex-col px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6"
               >
-                {NAV_LINKS.map((l) => (
+                {links.map((l) => (
                   <Link
                     key={l.label}
                     to={l.to}
@@ -167,13 +170,15 @@ export function Nav() {
                     Admin sign in
                   </Link>
                 </div>
-                <Link
-                  to="/contact"
-                  onClick={() => setOpen(false)}
-                  className="btn-ghost-gold self-start mt-5 mb-2"
-                >
-                  Book a Visibility Audit
-                </Link>
+                {showLocalOffers && (
+                  <Link
+                    to="/contact"
+                    onClick={() => setOpen(false)}
+                    className="btn-ghost-gold self-start mt-5 mb-2"
+                  >
+                    Book a Visibility Audit
+                  </Link>
+                )}
               </nav>
             </motion.div>
           </>
