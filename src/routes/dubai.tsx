@@ -3,12 +3,22 @@ import { AmbientBackdrop } from "../components/site/AmbientBackdrop";
 import { FaqAccordion } from "../components/site/FaqAccordion";
 import { PricingPackageCard } from "../components/site/PricingPackageCard";
 import { Reveal } from "../components/site/Reveal";
+import { WebsiteShowcase } from "../components/site/WebsiteShowcase";
 import { DUBAI_PACKAGES, DUBAI_VISIBILITY_PACKAGE } from "../lib/pricing";
+import { PROOF_CONTENT } from "../lib/proof-content";
 import { SITE_URL, buildBreadcrumbJsonLd } from "../lib/site-content";
 
 const WHATSAPP_URL =
   "https://wa.me/27658839408?text=" +
   encodeURIComponent("Hi Saud, I'm a business in Dubai and I'd like to talk about a website.");
+
+const ghostHomepage = {
+  src: "/proof-ghost-homepage.jpg",
+  smallSrc: "/proof-ghost-homepage-780.jpg",
+  smallWidth: 780,
+  width: 1280,
+  height: 4248,
+};
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Home", path: "/" },
@@ -64,7 +74,7 @@ const FAQS = [
   },
   {
     q: "How do I pay?",
-    a: "Prices are in AED. You can pay by international bank transfer or a secure payment link. We invoice in AED so you know exactly what you are paying.",
+    a: "We quote and invoice in AED. We confirm the payment method and instructions with you before work begins.",
   },
   {
     q: "Do you build in Arabic?",
@@ -97,9 +107,10 @@ function DubaiPage() {
               <span className="italic text-gold-soft">built properly.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-ivory/80 md:text-lg">
-              Meridian Digital builds websites, in English or English and Arabic, and gets them
-              found on Google, on the map and in AI assistants. We work remotely from Durban, South
-              Africa, and everything on this page is priced in AED.
+              We build English and bilingual English–Arabic websites for Dubai businesses, with
+              clear ways for customers to enquire, book or buy. We also help businesses improve
+              visibility on Google, Maps and AI search. We work remotely from Durban, South Africa,
+              and price our work in AED.
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
@@ -145,38 +156,55 @@ function DubaiPage() {
 
       <section className="relative isolate overflow-hidden px-6 py-20">
         <AmbientBackdrop />
-        <div className="relative mx-auto max-w-3xl">
+        <div className="relative mx-auto max-w-6xl">
           <Reveal>
             <div className="text-center">
               <div className="label-eyebrow mb-4">Our work so far, in South Africa</div>
-              <h2 className="font-serif text-3xl text-ivory md:text-4xl">
-                Real, live sites you can open.
-              </h2>
+              <h2 className="font-serif text-3xl text-ivory md:text-4xl">Explore our websites</h2>
             </div>
-            <ul className="mt-8 space-y-4 font-light leading-relaxed text-ivory/70">
-              <li>
+          </Reveal>
+          <div className="mt-8 space-y-10 md:mt-12">
+            <Reveal>
+              <WebsiteShowcase
+                id="dubai-ghost-showcase"
+                title="Ghost Portuguese Inspired"
+                description="Restaurant in Ballito, South Africa. Scroll inside to see the full homepage."
+                websiteUrl="https://www.ghostportugueseinspired.co.za/"
+                screenshot={ghostHomepage}
+                alt="Full Ghost homepage capture, including menu links, the restaurant story, location, reservations and footer."
+                loading="lazy"
+              />
+              <div className="mt-2">
                 <Link
                   to="/case-studies/$id"
                   params={{ id: "ghost-portuguese-inspired" }}
-                  className="text-gold hover:text-gold-soft underline underline-offset-2"
+                  className="inline-flex min-h-11 items-center text-gold-soft underline underline-offset-4"
                 >
-                  Ghost Portuguese Inspired
+                  Read the Ghost case study
                 </Link>
-                : a restaurant website in Ballito with the menu, table enquiries, location and
-                WhatsApp contact on the first screen.
-              </li>
-              <li>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <WebsiteShowcase
+                id="dubai-interceptor-showcase"
+                title="Interceptor Rapid Response"
+                description="Commercial security in KwaZulu-Natal, South Africa. Scroll inside to see the full homepage. Phone numbers are redacted."
+                websiteUrl="https://interceptorsecurity.co.za/"
+                screenshot={PROOF_CONTENT.caseStudy.fullPageScreenshot}
+                alt="Full Interceptor homepage capture, including services, coverage, site assessments and footer."
+                loading="lazy"
+              />
+              <div className="mt-2">
                 <Link
                   to="/case-studies/$id"
                   params={{ id: "interceptor-rapid-response" }}
-                  className="text-gold hover:text-gold-soft underline underline-offset-2"
+                  className="inline-flex min-h-11 items-center text-gold-soft underline underline-offset-4"
                 >
-                  Interceptor Rapid Response
+                  Read the Interceptor case study
                 </Link>
-                : a commercial security company site in KwaZulu-Natal.
-              </li>
-            </ul>
-          </Reveal>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
