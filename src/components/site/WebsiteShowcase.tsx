@@ -1,0 +1,90 @@
+import { cn } from "../../lib/utils";
+
+type WebsiteShowcaseProps = {
+  id: string;
+  title: string;
+  headingAs?: "h2" | "h3";
+  description: string;
+  websiteUrl: string;
+  screenshot: {
+    src: string;
+    smallSrc: string;
+    smallWidth: number;
+    width: number;
+    height: number;
+  };
+  alt: string;
+  loading?: "eager" | "lazy";
+  className?: string;
+};
+
+export function WebsiteShowcase({
+  id,
+  title,
+  headingAs: Heading = "h3",
+  description,
+  websiteUrl,
+  screenshot,
+  alt,
+  loading,
+  className,
+}: WebsiteShowcaseProps) {
+  const descriptionId = `${id}-help`;
+
+  return (
+    <div
+      className={cn(
+        className,
+        "overflow-hidden rounded-xl border border-white/15 bg-navy text-ivory shadow-lg",
+      )}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-5 sm:px-7">
+        <div>
+          <Heading id={id} className="font-serif text-3xl">
+            {title}
+          </Heading>
+          <p id={descriptionId} className="mt-1 text-sm leading-relaxed text-slate-muted">
+            {description}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-x-5">
+          <a
+            href={screenshot.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+          >
+            View full-size capture
+          </a>
+          <a
+            href={websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+          >
+            Open live website
+          </a>
+        </div>
+      </div>
+      <div
+        role="region"
+        tabIndex={0}
+        aria-labelledby={id}
+        aria-describedby={descriptionId}
+        className="max-h-[min(76svh,46rem)] overflow-y-auto border-t border-white/15 [color-scheme:dark] [scrollbar-gutter:stable] focus-visible:outline-offset-[-3px]"
+      >
+        <img
+          src={screenshot.src}
+          srcSet={`${screenshot.smallSrc} ${screenshot.smallWidth}w, ${screenshot.src} ${screenshot.width}w`}
+          sizes="(min-width: 1200px) 1152px, calc(100vw - 2rem)"
+          width={screenshot.width}
+          height={screenshot.height}
+          alt={alt}
+          className="block h-auto w-full"
+          decoding="async"
+          loading={loading}
+        />
+      </div>
+    </div>
+  );
+}

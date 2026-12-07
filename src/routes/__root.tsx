@@ -1,5 +1,11 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Outlet, createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/react-router";
+import {
+  Outlet,
+  createRootRouteWithContext,
+  HeadContent,
+  Scripts,
+  useLocation,
+} from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
@@ -111,6 +117,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isDubai = useLocation({ select: (location) => location.pathname === "/dubai" });
   return (
     <QueryClientProvider client={queryClient}>
       <a
@@ -119,11 +126,11 @@ function RootComponent() {
       >
         Skip to content
       </a>
-      <Nav />
+      <Nav showLocalOffers={!isDubai} />
       <main id="main">
         <Outlet />
       </main>
-      <Footer />
+      <Footer showLocalOffers={!isDubai} />
     </QueryClientProvider>
   );
 }

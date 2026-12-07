@@ -1,12 +1,28 @@
-import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
+import { WebsiteShowcase } from "../../components/site/WebsiteShowcase";
 import { PROOF_CONTENT } from "../../lib/proof-content";
-import { CASE_STUDIES, SITE_URL, buildBreadcrumbJsonLd } from "../../lib/site-content";
+import {
+  CASE_STUDIES,
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  type CaseStudy,
+} from "../../lib/site-content";
+
+const ghostCaseStudy: CaseStudy = {
+  id: "ghost-portuguese-inspired",
+  domain: "ghostportugueseinspired.co.za",
+  initials: "GPI",
+  name: "Ghost Portuguese Inspired",
+  meta: "Portuguese-Inspired Restaurant · Ballito, KwaZulu-Natal",
+  body: "Restaurant website built for Ghost Portuguese Inspired in Ballito, with the menu, table enquiries, location and WhatsApp contact on the first screen.",
+  image: "/proof-ghost-portuguese-inspired.png",
+};
 
 export const Route = createFileRoute("/case-studies/$id")({
   loader: ({ params }) => {
-    if (params.id === "ghost-portuguese-inspired") {
-      throw redirect({ to: "/case-studies", statusCode: 301 });
+    if (params.id === ghostCaseStudy.id) {
+      return ghostCaseStudy;
     }
     const study = CASE_STUDIES.find((c) => c.id === params.id);
     if (!study) throw notFound();
@@ -15,12 +31,15 @@ export const Route = createFileRoute("/case-studies/$id")({
   head: ({ loaderData }) => {
     if (!loaderData) return {};
     const title = `${loaderData.name} Website Case Study | Meridian Digital`;
-    const description =
-      "How Meridian Digital built Interceptor Rapid Response’s first website, set up company email and prepared the site for Google and AI search.";
+    const isGhost = loaderData.id === ghostCaseStudy.id;
+    const description = isGhost
+      ? loaderData.body
+      : "How Meridian Digital built Interceptor Rapid Response’s first website, set up company email and prepared the site for Google and AI search.";
     return {
       meta: [
         { title },
         { name: "description", content: description },
+        ...(isGhost ? [{ name: "robots", content: "noindex, follow" }] : []),
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: `${SITE_URL}/case-studies/${loaderData.id}` },
@@ -68,57 +87,16 @@ function CaseStudyPage() {
           </div>
         </Reveal>
         {isInterceptor ? (
-          <div className="mb-10 overflow-hidden rounded-xl border border-white/15 bg-navy text-ivory shadow-lg">
-            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-5 sm:px-7">
-              <div>
-                <h2 id="interceptor-showcase" className="font-serif text-3xl">
-                  Interceptor website showcase
-                </h2>
-                <p
-                  id="interceptor-showcase-help"
-                  className="mt-1 text-sm leading-relaxed text-slate-muted"
-                >
-                  Scroll inside to see the full homepage. Phone numbers are redacted.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-x-5">
-                <a
-                  href={homepage.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
-                >
-                  View full-size capture
-                </a>
-                <a
-                  href={`https://${study.domain}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
-                >
-                  Open live website
-                </a>
-              </div>
-            </div>
-            <div
-              role="region"
-              tabIndex={0}
-              aria-labelledby="interceptor-showcase"
-              aria-describedby="interceptor-showcase-help"
-              className="max-h-[min(76svh,46rem)] overflow-y-auto border-t border-white/15 [color-scheme:dark] [scrollbar-gutter:stable] focus-visible:outline-offset-[-3px]"
-            >
-              <img
-                src={homepage.src}
-                srcSet={`${homepage.smallSrc} ${homepage.smallWidth}w, ${homepage.src} ${homepage.width}w`}
-                sizes="(min-width: 1200px) 1152px, calc(100vw - 2rem)"
-                width={homepage.width}
-                height={homepage.height}
-                alt="Full desktop capture of the Interceptor homepage, from its navigation and hero through services, coverage, site assessment and footer."
-                className="block h-auto w-full"
-                decoding="async"
-              />
-            </div>
-          </div>
+          <WebsiteShowcase
+            id="interceptor-showcase"
+            title="Interceptor website showcase"
+            headingAs="h2"
+            description="Scroll inside to see the full homepage. Phone numbers are redacted."
+            websiteUrl={`https://${study.domain}`}
+            screenshot={homepage}
+            alt="Full desktop capture of the Interceptor homepage, from its navigation and hero through services, coverage, site assessment and footer."
+            className="mb-10"
+          />
         ) : (
           <Reveal delay={0.1}>
             <div className="bg-[#0c1a30] border border-white/8 overflow-hidden mb-10">

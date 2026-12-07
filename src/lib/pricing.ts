@@ -161,3 +161,59 @@ export const VISIBILITY_PACKAGES: readonly PricingPackage[] = [
     best: "Businesses that want full visibility and growth tracking.",
   },
 ];
+
+export const DUBAI_PACKAGES: readonly PricingPackage[] = [
+  {
+    name: "Business Website",
+    price: "AED 4,500",
+    sub: "once-off build + AED 700/month Meridian Care",
+    items: [
+      "Custom site, up to 6 pages",
+      "Mobile-first, fast-loading design",
+      "Domain, SSL & managed hosting",
+      "Backups, security & maintenance",
+      "Google Analytics & technical support",
+    ],
+    best: "A professional website with ongoing care.",
+  },
+  {
+    name: "Bilingual Website",
+    price: "AED 6,500",
+    sub: "once-off build + AED 700/month Meridian Care",
+    items: [
+      "Everything in Business Website",
+      "English and Arabic versions of every page",
+      "Right-to-left Arabic layout",
+      "Language switcher",
+    ],
+    best: "Reaching both English and Arabic-speaking customers.",
+  },
+  {
+    name: "Online Store",
+    price: "AED 9,000",
+    sub: "once-off build",
+    items: [
+      "Up to 30 products",
+      "Theme-based, mobile-first design",
+      "Payment gateway set up",
+      "Shipping rules and shop policy pages",
+      "Analytics set up",
+      "2 rounds of revisions",
+    ],
+    best: "A first online store with a focused product range.",
+  },
+];
+
+export const DUBAI_VISIBILITY_PACKAGE: PricingPackage = {
+  name: "SEO + AI Visibility",
+  price: "From AED 3,500",
+  sub: "per month",
+  items: [
+    "Monthly on-page SEO",
+    "Google Business Profile management",
+    "AI search visibility",
+    "Keyword tracking & monthly report",
+    "Month-to-month, no lock-in",
+  ],
+  best: "Businesses that want to be found on Google, Maps and in AI assistants.",
+};

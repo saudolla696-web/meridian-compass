@@ -1,334 +1,280 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AmbientBackdrop } from "../components/site/AmbientBackdrop";
+import { FaqAccordion } from "../components/site/FaqAccordion";
+import { PricingPackageCard } from "../components/site/PricingPackageCard";
 import { Reveal } from "../components/site/Reveal";
-import { FaqAccordion, buildFaqJsonLd } from "../components/site/FaqAccordion";
-import { ORGANIZATION_ID, SITE_URL, buildBreadcrumbJsonLd } from "../lib/site-content";
+import { WebsiteShowcase } from "../components/site/WebsiteShowcase";
+import { DUBAI_PACKAGES, DUBAI_VISIBILITY_PACKAGE } from "../lib/pricing";
+import { PROOF_CONTENT } from "../lib/proof-content";
+import { SITE_URL, buildBreadcrumbJsonLd } from "../lib/site-content";
 
-const WHATSAPP_NUMBER = "27658839408";
-const CONTACT_EMAIL = "info@meridiandigital.co.za";
+const WHATSAPP_URL =
+  "https://wa.me/27658839408?text=" +
+  encodeURIComponent("Hi Saud, I'm a business in Dubai and I'd like to talk about a website.");
 
-const whatsappLink = (text: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-
-const CALL_LINK = whatsappLink(
-  "Hi Meridian Digital, I run a business in Dubai / the UAE and would like a 15-minute call about search and AI visibility.",
-);
-const SNAPSHOT_LINK = whatsappLink(
-  "Hi Meridian Digital, I run a business in Dubai / the UAE. I'd like an AI visibility snapshot. My website is: ",
-);
-
-const SERVICES = [
-  {
-    title: "Website",
-    body: "A fast, credible, mobile-first site with clear enquiry paths, including WhatsApp, built in English and structured so it can grow into other languages.",
-    to: "/services/web-design",
-  },
-  {
-    title: "SEO",
-    body: "On-page and technical SEO for the searches your customers actually run, reported monthly in plain language.",
-    to: "/services/seo",
-  },
-  {
-    title: "Google Business Profile",
-    body: "The Maps listing that drives calls and messages, set up properly, kept accurate and kept active.",
-    to: "/services/google-business-profile",
-  },
-  {
-    title: "AI search (AEO)",
-    body: "Structuring your site and listings so ChatGPT, Perplexity and Google's AI Overviews have a clear, correct answer to give about your business.",
-    to: "/services/aeo",
-  },
-] as const;
-
-const SECTORS = [
-  {
-    name: "Real estate",
-    angle:
-      "Area and property-type pages, listing structure, and enquiries routed straight to WhatsApp.",
-  },
-  {
-    name: "Clinics and dental",
-    angle:
-      "Accurate Maps listings, one page per treatment, and credentials shown where patients decide.",
-  },
-  {
-    name: "Hospitality",
-    angle: "Maps, menus, hours and booking paths that work for someone searching on the move.",
-  },
-  {
-    name: "Professional services",
-    angle: "Credibility pages and structured data so you are named when buyers ask who to trust.",
-  },
-  {
-    name: "E-commerce",
-    angle: "Category and product structure that search engines and AI assistants can read.",
-  },
-] as const;
-
-const FAQS = [
-  {
-    q: "Can a South African agency really work with a Dubai business?",
-    a: "Yes. Web design, SEO and AI search work is delivered remotely: you review the build before launch, nothing goes live without your sign-off, and reporting is monthly and in plain language. We work from South Africa. If your procurement requires a UAE-licensed supplier, tell us at the start so neither side wastes time.",
-  },
-  {
-    q: "Do you build in Arabic?",
-    a: "We build English-first. If you need an Arabic version, we will scope it with you before quoting, including whether we are the right fit for that part of the work.",
-  },
-  {
-    q: "How do calls and communication work across the time difference?",
-    a: "Dubai (GST, UTC+4) is two hours ahead of South Africa (SAST, UTC+2), and neither country changes its clocks. 9:00 to 17:00 in Dubai is 7:00 to 15:00 for us, so calls sit comfortably inside your working day. Day-to-day communication runs on WhatsApp or email, whichever you prefer.",
-  },
-  {
-    q: "What currency and payment terms do you work in?",
-    a: "Scope, currency and payment terms are agreed in writing before any work starts. We would rather settle that in the first conversation than in the first invoice.",
-  },
-  {
-    q: "What is an AI visibility snapshot?",
-    a: "We ask the AI assistants the questions your customers ask, such as 'best [service] in [your area]', and record whether your business is named, who is named instead, and what is missing from your site and listings. You get the findings in a short written summary you can use whether or not you work with us.",
-  },
-  {
-    q: "Do you guarantee Google or AI assistant rankings?",
-    a: "No. Nobody can honestly guarantee a position on Google, and AI assistants vary their answers. We commit to the work and the reporting: each month you see what we did and what moved.",
-  },
-];
-
-const serviceJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Web design, SEO and AI search optimisation for Dubai and UAE businesses",
-  serviceType: "Web design, SEO, Google Business Profile management and AI search optimisation",
-  provider: { "@id": ORGANIZATION_ID },
-  areaServed: [
-    { "@type": "City", name: "Dubai" },
-    { "@type": "Country", name: "United Arab Emirates" },
-  ],
-  availableLanguage: "English",
-  url: `${SITE_URL}/dubai`,
+const ghostHomepage = {
+  src: "/proof-ghost-homepage.jpg",
+  smallSrc: "/proof-ghost-homepage-780.jpg",
+  smallWidth: 780,
+  width: 1280,
+  height: 4248,
 };
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Dubai", path: "/dubai" },
+]);
 
 export const Route = createFileRoute("/dubai")({
   head: () => ({
     meta: [
-      { title: "Web Design, SEO & AI Search for Dubai Businesses | Meridian Digital" },
+      { title: "Websites for Dubai Businesses | Meridian Digital" },
       {
         name: "description",
         content:
-          "Websites, SEO, Google Business Profile and AI search visibility for Dubai and UAE businesses. Delivered remotely in English, with WhatsApp-first communication and plain-language reporting.",
+          "Websites, bilingual English and Arabic builds, and Google Maps and AI visibility for Dubai businesses, delivered remotely from Durban, South Africa. Prices in AED.",
       },
-      {
-        property: "og:title",
-        content: "Web Design, SEO & AI Search for Dubai Businesses | Meridian Digital",
-      },
+      { name: "robots", content: "noindex, follow" },
+      { property: "og:title", content: "Websites for Dubai Businesses | Meridian Digital" },
       {
         property: "og:description",
-        content:
-          "Be found on Google and named by AI assistants. Remote delivery for Dubai and UAE businesses.",
+        content: "Websites and visibility for Dubai businesses, with prices in AED.",
       },
-      { property: "og:locale", content: "en_AE" },
       { property: "og:url", content: `${SITE_URL}/dubai` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/dubai` }],
-    scripts: [
-      { type: "application/ld+json", children: JSON.stringify(serviceJsonLd) },
-      { type: "application/ld+json", children: JSON.stringify(buildFaqJsonLd(FAQS)) },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(
-          buildBreadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Dubai & UAE", path: "/dubai" },
-          ]),
-        ),
-      },
-    ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(breadcrumbJsonLd) }],
   }),
-  component: Page,
+  component: DubaiPage,
 });
 
-function CtaButtons() {
-  return (
-    <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-      <a
-        href={CALL_LINK}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn-gold btn-gold-hover"
-      >
-        Book a 15-minute call
-      </a>
-      <a
-        href={SNAPSHOT_LINK}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-ivory/70 hover:text-gold text-sm tracking-wide transition-colors"
-      >
-        Request an AI visibility snapshot
-      </a>
-    </div>
-  );
-}
+const HOW_IT_WORKS = [
+  {
+    title: "Close working hours",
+    body: "We work from Durban, South Africa, two hours behind Dubai, so your working day and ours overlap.",
+  },
+  {
+    title: "WhatsApp and video calls",
+    body: "You talk directly to the person building your site, by WhatsApp or video call, not through an account manager.",
+  },
+  {
+    title: "You approve before launch",
+    body: "You see the site before it goes live and nothing is published without your sign-off.",
+  },
+  {
+    title: "A monthly report",
+    body: "On monthly plans, each month you see what we did and what moved.",
+  },
+];
 
-function Page() {
+const FAQS = [
+  {
+    q: "Where are you based?",
+    a: "Durban, KwaZulu-Natal, South Africa. Meridian Digital is run by Saud Zeyn Olla. We do not have a Dubai office. We work with Dubai businesses remotely.",
+  },
+  {
+    q: "How do I pay?",
+    a: "We quote and invoice in AED. We confirm the payment method and instructions with you before work begins.",
+  },
+  {
+    q: "Do you build in Arabic?",
+    a: "Yes. The Bilingual Website includes English and Arabic versions of every page with a right-to-left Arabic layout and a language switcher.",
+  },
+  {
+    q: "How long does a build take?",
+    a: "Most builds go live within the first week. You see the site before it launches and nothing goes live without your sign-off.",
+  },
+  {
+    q: "Do you guarantee Google rankings?",
+    a: "No. Nobody can honestly guarantee a position on Google. We commit to the work and the reporting: each month you see what we did and what moved.",
+  },
+  {
+    q: "What if I already have a website?",
+    a: "Start with a Visibility Audit. We check technical health, local search presence and AI visibility and tell you plainly what is working. If you go ahead with a monthly plan, the audit fee is credited toward your first month.",
+  },
+];
+
+function DubaiPage() {
   return (
     <>
-      <section className="py-28 px-6">
-        <div className="max-w-3xl mx-auto">
+      <section className="relative overflow-hidden px-6 pb-16 pt-28 md:pb-28 md:pt-40">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(195,151,80,0.18),transparent_32rem)]" />
+        <div className="relative mx-auto max-w-5xl text-center">
           <Reveal>
-            <div className="label-eyebrow mb-4">Dubai &amp; the UAE</div>
-            <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Web design and search for Dubai businesses
+            <div className="label-eyebrow mb-6">For Dubai businesses</div>
+            <h1 className="mx-auto max-w-3xl text-balance font-serif text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.12] text-ivory">
+              Websites for Dubai businesses,{" "}
+              <span className="italic text-gold-soft">built properly.</span>
             </h1>
-            <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              More and more buyers compare options on Google Maps, ask AI assistants like ChatGPT,
-              Perplexity and Google's AI Overviews who to trust, and then reach out on WhatsApp.
-              Meridian Digital builds the website, search presence and AI visibility that put your
-              business on that shortlist, delivered remotely from South Africa, in English, inside
-              your working day.
+            <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-ivory/80 md:text-lg">
+              We build English and bilingual English–Arabic websites for Dubai businesses, with
+              clear ways for customers to enquire, book or buy. We also help businesses improve
+              visibility on Google, Maps and AI search. We work remotely from Durban, South Africa,
+              and price our work in AED.
             </p>
-            <div className="mt-10">
-              <CtaButtons />
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold btn-gold-hover"
+              >
+                WhatsApp Us
+              </a>
+              <a href="mailto:sales@meridiandigital.co.za" className="btn-ghost-gold">
+                sales@meridiandigital.co.za
+              </a>
             </div>
           </Reveal>
+        </div>
+      </section>
 
-          <Reveal delay={0.1}>
-            <div className="mt-20">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-6">
-                What we do for UAE businesses
+      <section className="border-y border-white/5 bg-[#0c1a30]/70 px-6 py-20">
+        <div className="mx-auto max-w-5xl">
+          <Reveal>
+            <div className="text-center">
+              <div className="label-eyebrow mb-4">How it works</div>
+              <h2 className="font-serif text-3xl text-ivory md:text-4xl">
+                Working with us from Durban.
               </h2>
-              <div className="grid gap-px bg-white/8 border border-white/8 sm:grid-cols-2">
-                {SERVICES.map((s) => (
-                  <Link
-                    key={s.title}
-                    to={s.to}
-                    className="bg-[#0A1628] p-6 hover:bg-[#0c1a30] transition-colors"
-                  >
-                    <h3 className="font-serif text-ivory text-xl mb-2">{s.title}</h3>
-                    <p className="text-ivory/70 leading-relaxed font-light text-sm">{s.body}</p>
-                  </Link>
-                ))}
+            </div>
+          </Reveal>
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {HOW_IT_WORKS.map((item, index) => (
+              <Reveal key={item.title} delay={index * 0.06}>
+                <div className="h-full border border-white/10 bg-[#0c1a30] p-6">
+                  <h3 className="font-serif text-xl text-ivory">{item.title}</h3>
+                  <p className="mt-2 text-sm font-light leading-relaxed text-ivory/65">
+                    {item.body}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative isolate overflow-hidden px-6 py-20">
+        <AmbientBackdrop />
+        <div className="relative mx-auto max-w-6xl">
+          <Reveal>
+            <div className="text-center">
+              <div className="label-eyebrow mb-4">Our work so far, in South Africa</div>
+              <h2 className="font-serif text-3xl text-ivory md:text-4xl">Explore our websites</h2>
+            </div>
+          </Reveal>
+          <div className="mt-8 space-y-10 md:mt-12">
+            <Reveal>
+              <WebsiteShowcase
+                id="dubai-ghost-showcase"
+                title="Ghost Portuguese Inspired"
+                description="Restaurant in Ballito, South Africa. Scroll inside to see the full homepage."
+                websiteUrl="https://www.ghostportugueseinspired.co.za/"
+                screenshot={ghostHomepage}
+                alt="Full Ghost homepage capture, including menu links, the restaurant story, location, reservations and footer."
+                loading="lazy"
+              />
+              <div className="mt-2">
+                <Link
+                  to="/case-studies/$id"
+                  params={{ id: "ghost-portuguese-inspired" }}
+                  className="inline-flex min-h-11 items-center text-gold-soft underline underline-offset-4"
+                >
+                  Read the Ghost case study
+                </Link>
               </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.12}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                We start with AI visibility, because that is where most gaps are
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Most Dubai businesses have never checked what an AI assistant says about them. We
-                ask the questions your customers ask, such as "best clinic in Jumeirah" or "who
-                should I use for property management", and record whether you are named, who is
-                named instead, and what is missing from your site and listings. That snapshot is the
-                starting point for everything else we recommend.
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-6">
-                Where we focus in the UAE
-              </h2>
-              <ul className="divide-y divide-white/10 border-y border-white/10">
-                {SECTORS.map((s) => (
-                  <li
-                    key={s.name}
-                    className="py-4 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6"
-                  >
-                    <span className="font-serif text-ivory text-lg sm:w-52 shrink-0">{s.name}</span>
-                    <span className="text-ivory/70 font-light text-sm leading-relaxed">
-                      {s.angle}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.18}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                How remote delivery works
-              </h2>
-              <ul className="space-y-3 text-ivory/70 leading-relaxed font-light">
-                <li>
-                  <span className="text-gold-soft">Your hours.</span> Dubai is two hours ahead of
-                  South Africa, with no clock changes on either side. Your 9:00 to 17:00 is our 7:00
-                  to 15:00.
-                </li>
-                <li>
-                  <span className="text-gold-soft">WhatsApp or email.</span> Whichever you already
-                  use for business.
-                </li>
-                <li>
-                  <span className="text-gold-soft">Written scope.</span> What we will do, what it
-                  costs, the currency and the payment terms are agreed in writing before work
-                  starts.
-                </li>
-                <li>
-                  <span className="text-gold-soft">Your sign-off.</span> You see the site before
-                  launch and nothing goes live without your approval.
-                </li>
-                <li>
-                  <span className="text-gold-soft">Plain-language reporting.</span> Each month you
-                  see what we did and what moved. Our SEO plan has no lock-in contract.
-                </li>
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <div className="mt-16 bg-[#0c1a30] border border-white/8 p-8">
-              <h2 className="font-serif text-ivory text-xl mb-3">
-                Our track record, stated plainly
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                See the{" "}
+            </Reveal>
+            <Reveal delay={0.08}>
+              <WebsiteShowcase
+                id="dubai-interceptor-showcase"
+                title="Interceptor Rapid Response"
+                description="Commercial security in KwaZulu-Natal, South Africa. Scroll inside to see the full homepage. Phone numbers are redacted."
+                websiteUrl="https://interceptorsecurity.co.za/"
+                screenshot={PROOF_CONTENT.caseStudy.fullPageScreenshot}
+                alt="Full Interceptor homepage capture, including services, coverage, site assessments and footer."
+                loading="lazy"
+              />
+              <div className="mt-2">
                 <Link
                   to="/case-studies/$id"
                   params={{ id: "interceptor-rapid-response" }}
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  className="inline-flex min-h-11 items-center text-gold-soft underline underline-offset-4"
                 >
-                  Interceptor Rapid Response case study
-                </Link>{" "}
-                for a commercial security company in KwaZulu-Natal, South Africa. It shows how we
-                organised its services, coverage and site assessment enquiry. Dubai projects are
-                delivered remotely from South Africa.
+                  Read the Interceptor case study
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-white/5 bg-[#0c1a30]/70 px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <div className="text-center">
+              <div className="label-eyebrow mb-4">Pricing in AED</div>
+              <h2 className="font-serif text-3xl text-ivory md:text-4xl">
+                Know what you are paying, in your currency.
+              </h2>
+            </div>
+          </Reveal>
+          <div className="mt-8 grid grid-cols-1 gap-4 md:mt-12 md:gap-5 lg:grid-cols-3">
+            {DUBAI_PACKAGES.map((pkg, index) => (
+              <Reveal key={pkg.name} delay={index * 0.08}>
+                <PricingPackageCard pkg={pkg} />
+              </Reveal>
+            ))}
+          </div>
+          <div className="mx-auto mt-5 max-w-md">
+            <Reveal delay={0.1}>
+              <PricingPackageCard pkg={DUBAI_VISIBILITY_PACKAGE} />
+            </Reveal>
+          </div>
+          <Reveal delay={0.12}>
+            <p className="mx-auto mt-8 max-w-3xl text-sm leading-relaxed text-slate-muted sm:text-center">
+              All prices are in UAE dirhams (AED). Domain renewals and third-party subscriptions are
+              paid by you directly to the provider.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <div className="border border-gold/30 bg-[#11203A] p-5 text-center sm:p-7 md:p-10">
+              <div className="label-eyebrow mb-3">Existing Website?</div>
+              <h2 className="font-serif text-3xl text-ivory">
+                Visibility Audit — AED 400 once-off
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl font-light leading-relaxed text-ivory/70">
+                We check your technical health, local search presence and AI visibility before we
+                recommend a plan. If you proceed with a monthly plan, the audit is credited toward
+                your first month.
               </p>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold btn-gold-hover mt-7"
+              >
+                Book a Visibility Audit on WhatsApp
+              </a>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#060D18]">
-        <div className="max-w-3xl mx-auto">
+      <section className="bg-[#060D18] px-6 py-20 md:py-28">
+        <div className="mx-auto max-w-3xl">
           <Reveal>
-            <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">
-              Questions from <span className="italic text-gold-soft">UAE businesses.</span>
-            </h2>
+            <div className="mb-12 text-center">
+              <div className="label-eyebrow mb-4">Questions</div>
+              <h2 className="font-serif text-4xl text-ivory md:text-5xl">Straight answers.</h2>
+            </div>
           </Reveal>
           <FaqAccordion items={FAQS} />
         </div>
-      </section>
-
-      <section className="py-24 px-6 text-center">
-        <Reveal>
-          <h2 className="font-serif text-ivory text-3xl md:text-4xl mb-8">
-            Want to know what AI says about your business today?
-          </h2>
-          <div className="flex justify-center">
-            <CtaButtons />
-          </div>
-          <p className="text-slate-muted text-xs tracking-wide mt-8">
-            Prefer email?{" "}
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="underline underline-offset-2 hover:text-gold transition-colors"
-            >
-              {CONTACT_EMAIL}
-            </a>
-          </p>
-        </Reveal>
       </section>
     </>
   );

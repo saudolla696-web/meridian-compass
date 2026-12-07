@@ -7,7 +7,9 @@ const linkClass =
 const headingClass =
   "mb-1 font-sans text-sm font-semibold uppercase tracking-[0.1em] text-ivory lg:mb-5";
 
-export function Footer() {
+export function Footer({ showLocalOffers = true }: { showLocalOffers?: boolean }) {
+  const email = showLocalOffers ? "info@meridiandigital.co.za" : "sales@meridiandigital.co.za";
+
   return (
     <footer className="border-t border-white/5 bg-[#060D18] px-4 py-12 sm:px-6 lg:py-20">
       <div className="mx-auto max-w-7xl">
@@ -29,12 +31,14 @@ export function Footer() {
               found and chosen.
             </p>
             <div className="mt-3 lg:mt-6 lg:space-y-2">
-              <a href="mailto:info@meridiandigital.co.za" className={linkClass}>
-                info@meridiandigital.co.za
+              <a href={`mailto:${email}`} className={linkClass}>
+                {email}
               </a>
-              <a href="tel:+27658839408" className={linkClass}>
-                065 883 9408
-              </a>
+              {showLocalOffers && (
+                <a href="tel:+27658839408" className={linkClass}>
+                  065 883 9408
+                </a>
+              )}
               <a
                 href="https://wa.me/27658839408"
                 target="_blank"
@@ -73,12 +77,16 @@ export function Footer() {
               <Link to="/case-studies" className={linkClass}>
                 Case Studies
               </Link>
-              <Link to="/pricing" className={linkClass}>
-                Pricing
-              </Link>
-              <Link to="/contact" className={linkClass}>
-                Contact
-              </Link>
+              {showLocalOffers && (
+                <>
+                  <Link to="/pricing" className={linkClass}>
+                    Pricing
+                  </Link>
+                  <Link to="/contact" className={linkClass}>
+                    Contact
+                  </Link>
+                </>
+              )}
             </div>
           </nav>
 
@@ -141,12 +149,14 @@ export function Footer() {
             >
               Instagram
             </a>
-            <Link
-              to="/contact"
-              className="flex min-h-11 items-center text-gold-soft transition-colors hover:text-ivory lg:min-h-0"
-            >
-              Book a Visibility Audit
-            </Link>
+            {showLocalOffers && (
+              <Link
+                to="/contact"
+                className="flex min-h-11 items-center text-gold-soft transition-colors hover:text-ivory lg:min-h-0"
+              >
+                Book a Visibility Audit
+              </Link>
+            )}
           </div>
         </div>
       </div>
