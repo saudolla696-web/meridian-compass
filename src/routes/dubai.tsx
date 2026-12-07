@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AmbientBackdrop } from "../components/site/AmbientBackdrop";
+import { FaqAccordion } from "../components/site/FaqAccordion";
 import { PricingPackageCard } from "../components/site/PricingPackageCard";
 import { Reveal } from "../components/site/Reveal";
 import { DUBAI_PACKAGES, DUBAI_VISIBILITY_PACKAGE } from "../lib/pricing";
@@ -85,20 +87,21 @@ const FAQS = [
 function DubaiPage() {
   return (
     <>
-      <section className="px-6 pb-16 pt-32 text-center md:pb-20">
-        <div className="mx-auto max-w-3xl">
+      <section className="relative overflow-hidden px-6 pb-16 pt-28 md:pb-28 md:pt-40">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(195,151,80,0.18),transparent_32rem)]" />
+        <div className="relative mx-auto max-w-5xl text-center">
           <Reveal>
-            <div className="label-eyebrow mb-5">For Dubai businesses</div>
-            <h1 className="font-serif text-4xl leading-tight text-ivory md:text-6xl">
+            <div className="label-eyebrow mb-6">For Dubai businesses</div>
+            <h1 className="mx-auto max-w-3xl text-balance font-serif text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.12] text-ivory">
               Websites for Dubai businesses,{" "}
               <span className="italic text-gold-soft">built properly.</span>
             </h1>
-            <p className="mx-auto mt-7 max-w-2xl text-base font-light leading-relaxed text-ivory/70 md:text-[1.05rem]">
+            <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-ivory/80 md:text-lg">
               Meridian Digital builds websites, in English or English and Arabic, and gets them
               found on Google, on the map and in AI assistants. We work remotely from Durban, South
               Africa, and everything on this page is priced in AED.
             </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-4">
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
@@ -140,8 +143,9 @@ function DubaiPage() {
         </div>
       </section>
 
-      <section className="px-6 py-20">
-        <div className="mx-auto max-w-3xl">
+      <section className="relative isolate overflow-hidden px-6 py-20">
+        <AmbientBackdrop />
+        <div className="relative mx-auto max-w-3xl">
           <Reveal>
             <div className="text-center">
               <div className="label-eyebrow mb-4">Our work so far, in South Africa</div>
@@ -186,7 +190,7 @@ function DubaiPage() {
               </h2>
             </div>
           </Reveal>
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 md:mt-12 md:gap-5 lg:grid-cols-3">
             {DUBAI_PACKAGES.map((pkg, index) => (
               <Reveal key={pkg.name} delay={index * 0.08}>
                 <PricingPackageCard pkg={pkg} />
@@ -199,7 +203,7 @@ function DubaiPage() {
             </Reveal>
           </div>
           <Reveal delay={0.12}>
-            <p className="mx-auto mt-8 max-w-3xl text-center text-xs font-light leading-relaxed text-slate-muted">
+            <p className="mx-auto mt-8 max-w-3xl text-sm leading-relaxed text-slate-muted sm:text-center">
               All prices are in UAE dirhams (AED). Domain renewals and third-party subscriptions are
               paid by you directly to the provider.
             </p>
@@ -210,7 +214,7 @@ function DubaiPage() {
       <section className="px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <div className="border border-gold/30 bg-[#11203A] p-7 text-center md:p-10">
+            <div className="border border-gold/30 bg-[#11203A] p-5 text-center sm:p-7 md:p-10">
               <div className="label-eyebrow mb-3">Existing Website?</div>
               <h2 className="font-serif text-3xl text-ivory">
                 Visibility Audit — AED 400 once-off
@@ -233,24 +237,15 @@ function DubaiPage() {
         </div>
       </section>
 
-      <section className="border-t border-white/5 bg-[#0c1a30]/70 px-6 py-20">
+      <section className="bg-[#060D18] px-6 py-20 md:py-28">
         <div className="mx-auto max-w-3xl">
           <Reveal>
-            <div className="text-center">
+            <div className="mb-12 text-center">
               <div className="label-eyebrow mb-4">Questions</div>
-              <h2 className="font-serif text-3xl text-ivory md:text-4xl">Straight answers.</h2>
+              <h2 className="font-serif text-4xl text-ivory md:text-5xl">Straight answers.</h2>
             </div>
           </Reveal>
-          <div className="mt-10 space-y-6">
-            {FAQS.map((faq, index) => (
-              <Reveal key={faq.q} delay={index * 0.04}>
-                <div>
-                  <h3 className="font-serif text-xl text-ivory">{faq.q}</h3>
-                  <p className="mt-2 text-sm font-light leading-relaxed text-ivory/70">{faq.a}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <FaqAccordion items={FAQS} />
         </div>
       </section>
     </>
