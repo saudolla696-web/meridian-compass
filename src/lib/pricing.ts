@@ -166,7 +166,7 @@ export const DUBAI_PACKAGES: readonly PricingPackage[] = [
   {
     name: "Business Website",
     price: "AED 4,500",
-    sub: "once-off build + AED 700/month Meridian Care",
+    sub: "once-off build + AED 1,500/month Meridian Care",
     items: [
       "Custom site, up to 6 pages",
       "Mobile-first, fast-loading design",
@@ -179,7 +179,7 @@ export const DUBAI_PACKAGES: readonly PricingPackage[] = [
   {
     name: "Bilingual Website",
     price: "AED 6,500",
-    sub: "once-off build + AED 700/month Meridian Care",
+    sub: "once-off build + AED 1,500/month Meridian Care",
     items: [
       "Everything in Business Website",
       "English and Arabic versions of every page",
