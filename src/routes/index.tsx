@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { FaqAccordion, buildFaqJsonLd } from "../components/site/FaqAccordion";
+import { WebsiteShowcase } from "../components/site/WebsiteShowcase";
 import { AUDIT_CREDIT, AUDIT_LABEL, FAQS, HOME_URL, SERVICES, STEPS } from "../lib/site-content";
-import { PROOF_CONTENT } from "../lib/proof-content";
+import { GHOST_PROOF } from "../lib/proof-content";
 
 const HOME_FAQ_QUESTIONS = [
   "What is the Visibility Audit?",
@@ -66,38 +67,34 @@ function Hero() {
         </div>
         <p className="mt-5 text-sm text-ivory/75">{AUDIT_CREDIT}</p>
         <p className="mt-2 text-sm text-slate-muted">Run by Saud Zeyn Olla · Durban, KZN</p>
-        {PROOF_CONTENT.caseStudy.permissionConfirmed && (
-          <Link
-            to="/case-studies/$id"
-            params={{ id: "interceptor-rapid-response" }}
-            className="mt-2 inline-flex min-h-11 items-center text-sm text-gold-soft underline underline-offset-4"
-          >
-            See the website built for Interceptor Rapid Response
-          </Link>
-        )}
+        <a
+          href="#featured-work"
+          className="mt-2 inline-flex min-h-11 items-center text-sm text-gold-soft underline underline-offset-4"
+        >
+          See the website built for {GHOST_PROOF.name}
+        </a>
       </div>
     </section>
   );
 }
 
 function Proof() {
-  const proof = PROOF_CONTENT.caseStudy;
-  if (!proof.permissionConfirmed) return null;
+  const proof = GHOST_PROOF;
   return (
-    <section className="bg-[#0c1a30]/70 px-6 py-20 md:py-28">
+    <section id="featured-work" className="scroll-mt-16 bg-[#0c1a30]/70 px-6 py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.9fr_1.1fr]">
         <Reveal className="order-2 md:order-first">
-          <div className="mx-auto max-w-[20rem] overflow-hidden border border-gold/25 bg-[#060D18] p-2">
-            <img
-              src={proof.screenshot.src}
-              width={proof.screenshot.width}
-              height={proof.screenshot.height}
-              alt="Mobile website built for Interceptor Rapid Response"
-              className="h-auto w-full"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          <WebsiteShowcase
+            id="ghost-mobile-showcase"
+            title="Ghost on mobile"
+            description="Scroll inside to see the mobile homepage from header to footer."
+            websiteUrl={`https://www.${proof.domain}/`}
+            screenshot={proof.mobileHomepage}
+            sizes="(min-width: 26rem) 24rem, calc(100vw - 2rem)"
+            alt="Ghost’s mobile homepage showing its navigation, menu links, restaurant story, directions, reservations and footer."
+            loading="lazy"
+            className="mx-auto max-w-sm"
+          />
         </Reveal>
         <Reveal delay={0.1}>
           <div className="label-eyebrow mb-4">Verified work</div>
@@ -128,7 +125,7 @@ function Proof() {
           </div>
           <Link
             to="/case-studies/$id"
-            params={{ id: "interceptor-rapid-response" }}
+            params={{ id: proof.id }}
             className="mt-4 inline-flex min-h-11 items-center text-gold-soft underline underline-offset-4"
           >
             Read the case study

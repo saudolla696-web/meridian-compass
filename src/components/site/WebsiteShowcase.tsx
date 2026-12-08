@@ -8,6 +8,7 @@ type WebsiteShowcaseProps = {
   description: string;
   websiteUrl: string;
   screenshot: WebsiteScreenshot;
+  sizes?: string;
   alt: string;
   loading?: "eager" | "lazy";
   className?: string;
@@ -20,6 +21,7 @@ export function WebsiteShowcase({
   description,
   websiteUrl,
   screenshot,
+  sizes = "(min-width: 1200px) 1152px, calc(100vw - 2rem)",
   alt,
   loading,
   className,
@@ -71,7 +73,7 @@ export function WebsiteShowcase({
         <img
           src={screenshot.src}
           srcSet={`${screenshot.smallSrc} ${screenshot.smallWidth}w, ${screenshot.src} ${screenshot.width}w`}
-          sizes="(min-width: 1200px) 1152px, calc(100vw - 2rem)"
+          sizes={sizes}
           width={screenshot.width}
           height={screenshot.height}
           alt={alt}

@@ -1,4 +1,9 @@
-import { GHOST_HOMEPAGE, PROOF_CONTENT, type WebsiteScreenshot } from "./proof-content";
+import {
+  GHOST_HOMEPAGE,
+  GHOST_PROOF,
+  PROOF_CONTENT,
+  type WebsiteScreenshot,
+} from "./proof-content";
 
 export const SITE_URL = "https://www.meridiandigital.co.za";
 export const HOME_URL = `${SITE_URL}/`;
@@ -153,10 +158,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     results: `${PROOF_CONTENT.caseStudy.metrics.source} · ${PROOF_CONTENT.caseStudy.metrics.dateRange}: ${PROOF_CONTENT.caseStudy.metrics.items.join(" · ")}.`,
   },
   {
-    id: "ghost-portuguese-inspired",
-    domain: "ghostportugueseinspired.co.za",
+    id: GHOST_PROOF.id,
+    domain: GHOST_PROOF.domain,
     initials: "GPI",
-    name: "Ghost Portuguese Inspired",
+    name: GHOST_PROOF.name,
     meta: "Portuguese-Inspired Restaurant · Ballito, KwaZulu-Natal",
     body: "A website for Ghost Portuguese Inspired in Ballito, with menu links, table enquiries, directions and WhatsApp contact.",
     image: "/proof-ghost-desktop.jpg",
@@ -167,9 +172,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       screenshot: GHOST_HOMEPAGE,
       alt: "Full desktop capture of the Ghost homepage, from its navigation and menu links through the restaurant story, location, reservations and footer.",
     },
-    brief:
-      "Give diners a clear way to browse the menu, find the restaurant in Ballito and enquire about a table.",
+    brief: `${GHOST_PROOF.before} The new site gives diners a clear way to browse the menu, find the restaurant in Ballito and enquire about a table.`,
     whatWeBuilt:
       "A mobile-friendly restaurant website with prominent menu and reservation links, the restaurant’s story, opening hours, directions and a direct WhatsApp enquiry option.",
+    results: `${GHOST_PROOF.metrics.source} · ${GHOST_PROOF.metrics.dateRange}: ${GHOST_PROOF.metrics.items.join(" · ")}.`,
   },
 ];
