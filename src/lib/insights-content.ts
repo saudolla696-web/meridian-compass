@@ -24,7 +24,7 @@ export const INSIGHTS: Insight[] = [
     excerpt:
       "Five practical elements that help a South African service-business website earn trust and make the next step obvious.",
     date: "2026-10-19",
-    updatedOn: "2026-12-06",
+    updatedOn: "2026-12-14",
     serviceTo: "/services/web-design",
     serviceLabel: "See what our web design service includes",
     example:
@@ -35,9 +35,9 @@ export const INSIGHTS: Insight[] = [
     },
     category: "Web Design",
     body: [
-      "A good small-business website does not need to be clever. It needs to explain what you do, why a customer should trust you, where you work and what to do next — especially on a phone.",
+      "Make four things clear on a phone: what you do, where you work, why customers can trust you and how to enquire.",
       "Start with a specific headline, a clear call or WhatsApp action, proof such as reviews or qualifications, and pages for the services people actually search for. Add fast loading, real photos and contact details that match your Google Business Profile.",
-      "Before paying for more traffic, make sure the website gives a visitor enough confidence to enquire. More clicks to an unclear site rarely create more leads.",
+      "Before paying for more traffic, test the enquiry route on a phone.",
     ],
   },
   {
@@ -46,7 +46,7 @@ export const INSIGHTS: Insight[] = [
     excerpt:
       "The local-search essentials that help your business appear when customers search for your service in Durban, Ballito, Umhlanga and beyond.",
     date: "2026-10-16",
-    updatedOn: "2026-12-06",
+    updatedOn: "2026-12-14",
     serviceTo: "/services/seo",
     serviceLabel: "See what a local SEO audit and monthly plan cover",
     example:
@@ -62,7 +62,7 @@ export const INSIGHTS: Insight[] = [
     category: "Local SEO",
     body: [
       "Local SEO starts with consistency. Your business name, address, phone number, service areas and opening hours should match on your website, Google Business Profile and reputable directories.",
-      "Build a useful page for every core service and each genuine location you serve. Include real proof, local context and an easy route to call or WhatsApp — not thin pages that simply swap a town name.",
+      "Give each core service a useful page. Add a location page when you have distinct local information, recent work or specific coverage to share.",
       "Review your Google Business Profile regularly. Choose accurate categories, add current images, answer questions and invite customers to leave honest reviews.",
     ],
   },
@@ -72,7 +72,7 @@ export const INSIGHTS: Insight[] = [
     excerpt:
       "Your Maps listing is often the first impression. Here is what to fix before customers choose a competitor.",
     date: "2026-10-10",
-    updatedOn: "2026-12-06",
+    updatedOn: "2026-12-14",
     serviceTo: "/services/google-business-profile",
     serviceLabel: "See how we set up and manage Google Business Profiles",
     example:
@@ -83,9 +83,9 @@ export const INSIGHTS: Insight[] = [
     },
     category: "Google Business Profile",
     body: [
-      "A Google Business Profile is not a set-and-forget listing. It is a live trust signal that customers use to compare businesses before visiting a website.",
+      "Customers use your Google Business Profile to check hours, reviews, services and contact details.",
       "Use the correct primary category, complete every service and service-area field, add recent photos and keep opening hours accurate. Link to the most relevant service page on your site, not only the home page.",
-      "The biggest conversion wins are usually simple: a working phone number, a monitored review process, clear responses to questions and proof that the listing reflects the business today.",
+      "Test the phone number and links, answer questions and keep the profile current.",
     ],
   },
   {
@@ -94,7 +94,7 @@ export const INSIGHTS: Insight[] = [
     excerpt:
       "Answer Engine Optimisation helps AI tools understand what your business does, where you operate and why you are a credible answer.",
     date: "2026-10-03",
-    updatedOn: "2026-12-06",
+    updatedOn: "2026-12-14",
     serviceTo: "/services/aeo",
     serviceLabel: "See how Meridian Digital approaches AI search optimisation",
     example:
@@ -105,9 +105,9 @@ export const INSIGHTS: Insight[] = [
     },
     category: "AEO",
     body: [
-      "Answer Engine Optimisation is the work of making your site easy for AI-assisted search to understand. It does not replace SEO; it builds on the same clear, useful information customers need.",
+      "Answer Engine Optimisation makes your site easier for AI-assisted search to understand. It builds on the same useful content and crawlable pages as SEO.",
       "Use precise service descriptions, location information, helpful FAQs, authoritatively written pages and structured data where it fits. Make sure the facts on your website agree with trusted sources such as your Google Business Profile.",
-      "The goal is not to manipulate an AI answer. It is to give search systems enough accurate, well-structured evidence to recognise when your business is a relevant recommendation.",
+      "Give search systems accurate facts and evidence to use when your business is relevant to a question.",
     ],
   },
 ];

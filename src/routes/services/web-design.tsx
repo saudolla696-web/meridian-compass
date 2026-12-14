@@ -6,8 +6,8 @@ import { SITE_URL, ORGANIZATION_ID, buildBreadcrumbJsonLd } from "../../lib/site
 
 const FAQS = [
   {
-    q: "How fast is 'days, not months'?",
-    a: "Most builds go live within the first week. Speed comes from a modern toolchain and a tight process, not from cutting corners — you'll see the site before it launches and nothing goes live without your sign-off.",
+    q: "How long does a website build take?",
+    a: "We agree a schedule based on the scope, content and feedback. You approve the site before launch.",
   },
   {
     q: "Do I own the site once it's built?",
@@ -30,7 +30,7 @@ const FAQS = [
 export const Route = createFileRoute("/services/web-design")({
   head: () => ({
     meta: [
-      { title: "Web Design in KZN That Wins Enquiries | Meridian Digital" },
+      { title: "Web Design in KwaZulu-Natal | Meridian Digital" },
       {
         name: "description",
         content:
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/services/web-design")({
       { property: "og:title", content: "Web Design | Meridian Digital" },
       {
         property: "og:description",
-        content: "A site that works on every phone and turns visitors into phone calls.",
+        content: "Mobile-friendly websites with clear services and easy ways to enquire.",
       },
       { property: "og:url", content: `${SITE_URL}/services/web-design` },
     ],
@@ -84,26 +84,19 @@ function WebDesignPage() {
               Websites that make it easy to enquire
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              Most small business websites don't lose customers because the business is bad — they
-              lose customers because the website is slow, outdated, or doesn't work properly on a
-              phone. A visitor who's already decided they need what you sell will leave for a
-              competitor in seconds if your site makes them work to trust you. We build sites that
-              don't make people work.
+              We build mobile-friendly websites that explain what you do and give customers a clear
+              way to call, message or enquire.
             </p>
           </Reveal>
 
           <Reveal delay={0.1}>
             <div className="mt-16">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Live in days, not months
+                Agree on the timeline up front
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                A modern toolchain and a tight process mean most builds go live within the first
-                week of starting — not the six-to-twelve-week timelines common with traditional web
-                agencies. That speed doesn't come from cutting corners. It comes from not wasting
-                time on the boilerplate: the time we save on scaffolding goes straight into your
-                actual brand, copy, and structure. You see the site before it launches, and nothing
-                goes live without your sign-off.
+                We agree the scope and delivery schedule before work starts. You see the site in
+                review and approve it before launch.
               </p>
             </div>
           </Reveal>
@@ -114,24 +107,20 @@ function WebDesignPage() {
                 Discovery, build, launch, care
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light mb-4">
-                <strong className="text-ivory">Discovery</strong> — we map your business, your
-                customers, and what your competitors are already doing before a single page is
-                designed.
+                <strong className="text-ivory">Discovery</strong>. We agree who the site serves,
+                what it needs to say and how customers will enquire.
               </p>
               <p className="text-ivory/70 leading-relaxed font-light mb-4">
-                <strong className="text-ivory">Build</strong> — your site takes shape, written with
-                intent rather than filler copy, on infrastructure built for speed rather than a
-                bloated page builder.
+                <strong className="text-ivory">Build</strong>. We design and build the pages, write
+                the agreed copy and check the site on mobile.
               </p>
               <p className="text-ivory/70 leading-relaxed font-light mb-4">
-                <strong className="text-ivory">Launch</strong> — you go live once you've reviewed
-                and approved it, with search visibility, Google Business Profile, and answer-engine
-                structure already wired in rather than bolted on afterward.
+                <strong className="text-ivory">Launch</strong>. We check the site, enquiry links and
+                search setup with you before it goes live.
               </p>
               <p className="text-ivory/70 leading-relaxed font-light">
-                <strong className="text-ivory">Monthly care</strong> — the retainer keeps the site
-                secure, keeps small content changes moving, and keeps the SEO and AEO work active,
-                so the build doesn't sit idle the moment it's live.
+                <strong className="text-ivory">Monthly care</strong>. Hosting, maintenance and
+                ongoing search work follow the package you choose.
               </p>
             </div>
           </Reveal>

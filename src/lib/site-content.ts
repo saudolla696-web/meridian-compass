@@ -11,7 +11,6 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const FOUNDER_ID = `${SITE_URL}/about#saud-zeyn-olla`;
 export const POSITIONING = "Web design, Google and AI search for KwaZulu-Natal businesses.";
 export const AUDIT_LABEL = "Book a Visibility Audit (R1,500)";
-export const AUDIT_CREDIT = "Credited toward your first month when you proceed.";
 
 export function buildBreadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
@@ -66,8 +65,8 @@ export const STEPS = [
 
 export const FAQS = [
   {
-    q: "How fast is 'days, not months'?",
-    a: "Most builds go live within the first week. Speed comes from a modern toolchain and a tight process, not from cutting corners — you'll see the site before it launches and nothing goes live without your sign-off.",
+    q: "How long does a website build take?",
+    a: "We agree the timeline after reviewing your scope, content and feedback needs. You approve the site before it goes live.",
   },
   {
     q: "What is the Visibility Audit?",
@@ -90,10 +89,10 @@ export const FAQS = [
   },
   {
     q: "Do you have client case studies?",
-    a: "Yes. We have permission to show the website built for Interceptor Rapid Response, a PSIRA-registered commercial security company in KwaZulu-Natal.",
+    a: "Yes. See the websites we built for Ghost Portuguese Inspired in Ballito and Interceptor Rapid Response in Durban.",
     link: {
-      href: "/case-studies/interceptor-rapid-response",
-      label: "Read the Interceptor case study",
+      href: "/case-studies",
+      label: "View case studies",
     },
   },
   {

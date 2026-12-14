@@ -71,24 +71,19 @@ function Page() {
               Websites and search for law firms
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              Someone searching for legal help searches specifically — "conveyancing attorney
-              Durban," "labour law advice Pietermaritzburg" — not a vague "lawyer near me." A
-              website built around one generic services page misses almost all of those searches. A
-              site built around your actual practice areas and actual towns catches them.
+              We build websites that explain your firm’s practice areas, where you work and how to
+              arrange a consultation.
             </p>
           </Reveal>
 
           <Reveal delay={0.1}>
             <div className="mt-16">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Practice-area pages, not one page trying to cover everything
+                Explain your practice areas
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                A single page that lists conveyancing, family law, litigation, and commercial law in
-                one paragraph each doesn't rank strongly for any specific search — search engines
-                reward depth on a topic, not a shallow mention across many. A dedicated page for
-                each practice area, written properly rather than templated, gives each one a genuine
-                chance to show up when someone searches specifically for it.
+                Give each core practice area a useful page that explains the work you handle and how
+                to enquire.
               </p>
             </div>
           </Reveal>
@@ -96,15 +91,11 @@ function Page() {
           <Reveal delay={0.15}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Professional presentation that matches the seriousness of the work
+                Make credentials easy to find
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Clients hiring an attorney are making a decision with real consequences, and they're
-                reading the site for signals of competence and seriousness — clear information about
-                your admission and experience, plain-language explanations instead of dense jargon,
-                and a design that looks considered rather than assembled from a generic template.
-                What the site looks and reads like becomes part of the first impression before
-                you've said a word.
+                Show the team, relevant admissions and experience, with the firm’s approval before
+                publication.
               </p>
             </div>
           </Reveal>
@@ -112,14 +103,11 @@ function Page() {
           <Reveal delay={0.2}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Being findable by town, not just by proximity
+                Show where you serve clients
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Being explicit about the specific towns and areas you serve — in your content, and
-                in your Google Business Profile — is what lets you show up for searches like
-                "conveyancing attorney Pietermaritzburg" rather than relying on generic
-                proximity-based results alone. That specificity is exactly what most law firm
-                websites skip.
+                List the towns or areas you serve and make office and consultation details easy to
+                find.
               </p>
             </div>
           </Reveal>
@@ -127,15 +115,11 @@ function Page() {
           <Reveal delay={0.22}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                What most firm websites get wrong
+                Explain what happens next
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                A site built years ago and never revisited, practice areas listed but never
-                explained, and a contact page with no clear next step for someone ready to enquire.
-                None of that reflects badly on the quality of the legal work — it just means the
-                website isn't doing its part of the job. The fix isn't a redesign for its own sake;
-                it's making sure the site actually says, clearly, what you do, where you do it, and
-                how someone gets in touch.
+                Tell prospects how to contact the firm and what information to have ready for an
+                initial conversation.
               </p>
             </div>
           </Reveal>

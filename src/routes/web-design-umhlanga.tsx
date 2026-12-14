@@ -11,7 +11,7 @@ const FAQS = [
   },
   {
     q: "Do you serve businesses in La Lucia and Mount Edgecombe too?",
-    a: "Yes — they're part of the same effective market as Umhlanga, and we build your Google Business Profile and content to name those areas explicitly rather than treating Umhlanga as an isolated suburb.",
+    a: "Yes. We can include the nearby areas you serve on your website and Google Business Profile.",
   },
   {
     q: "We're a hospitality business — does that change the approach?",
@@ -84,15 +84,11 @@ function Page() {
           <Reveal delay={0.1}>
             <div className="mt-16">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                A business district, not just a beach suburb
+                Make your business easy to check
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Umhlanga Ridge and the surrounding office parks have pulled a genuine concentration
-                of corporate headquarters, financial services firms, and professional practices up
-                from the Durban CBD over the past decade — alongside the tourism and hospitality
-                businesses the area has always had. That mix means the market here judges
-                credibility differently to a purely residential suburb: a thin or generic site
-                undercuts a corporate address the way a messy office would.
+                Give clients clear service information, relevant credentials and a way to arrange a
+                first appointment.
               </p>
             </div>
           </Reveal>
@@ -100,14 +96,11 @@ function Page() {
           <Reveal delay={0.12}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Built for a higher-expectation audience
+                Put bookings within reach
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Umhlanga's customer base — corporate clients, affluent residents, and visitors
-                staying along the beachfront — tends to research more thoroughly and expect more
-                polish before making contact, whether that's booking a table, choosing a
-                professional service, or picking a contractor for a coastal property. The site needs
-                to look the part: fast, clean, and clearly credible, not just present.
+                For hospitality, keep the menu, hours, directions and booking link easy to find on a
+                phone.
               </p>
             </div>
           </Reveal>
@@ -115,14 +108,11 @@ function Page() {
           <Reveal delay={0.15}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Serving the wider North Coast corridor
+                Show where you serve customers
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                A lot of businesses based in Umhlanga also genuinely serve La Lucia, Mount
-                Edgecombe, and further up toward Ballito and the North Coast — and we build the site
-                and Google Business Profile to reflect that actual service area rather than treating
-                Umhlanga as an isolated postcode, so you show up for the nearby searches too, not
-                just the ones that name Umhlanga specifically.
+                Explain whether you serve Umhlanga, nearby suburbs or the wider North Coast, and
+                keep your listings consistent.
               </p>
             </div>
           </Reveal>
@@ -130,14 +120,11 @@ function Page() {
           <Reveal delay={0.18}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                What we usually find here
+                Keep contact details current
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                The most common gap isn't a badly designed site — Umhlanga businesses are often more
-                design-conscious than most — it's one that hasn't kept up with the area's own
-                growth: a Google Business Profile still listing an old suburb boundary, no mention
-                of the newer office developments nearby, or a site that reads more like a brochure
-                than something built to convert a specific, high-intent local search.
+                Check that enquiries reach the right person and that customers can get the same
+                answer from your website and Google profile.
               </p>
             </div>
           </Reveal>
@@ -146,9 +133,9 @@ function Page() {
             <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
               <h2 className="font-serif text-ivory text-xl mb-3">How we build it</h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Same process everywhere: discovery, build, launch, ongoing care — live in days, not
-                months. Get Online is R10,000 once-off plus R999/month Meridian Care; visibility
-                packages start at R7,500 once-off plus R3,500/month. See the full breakdown on the{" "}
+                We confirm the scope and timeline before work starts. Get Online is R10,000 once-off
+                plus R999/month Meridian Care; visibility packages start at R7,500 once-off plus
+                R3,500/month. See the full breakdown on the{" "}
                 <a
                   href="/services/web-design"
                   className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"

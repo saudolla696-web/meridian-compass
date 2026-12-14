@@ -94,7 +94,7 @@ function AboutPage() {
       <section className="px-6 py-20">
         <div className="mx-auto max-w-3xl">
           <Reveal>
-            <h2 className="font-serif text-3xl text-ivory md:text-4xl">Who you are paying</h2>
+            <h2 className="font-serif text-3xl text-ivory md:text-4xl">Business details</h2>
             <dl className="mt-8 space-y-4 text-sm font-light leading-relaxed text-ivory/75">
               <div>
                 <dt className="label-eyebrow mb-1">Trading as</dt>

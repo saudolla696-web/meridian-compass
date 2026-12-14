@@ -74,11 +74,11 @@ const FAQS = [
   },
   {
     q: "How long does a build take?",
-    a: "Most builds go live within the first week. You see the site before it launches and nothing goes live without your sign-off.",
+    a: "We agree a timeline based on your scope and content. You review and approve the site before it goes live.",
   },
   {
     q: "Do you guarantee Google rankings?",
-    a: "No. Nobody can honestly guarantee a position on Google. We commit to the work and the reporting: each month you see what we did and what moved.",
+    a: "Search rankings can change. On monthly plans, we report the work completed and the changes we can measure.",
   },
   {
     q: "What if I already have a website?",
@@ -104,7 +104,7 @@ function DubaiPage() {
               visibility on Google, Maps and AI search. We work remotely from Durban, South Africa,
               and price our work in AED.
             </p>
-            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="cta-row mt-7">
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
@@ -206,7 +206,7 @@ function DubaiPage() {
             <div className="text-center">
               <div className="label-eyebrow mb-4">Pricing in AED</div>
               <h2 className="font-serif text-3xl text-ivory md:text-4xl">
-                Know what you are paying, in your currency.
+                Website and search packages
               </h2>
             </div>
           </Reveal>
@@ -250,7 +250,7 @@ function DubaiPage() {
                 rel="noopener noreferrer"
                 className="btn-gold btn-gold-hover mt-7"
               >
-                Book a Visibility Audit on WhatsApp
+                Book audit on WhatsApp
               </a>
             </div>
           </Reveal>

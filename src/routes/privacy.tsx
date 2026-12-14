@@ -36,14 +36,14 @@ function PrivacyPage() {
           <h1 className="font-serif text-4xl leading-tight text-ivory md:text-5xl">
             Privacy Policy
           </h1>
-          <p className="mt-3 text-sm text-slate-muted">Last updated: 1 December 2026</p>
+          <p className="mt-3 text-sm text-slate-muted">Last updated 14 December 2026</p>
           <div className="mt-10 space-y-8 font-light leading-relaxed text-ivory/75">
             <div>
               <h2 className="font-serif text-2xl text-ivory">Who is responsible</h2>
               <p className="mt-2">
                 Meridian Digital is operated by Saud Zeyn Olla, a sole proprietor in Durban,
-                KwaZulu-Natal, South Africa. Saud is the responsible party and information officer
-                for the purposes of the Protection of Personal Information Act (POPIA). Contact:{" "}
+                KwaZulu-Natal, South Africa. Saud is the responsible party for the purposes of the
+                Protection of Personal Information Act (POPIA). For privacy requests, email{" "}
                 <a href="mailto:saud@meridiandigital.co.za" className={link}>
                   saud@meridiandigital.co.za
                 </a>
@@ -58,8 +58,8 @@ function PrivacyPage() {
                 or message us on WhatsApp, we receive the details you share with us there.
               </p>
               <p className="mt-2">
-                To protect the form from spam we use a hidden field and a timing check. These do not
-                identify you. This website does not use advertising trackers.
+                The form uses a hidden field and a timing check to reduce spam. Hosting and font
+                providers may receive technical details such as your IP address when the page loads.
               </p>
             </div>
             <div>
@@ -68,6 +68,9 @@ function PrivacyPage() {
                 We use your details to reply to your enquiry, to prepare a Visibility Audit or
                 quote, and to deliver services you ask us to provide. We do not sell your
                 information.
+              </p>
+              <p className="mt-2">
+                Providing these details is voluntary. We need your contact details to reply.
               </p>
             </div>
             <div>

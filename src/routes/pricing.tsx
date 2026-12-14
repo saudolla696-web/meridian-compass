@@ -81,9 +81,7 @@ function PricingPage() {
           <Reveal>
             <div className="text-center">
               <div className="label-eyebrow mb-4">Online Stores</div>
-              <h2 className="font-serif text-3xl text-ivory md:text-4xl">
-                Sell online, without the guesswork.
-              </h2>
+              <h2 className="font-serif text-3xl text-ivory md:text-4xl">Online store builds</h2>
               <p className="mx-auto mt-4 max-w-2xl font-light leading-relaxed text-ivory/65">
                 E-commerce websites for South African businesses. Pick the build that matches your
                 catalogue, then decide whether you want us to look after the store once it is live.
@@ -100,9 +98,7 @@ function PricingPage() {
           <Reveal>
             <div className="mt-16 text-center">
               <div className="label-eyebrow mb-4">Store Care</div>
-              <h3 className="font-serif text-2xl text-ivory md:text-3xl">
-                Keep the store safe, current and selling.
-              </h3>
+              <h3 className="font-serif text-2xl text-ivory md:text-3xl">Monthly store care</h3>
               <p className="mx-auto mt-4 max-w-2xl font-light leading-relaxed text-ivory/65">
                 Optional monthly care for stores we build. Month-to-month, with a plain monthly
                 summary of what we did.
@@ -131,9 +127,7 @@ function PricingPage() {
           <Reveal>
             <div className="text-center">
               <div className="label-eyebrow mb-4">Website + Visibility</div>
-              <h2 className="font-serif text-3xl text-ivory md:text-4xl">
-                Start with the right foundation.
-              </h2>
+              <h2 className="font-serif text-3xl text-ivory md:text-4xl">Website packages</h2>
               <p className="mx-auto mt-4 max-w-2xl font-light leading-relaxed text-ivory/65">
                 For a new website or one that needs replacing. Get Online includes monthly website
                 care. Get Found and Get Chosen have a lower upfront build fee and a higher monthly
@@ -183,7 +177,7 @@ function PricingPage() {
             <div className="text-center">
               <div className="label-eyebrow mb-4">SEO &amp; AEO</div>
               <h2 className="font-serif text-3xl text-ivory md:text-4xl">
-                Grow what you already have.
+                Search visibility plans
               </h2>
               <p className="mx-auto mt-4 max-w-2xl font-light leading-relaxed text-ivory/65">
                 For existing sites that need to show up more consistently in Google, Maps and AI

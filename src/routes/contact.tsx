@@ -36,7 +36,6 @@ function ContactPage() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-24">
         <Reveal>
           <div>
-            <div className="label-eyebrow mb-4">Visibility Audit</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
               Book a Visibility Audit
             </h1>
@@ -46,8 +45,8 @@ function ContactPage() {
               toward your first month.
             </p>
             <p className="text-ivory/70 leading-relaxed font-light text-[1.02rem] max-w-md">
-              We’ll tell you plainly what is working, what needs attention, and whether your site
-              needs rebuilding before we recommend a plan.
+              You’ll get a clear list of improvements and an assessment of whether a rebuild makes
+              sense.
             </p>
             <p className="mt-5 max-w-md text-sm font-light leading-relaxed text-slate-muted">
               Meridian Digital is run by{" "}

@@ -85,13 +85,11 @@ function Page() {
           <Reveal delay={0.1}>
             <div className="mt-16">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                A different municipality, a different local market
+                Show your North Coast coverage
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Ballito falls under KwaDukuza, not the eThekwini metro that covers Durban and
-                Umhlanga — a distinction that matters for how your Google Business Profile and local
-                content should be structured, since it's genuinely a separate local market with its
-                own service-area logic, not just another Durban suburb.
+                Name Ballito and the nearby areas you actually serve. Use the same coverage on your
+                website and Google Business Profile.
               </p>
             </div>
           </Reveal>
@@ -99,15 +97,11 @@ function Page() {
           <Reveal delay={0.12}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Built for new residents finding their feet
+                Help new customers decide
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                A large share of Ballito's population moved there relatively recently, which means a
-                steady stream of people searching for a plumber, an attorney, a doctor, or a school
-                with no existing local knowledge or word-of-mouth to fall back on. That's a genuine
-                advantage for a business with a strong online presence — the usual reliance on
-                reputation and referral carries a lot less weight when much of your potential
-                customer base just arrived.
+                Show real photos, explain what you offer and give visitors a clear next step,
+                whether it’s a booking or a quote.
               </p>
             </div>
           </Reveal>
@@ -115,14 +109,11 @@ function Page() {
           <Reveal delay={0.15}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                The seasonal surge, and building for it
+                Prepare for holiday enquiries
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Ballito's population swells significantly over the December holiday period, and
-                search behaviour swells with it — short-term, high-intent searches from visitors
-                needing anything from a restaurant booking to an emergency repair. A site and Google
-                Business Profile that are accurate and fast matter more in that window than almost
-                any other time of year, and it's exactly when an outdated listing costs the most.
+                Keep menus, holiday hours and booking links current so visitors can make plans from
+                their phones.
               </p>
             </div>
           </Reveal>
@@ -130,14 +121,11 @@ function Page() {
           <Reveal delay={0.18}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                What we usually find here
+                See a Ballito example
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Ballito is growing fast enough that a lot of local businesses have websites that
-                haven't kept pace — built for a smaller town a few years ago, before the current
-                wave of development and new residents. A Google Business Profile that still reflects
-                an older, quieter Ballito undersells a business that's actually operating in one of
-                the fastest-changing markets on the coast.
+                Ghost Portuguese Inspired’s website puts menu links, table enquiries and directions
+                within reach.
               </p>
             </div>
           </Reveal>
@@ -146,9 +134,9 @@ function Page() {
             <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
               <h2 className="font-serif text-ivory text-xl mb-3">How we build it</h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Same process everywhere: discovery, build, launch, ongoing care — live in days, not
-                months. Get Online is R10,000 once-off plus R999/month Meridian Care; visibility
-                packages start at R7,500 once-off plus R3,500/month. See the full breakdown on the{" "}
+                We confirm the scope and timeline before work starts. Get Online is R10,000 once-off
+                plus R999/month Meridian Care; visibility packages start at R7,500 once-off plus
+                R3,500/month. See the full breakdown on the{" "}
                 <a
                   href="/services/web-design"
                   className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"

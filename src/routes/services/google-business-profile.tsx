@@ -7,7 +7,7 @@ import { SITE_URL, ORGANIZATION_ID, buildBreadcrumbJsonLd } from "../../lib/site
 const FAQS = [
   {
     q: "I already have a Google Business Profile. Why would I need help with it?",
-    a: "Most profiles we look at are missing photos, have incomplete or outdated categories and service lists, or haven't had a post or a reply to a review in over a year. Having a profile isn't the same as having one that's actually working for you.",
+    a: "We check whether your categories, services, photos, hours and contact details still match the business.",
   },
   {
     q: "How do reviews affect ranking?",
@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: "Do you handle review responses for me?",
-    a: "Yes, as part of the monthly retainer. Reviews get a considered, on-brand response — not a copy-pasted 'Thank you for your feedback' that reads like nobody's actually reading them.",
+    a: "Yes. The monthly plan includes thoughtful responses to customer reviews.",
   },
 ];
 

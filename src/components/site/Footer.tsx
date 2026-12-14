@@ -27,8 +27,7 @@ export function Footer({ showLocalOffers = true }: { showLocalOffers?: boolean }
               </span>
             </Link>
             <p className="mt-4 text-base leading-relaxed text-slate-muted lg:mt-7">
-              Websites, Google visibility and AI search for KwaZulu-Natal businesses that need to be
-              found and chosen.
+              Run by Saud Zeyn Olla · Durban, KZN
             </p>
             <div className="mt-3 lg:mt-6 lg:space-y-2">
               <a href={`mailto:${email}`} className={linkClass}>
@@ -102,11 +101,18 @@ export function Footer({ showLocalOffers = true }: { showLocalOffers?: boolean }
               <Link to="/privacy" className={linkClass}>
                 Privacy Policy
               </Link>
+              <Link to="/terms" className={linkClass}>
+                Business Details & Terms
+              </Link>
             </div>
           </nav>
 
           <nav aria-label="Service areas">
-            <h2 className={headingClass}>Areas</h2>
+            <h2 className={headingClass}>
+              <Link to="/service-areas" className="hover:text-gold-soft">
+                Areas
+              </Link>
+            </h2>
             <div className="lg:space-y-3">
               <Link to="/web-design-durban" className={linkClass}>
                 Durban
@@ -128,10 +134,7 @@ export function Footer({ showLocalOffers = true }: { showLocalOffers?: boolean }
         </div>
 
         <div className="mt-9 flex flex-col gap-2 border-t border-white/10 pt-6 text-sm leading-relaxed text-slate-muted lg:mt-14 lg:flex-row lg:items-center lg:justify-between lg:text-xs">
-          <p>
-            © 2026 Meridian Digital. Operated by Saud Zeyn Olla. Durban, KwaZulu-Natal, South
-            Africa.
-          </p>
+          <p>© 2026 Meridian Digital</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <a
               href="https://www.linkedin.com/company/meridian-digital-holdings/"

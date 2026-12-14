@@ -19,11 +19,11 @@ const FAQS = [
   },
   {
     q: "What is structured data / schema markup, and why does it help?",
-    a: "It's a small block of code on each page that states facts about your business in a format machines can parse directly — your name, phone number, service area, FAQ answers — instead of making a system guess by reading paragraphs. It's the difference between telling someone your hours and hoping they infer it from a sentence.",
+    a: "Structured data helps search systems read facts such as your business name, service areas and contact details.",
   },
   {
     q: "Is AEO a replacement for SEO?",
-    a: "No — they work together. Good AEO structure (clean HTML, clear answers, schema markup) tends to help traditional SEO too, and a technically solid SEO foundation is what makes AEO possible in the first place. We don't treat them as separate budgets.",
+    a: "AEO builds on SEO. Both benefit from accurate, crawlable pages that answer real customer questions.",
   },
   {
     q: "How do you check whether the work is helping?",

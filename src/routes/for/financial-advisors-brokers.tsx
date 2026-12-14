@@ -84,15 +84,11 @@ function Page() {
           <Reveal delay={0.1}>
             <div className="mt-16">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Your FSP licence, displayed like it matters
+                Make credentials easy to check
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Being licensed to give financial advice is the baseline requirement a client needs
-                confirmed before they trust you with anything — and yet on most advisor and broker
-                websites, the FSP number is either missing entirely or buried in a disclosure PDF
-                nobody opens. Displaying it prominently, near your name and credentials, closes that
-                question before it's asked instead of leaving a prospect to go digging for
-                reassurance elsewhere.
+                Show your applicable licence, scope of services and contact details where prospects
+                can verify them.
               </p>
             </div>
           </Reveal>
@@ -100,15 +96,10 @@ function Page() {
           <Reveal delay={0.15}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Built for the referral-checking moment
+                Give referrals a place to learn about you
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Referrals bring the introduction; the website does the convincing that comes after
-                it. A prospect referred to you will typically search your name, your firm's name, or
-                both — and increasingly, ask an AI assistant what it can find about you. A site that
-                clearly states who you are, what you're licensed to do, and how you actually work
-                gives that referral something solid to land on. A thin or outdated site does the
-                opposite — it plants doubt exactly where a referral was supposed to remove it.
+                Explain who you help, how an initial meeting works and how to book it.
               </p>
             </div>
           </Reveal>
@@ -116,14 +107,11 @@ function Page() {
           <Reveal delay={0.2}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Compliance-aware content, not vague marketing language
+                Keep claims within your approved wording
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                We write about what you do and how you work without drifting into performance
-                promises, return guarantees, or anything that could be read as advice rather than
-                general information — content that describes your process, experience, and
-                credentials plainly, rather than the vague "financial freedom" language that reads
-                as marketing rather than substance to anyone in the industry.
+                We draft plain-language copy about your services and process for your review before
+                publication.
               </p>
             </div>
           </Reveal>
@@ -131,14 +119,11 @@ function Page() {
           <Reveal delay={0.22}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Why this matters more for regulated professions
+                Make enquiries straightforward
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Unlike a retail business, a client can't easily judge the quality of financial
-                advice before receiving it — so they rely heavily on proxy signals: licensing,
-                clarity, professionalism, and how seriously the practice presents itself. A thin or
-                generic website undercuts exactly the signals a prospective client is looking for,
-                regardless of how good the advice itself actually is.
+                Give prospects a clear route to your team and explain what to bring to a first
+                consultation.
               </p>
             </div>
           </Reveal>

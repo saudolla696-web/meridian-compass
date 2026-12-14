@@ -24,7 +24,10 @@ export const Route = createFileRoute("/case-studies/$id")({
         { property: "og:description", content: description },
         { property: "og:url", content: `${SITE_URL}/case-studies/${loaderData.id}` },
         ...(loaderData.image
-          ? [{ property: "og:image", content: `${SITE_URL}${loaderData.image}` }]
+          ? [
+              { property: "og:image", content: `${SITE_URL}${loaderData.image}` },
+              { property: "og:image:alt", content: `${loaderData.name} website capture` },
+            ]
           : []),
       ],
       links: [{ rel: "canonical", href: `${SITE_URL}/case-studies/${loaderData.id}` }],

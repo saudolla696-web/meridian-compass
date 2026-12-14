@@ -84,17 +84,11 @@ function Page() {
           <Reveal delay={0.1}>
             <div className="mt-16">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Licensing as a conversion asset, not a footnote
+                Show relevant credentials
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                A lot of trade websites bury their registration details in small print at the bottom
-                of a page, if they mention them at all. That's a missed opportunity. Customers
-                calling a plumber or electrician are often already anxious about being overcharged
-                or dealing with someone unqualified — displaying your PIRB or Department of Labour
-                registration prominently, near the top of the page and again near the contact
-                details, directly answers that anxiety before it's voiced. It's the same
-                trust-signal approach we use for FSP-licensed brokers and attorneys: put the
-                credential where the decision is being made.
+                Display the registrations or qualifications you hold, alongside the services they
+                apply to.
               </p>
             </div>
           </Reveal>
@@ -102,15 +96,10 @@ function Page() {
           <Reveal delay={0.15}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Built for how emergency searches actually work
+                Explain urgent call-outs
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Someone searching for a plumber at 11pm is not browsing — they're in a hurry, almost
-                always on a phone, and looking for the fastest path to a phone number or a message.
-                That means the site needs to load fast on mobile data, put your number and service
-                area above the fold, and avoid making anyone hunt through a menu to find out if you
-                cover their suburb. General-purpose "about us" websites are built for browsing.
-                Emergency-callout businesses need to be built for urgency.
+                Show the areas you cover, your call-out hours and the number to use for urgent jobs.
               </p>
             </div>
           </Reveal>
@@ -118,14 +107,11 @@ function Page() {
           <Reveal delay={0.2}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                WhatsApp-first, because that's where the job actually gets booked
+                Make quote requests useful
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Most trade enquiries in South Africa happen over WhatsApp, not a contact form —
-                people want to send a photo of the leak or the fuse box, ask a quick question, and
-                get a straight answer. We build the enquiry flow around that reality: a WhatsApp
-                button that opens with your number and a sensible pre-filled message, not a form
-                that sits unanswered until someone checks their inbox.
+                Use WhatsApp or a short form to collect the suburb, job type, timing and a photo
+                when helpful.
               </p>
             </div>
           </Reveal>
@@ -133,14 +119,11 @@ function Page() {
           <Reveal delay={0.22}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                What we usually find on an existing trades site
+                Keep practical details up to date
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                A site built years ago with an outdated service list, no mention of licensing at
-                all, and a contact page that's just an email address nobody checks during a
-                call-out. Fixing that isn't a redesign for its own sake — it's making sure the site
-                actually does the one job it needs to do: convince someone in a hurry that you're
-                licensed, local, and reachable right now.
+                Check your listed services, coverage and contact details so customers can tell if
+                you’re the right fit.
               </p>
             </div>
           </Reveal>

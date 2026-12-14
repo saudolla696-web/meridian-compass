@@ -21,7 +21,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const panelPrefix = useId();
   const reduce = useReducedMotion();
   return (
-    <div className="divide-y divide-white/10 border-y border-white/10">
+    <div className="divide-y divide-white/10">
       {items.map((f, i) => {
         const isOpen = open === i;
         const panelId = `${panelPrefix}-${i}`;

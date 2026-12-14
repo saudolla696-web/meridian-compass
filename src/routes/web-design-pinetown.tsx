@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: "Can you help us compete with bigger businesses that have more marketing budget?",
-    a: "Often, yes — a lot of local search ranking comes down to fundamentals (site speed, accurate listings, relevant content) rather than budget, and bigger competitors frequently neglect exactly those basics.",
+    a: "A smaller business can improve its visibility with a fast site, accurate listings and useful service pages.",
   },
 ];
 
@@ -84,15 +84,11 @@ function Page() {
           <Reveal delay={0.1}>
             <div className="mt-16">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                An industrial heartland with a trades economy to match
+                Websites for trades, suppliers and manufacturers
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                The Pinetown, Westmead, and New Germany industrial corridor has anchored
-                manufacturing, printing, and light industry in the area for generations, and that's
-                produced a dense local economy of trades, suppliers, and service businesses built
-                around it. For a plumber, electrician, or supplier working this corridor, the
-                customer searching for you is usually specific and practical — they want a phone
-                number and a service area, not a mission statement.
+                Put services, capabilities and the areas you cover where buyers can find them
+                quickly.
               </p>
             </div>
           </Reveal>
@@ -100,14 +96,11 @@ function Page() {
           <Reveal delay={0.12}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Built for practical, high-intent local searches
+                Make quoting easier
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Pinetown customers searching for a trade or service business tend to know exactly
-                what they need and want it confirmed fast — is this business licensed, do they cover
-                my suburb, can I reach them right now. A slow site or a Google Business Profile with
-                outdated hours loses that search to whichever competitor answers those questions
-                first.
+                Show the information you need for a quote, such as the job type, materials,
+                quantities or site location.
               </p>
             </div>
           </Reveal>
@@ -115,13 +108,11 @@ function Page() {
           <Reveal delay={0.15}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Serving Pinetown's surrounding suburbs and industrial nodes
+                Describe your service area
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Businesses based in Pinetown often genuinely serve Westmead, New Germany,
-                Queensburgh, and the wider Outer West corridor — and we build the site and Google
-                Business Profile to name those areas and industrial nodes explicitly, so you show up
-                for suburb- and estate-specific searches, not just the general "Pinetown" term.
+                List the suburbs and industrial areas you genuinely serve, with a phone number or
+                form that reaches the right person.
               </p>
             </div>
           </Reveal>
@@ -129,15 +120,11 @@ function Page() {
           <Reveal delay={0.18}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                What we usually find here
+                Keep the website current
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                A lot of established Pinetown businesses have been trading successfully for years on
-                reputation alone, with a website that was built once and never revisited — no
-                mention of current licensing, an outdated service list, or a Google Business Profile
-                that's barely been touched since it was claimed. That gap matters more than it used
-                to, because more of that first-time trust-building now happens online before the
-                phone ever rings.
+                Update opening hours, capabilities and contact details so buyers know what you can
+                take on.
               </p>
             </div>
           </Reveal>
@@ -146,9 +133,9 @@ function Page() {
             <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
               <h2 className="font-serif text-ivory text-xl mb-3">How we build it</h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Same process everywhere: discovery, build, launch, ongoing care — live in days, not
-                months. Get Online is R10,000 once-off plus R999/month Meridian Care; visibility
-                packages start at R7,500 once-off plus R3,500/month. See the full breakdown on the{" "}
+                We confirm the scope and timeline before work starts. Get Online is R10,000 once-off
+                plus R999/month Meridian Care; visibility packages start at R7,500 once-off plus
+                R3,500/month. See the full breakdown on the{" "}
                 <a
                   href="/services/web-design"
                   className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"

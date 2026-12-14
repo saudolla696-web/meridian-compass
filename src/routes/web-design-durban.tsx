@@ -7,7 +7,7 @@ import { SITE_URL, buildBreadcrumbJsonLd } from "../lib/site-content";
 const FAQS = [
   {
     q: "Do you work with businesses across greater Durban, or just the CBD?",
-    a: "Across the metro — Durban CBD, Umhlanga, Westville, Pinetown, Amanzimtoti, and the surrounding areas. Most of the work happens remotely regardless of exactly where in the metro you're based.",
+    a: "Durban CBD, Umhlanga, Westville, Pinetown, Amanzimtoti and the surrounding areas. Most of the work happens remotely.",
   },
   {
     q: "Is Durban's market more competitive than smaller KZN towns?",
@@ -91,15 +91,11 @@ function Page() {
           <Reveal delay={0.1}>
             <div className="mt-16">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                A metro, not a single market
+                Show where you work
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                "Durban" covers a lot of ground — the CBD, Umhlanga, Westville, Pinetown,
-                Amanzimtoti, and beyond, each with its own local search behaviour. A business that
-                only mentions "Durban" generically misses the more specific, often less competitive
-                searches tied to individual suburbs. We build sites and Google Business Profiles
-                that name the actual areas you serve, not just the city as a whole, so you show up
-                for both the broad search and the specific one.
+                Name the Durban suburbs you serve and make it easy to check coverage before
+                requesting a quote.
               </p>
             </div>
           </Reveal>
@@ -107,16 +103,11 @@ function Page() {
           <Reveal delay={0.12}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                What that looks like in practice
+                Give each service its own page
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                For a trades business, that might mean a Google Business Profile that lists Pinetown
-                and the surrounding suburbs it actually services, not just "Durban." For a
-                professional practice near Umhlanga, it means content that mentions the area
-                directly rather than assuming the city name alone will carry the search. Small,
-                specific details like these are usually the difference between showing up for a
-                nearby, motivated search and being lost among every other business that only
-                bothered to say "Durban."
+                A Westville customer looking for a repair should find the service, its coverage and
+                a clear way to contact you.
               </p>
             </div>
           </Reveal>
@@ -124,14 +115,11 @@ function Page() {
           <Reveal delay={0.15}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Competing in a crowded market
+                Make the next step obvious
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                More businesses competing for the same searches means the margin for a slow,
-                outdated, or thin website is smaller in Durban than in a smaller town — a customer
-                who bounces off your site has three more options to try immediately. That makes the
-                fundamentals — mobile speed, a Google Business Profile that's actually optimised,
-                and content that answers real questions — matter more here, not less.
+                Put a call, WhatsApp or quote option near the service details. Keep the mobile page
+                quick to use.
               </p>
             </div>
           </Reveal>
@@ -139,17 +127,11 @@ function Page() {
           <Reveal delay={0.18}>
             <div className="mt-12">
               <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                What Durban businesses usually get wrong online
+                Keep your details consistent
               </h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                The most common issue isn't a bad website — it's a site that was built once, years
-                ago, and never touched again while the business itself moved premises, added
-                services, or expanded into new suburbs. Google Business Profiles list an old address
-                or an old service area, the site's contact number has changed without the listing
-                catching up, and nobody's checked in months whether the site even loads properly on
-                a phone over mobile data on the road. In a market as competitive as Durban's, that
-                gap between what the business actually does today and what the internet says about
-                it is exactly where customers get lost to a competitor instead.
+                Use the same current phone number, hours and service information on your website and
+                Google Business Profile.
               </p>
             </div>
           </Reveal>
@@ -158,9 +140,9 @@ function Page() {
             <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
               <h2 className="font-serif text-ivory text-xl mb-3">How we build it</h2>
               <p className="text-ivory/70 leading-relaxed font-light">
-                Same process everywhere: discovery, build, launch, ongoing care — live in days, not
-                months. Get Online is R10,000 once-off plus R999/month Meridian Care; visibility
-                packages start at R7,500 once-off plus R3,500/month. See the full breakdown on the{" "}
+                We confirm the scope and timeline before work starts. Get Online is R10,000 once-off
+                plus R999/month Meridian Care; visibility packages start at R7,500 once-off plus
+                R3,500/month. See the full breakdown on the{" "}
                 <a
                   href="/services/web-design"
                   className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"

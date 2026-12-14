@@ -68,16 +68,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_ZA" },
       { property: "og:url", content: HOME_URL },
-      { property: "og:image", content: `${SITE_URL}/og-image.png` },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Meridian Digital" },
+      { property: "og:site_name", content: "Meridian Digital" },
+      { property: "og:image", content: `${SITE_URL}/meridian-share.png` },
       {
-        name: "twitter:description",
-        content: "Web design, SEO & AEO for KwaZulu-Natal businesses.",
+        property: "og:image:alt",
+        content: "Meridian Digital. Web design and search in KwaZulu-Natal.",
       },
-      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -103,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-ZA">
       <head>
         <HeadContent />
       </head>

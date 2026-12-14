@@ -135,4 +135,10 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://www.meridiandigital.co.za/service-areas</loc>
+  </url>
+  <url>
+    <loc>https://www.meridiandigital.co.za/terms</loc>
+  </url>
 </urlset>

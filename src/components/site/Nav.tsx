@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 
@@ -6,6 +6,7 @@ const logoMarkUrl = "/logo-mark.png";
 
 const NAV_LINKS = [
   { to: "/services" as const, label: "Services" },
+  { to: "/service-areas" as const, label: "Service Areas" },
   { to: "/case-studies" as const, label: "Case Studies" },
   { to: "/about" as const, label: "About" },
   { to: "/insights" as const, label: "Insights" },
@@ -13,17 +14,10 @@ const NAV_LINKS = [
   { to: "/faq" as const, label: "FAQ" },
 ];
 
-const SERVICE_AREA_LINKS = [
-  { to: "/web-design-durban" as const, label: "Web Design Durban" },
-  { to: "/web-design-pietermaritzburg" as const, label: "Web Design Pietermaritzburg" },
-  { to: "/web-design-umhlanga" as const, label: "Web Design Umhlanga" },
-  { to: "/web-design-pinetown" as const, label: "Web Design Pinetown" },
-  { to: "/web-design-ballito" as const, label: "Web Design Ballito" },
-];
-
 export function Nav({ showLocalOffers = true }: { showLocalOffers?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion();
   const links = showLocalOffers ? NAV_LINKS : NAV_LINKS.filter(({ to }) => to !== "/pricing");
 
@@ -48,7 +42,9 @@ export function Nav({ showLocalOffers = true }: { showLocalOffers?: boolean }) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -56,7 +52,7 @@ export function Nav({ showLocalOffers = true }: { showLocalOffers?: boolean }) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 motion-safe:transition-colors motion-safe:duration-300 ${scrolled ? "bg-[#0A1628]/85 backdrop-blur-md border-b border-white/5" : "bg-transparent"}`}
+      className={`fixed top-0 left-0 right-0 z-50 motion-safe:transition-colors motion-safe:duration-300 ${scrolled ? "bg-[#0A1628]/95" : "bg-transparent"}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between">
         <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
@@ -67,7 +63,7 @@ export function Nav({ showLocalOffers = true }: { showLocalOffers?: boolean }) {
           </span>
         </Link>
         <div className="flex items-center gap-2 lg:gap-4">
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-5">
             {links.map((l) => (
               <Link
                 key={l.label}
@@ -84,6 +80,7 @@ export function Nav({ showLocalOffers = true }: { showLocalOffers?: boolean }) {
             )}
           </nav>
           <button
+            ref={menuButton}
             type="button"
             aria-label="Toggle menu"
             aria-expanded={open}
@@ -142,43 +139,29 @@ export function Nav({ showLocalOffers = true }: { showLocalOffers?: boolean }) {
                     key={l.label}
                     to={l.to}
                     onClick={() => setOpen(false)}
-                    className="flex min-h-12 items-center border-b border-white/10 py-2.5 text-base font-medium text-ivory transition-colors active:bg-white/5"
+                    className="flex min-h-11 items-center rounded-sm px-2 py-2 text-base font-medium text-ivory transition-colors hover:bg-white/5 active:bg-white/10"
                   >
                     {l.label}
                   </Link>
                 ))}
-                <div className="pt-5 pb-1 text-xs font-semibold tracking-[0.12em] text-slate-muted uppercase">
-                  Service Areas
-                </div>
-                {SERVICE_AREA_LINKS.map((l) => (
-                  <Link
-                    key={l.label}
-                    to={l.to}
-                    onClick={() => setOpen(false)}
-                    className="flex min-h-11 items-center border-b border-white/10 py-2.5 text-base text-ivory/85 transition-colors active:bg-white/5"
-                  >
-                    {l.label}
-                  </Link>
-                ))}
-                <div className="mt-3">
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-3">
+                  {showLocalOffers && (
+                    <Link
+                      to="/contact"
+                      onClick={() => setOpen(false)}
+                      className="btn-ghost-gold max-w-max"
+                    >
+                      Book an audit
+                    </Link>
+                  )}
                   <Link
                     to="/admin/login"
                     onClick={() => setOpen(false)}
-                    className="inline-flex min-h-11 items-center gap-2 text-base text-ivory/85 transition-colors hover:text-gold-soft"
+                    className="inline-flex min-h-11 items-center px-2 text-sm text-slate-muted transition-colors hover:text-gold-soft"
                   >
-                    <span aria-hidden="true">↗</span>
                     Admin sign in
                   </Link>
                 </div>
-                {showLocalOffers && (
-                  <Link
-                    to="/contact"
-                    onClick={() => setOpen(false)}
-                    className="btn-ghost-gold self-start mt-5 mb-2"
-                  >
-                    Book a Visibility Audit
-                  </Link>
-                )}
               </nav>
             </motion.div>
           </>

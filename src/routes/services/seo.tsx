@@ -11,11 +11,11 @@ const FAQS = [
   },
   {
     q: "What does the monthly reporting actually look like?",
-    a: "Plain language, not a wall of dashboard screenshots. You'll see which searches you're showing up for, whether your ranking is moving up or down, and what we changed that month — not jargon you have to decode yourself.",
+    a: "You’ll see the searches and pages that gained visibility, changes in clicks, the work completed and the next priority.",
   },
   {
     q: "Do you guarantee a specific ranking?",
-    a: "No, and you should be wary of anyone who does — Google's algorithm isn't something any agency controls. What we can control is doing the work properly: technical health, content that answers real searches, and local signals like your Google Business Profile.",
+    a: "Search rankings can change. We improve technical health, service content and local business information, then report what changes.",
   },
   {
     q: "Is SEO different from paid ads?",
