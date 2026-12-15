@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../components/site/Reveal";
 import { FaqAccordion, buildFaqJsonLd } from "../components/site/FaqAccordion";
+import { HeroSilk } from "../components/site/HeroSilk";
 import { WebsiteShowcase } from "../components/site/WebsiteShowcase";
 import { FAQS, HOME_URL, SERVICES, STEPS } from "../lib/site-content";
 import { GHOST_PROOF } from "../lib/proof-content";
@@ -45,9 +46,10 @@ function Hero() {
       id="top"
       className="relative grid min-h-svh items-center overflow-hidden px-6 pb-16 pt-28 md:pb-[clamp(4rem,14svh,7rem)] md:pt-[clamp(7rem,20svh,10rem)]"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(195,151,80,0.18),transparent_32rem)]" />
-      <div className="relative mx-auto max-w-5xl text-center">
-        <h1 className="mx-auto max-w-3xl text-balance font-serif text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.12] text-ivory">
+      <HeroSilk />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(195,151,80,0.14),transparent_32rem)]" />
+      <div className="relative mx-auto w-full max-w-[100rem] text-center">
+        <h1 className="mx-auto max-w-3xl text-balance font-serif text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.12] text-ivory lg:max-w-none lg:text-[clamp(3rem,5.7vw,7rem)] lg:whitespace-nowrap">
           Websites for KwaZulu-Natal businesses
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-ivory/80 md:text-lg">
