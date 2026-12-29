@@ -21,19 +21,19 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const panelPrefix = useId();
   const reduce = useReducedMotion();
   return (
-    <div className="divide-y divide-white/10">
+    <div className="faq-list space-y-3">
       {items.map((f, i) => {
         const isOpen = open === i;
         const panelId = `${panelPrefix}-${i}`;
         return (
-          <Reveal key={f.q}>
+          <Reveal key={f.q} className="surface-panel px-5 sm:px-7">
             <div>
               <button
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                className="w-full flex items-start justify-between gap-6 text-left py-6 group"
+                className="w-full flex items-start justify-between gap-6 text-left py-5 group"
               >
                 <span className="font-serif text-ivory text-lg md:text-xl group-hover:text-gold-soft transition-colors">
                   {f.q}

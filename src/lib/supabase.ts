@@ -21,6 +21,7 @@ export interface ContactFormPayload {
   website: string;
   contact: string;
   message: string;
+  requestType: "quote" | "audit";
   _hp: string;
   _loadedAt: string;
 }

@@ -59,25 +59,23 @@ function Page() {
   return (
     <>
       <section className="px-6 pb-16 pt-28 md:pt-36">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="font-serif text-4xl leading-tight text-ivory md:text-5xl">
-            Web design for Pietermaritzburg businesses
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-ivory/80">
-            Meridian builds mobile-friendly websites for established service businesses, practices
-            and hospitality teams in Pietermaritzburg and the Midlands. We work from Durban and
-            review the build with you remotely.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link to="/pricing" hash="website-packages" className="btn-gold btn-gold-hover">
-              Compare website packages
-            </Link>
-            <Link to="/contact" className="btn-ghost-gold">
-              Book a Visibility Audit
-            </Link>
+        <div className="detail-layout">
+          <div>
+            <h1 className="font-serif text-4xl leading-tight text-ivory md:text-5xl">
+              Web design for Pietermaritzburg businesses
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-ivory/80">
+              Give customers in the Midlands an easy way to choose your service, check availability
+              and contact you. We build from Durban and review each page with you remotely.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link to="/pricing" hash="website-packages" className="btn-gold btn-gold-hover">
+                Compare website packages
+              </Link>
+            </div>
           </div>
-          <div className="mt-10 space-y-8">
-            <Reveal>
+          <div className="space-y-5">
+            <Reveal className="surface-panel p-6 md:p-8">
               <h2 className="font-serif text-3xl text-ivory">From brief to launch</h2>
               <p className="mt-3 leading-relaxed text-ivory/75">
                 We agree which services to feature, where you work and how customers should enquire.
@@ -91,7 +89,7 @@ function Page() {
                 See what Meridian’s website design service includes
               </Link>
             </Reveal>
-            <Reveal>
+            <Reveal className="surface-panel p-6 md:p-8">
               <h2 className="font-serif text-3xl text-ivory">See a KwaZulu-Natal website build</h2>
               <p className="mt-3 leading-relaxed text-ivory/75">
                 Interceptor Rapid Response is a commercial security business based in Durban, with
@@ -106,7 +104,7 @@ function Page() {
                 Explore the Interceptor website
               </Link>
             </Reveal>
-            <Reveal>
+            <Reveal className="surface-panel p-6 md:p-8">
               <h2 className="font-serif text-3xl text-ivory">Make your service area clear</h2>
               <p className="mt-3 leading-relaxed text-ivory/75">
                 A Midlands trades business might show which jobs it accepts, whether it covers
@@ -125,13 +123,13 @@ function Page() {
           </div>
         </div>
       </section>
-      <section className="bg-[#060D18] px-6 py-16">
+      <section className="bg-navy-deep px-6 py-16">
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-8 font-serif text-3xl text-ivory">Pietermaritzburg web design FAQs</h2>
           <FaqAccordion items={FAQS} />
         </div>
       </section>
-      <AuditCta heading="Already have a website? Find out what needs attention." />
+      <AuditCta heading="How easily can Midlands customers reach you?" />
     </>
   );
 }

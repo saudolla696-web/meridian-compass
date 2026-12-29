@@ -1,3 +1,4 @@
+import { ServiceTopic, ServiceCosts } from "../../components/site/ServiceDetails";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
 import { AuditCta } from "../../components/site/AuditCta";
@@ -76,36 +77,35 @@ export const Route = createFileRoute("/services/web-design")({
 function WebDesignPage() {
   return (
     <>
-      <section className="py-28 px-6">
-        <div className="max-w-3xl mx-auto">
+      <section className="service-detail">
+        <div className="detail-layout">
           <Reveal>
             <div className="label-eyebrow mb-4">Web Design</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Websites that make it easy to enquire
+              Turn visitors into customers.
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              We build mobile-friendly websites that explain what you do and give customers a clear
-              way to call, message or enquire.
+              When a buyer compares you with two competitors, your website has to earn the call. We
+              put your services, proof of work and quote request within easy reach on any phone.
             </p>
+            <Link
+              className="btn-gold btn-gold-hover mt-7"
+              to="/contact"
+              search={{ service: "web-design" }}
+            >
+              Get a website quote
+            </Link>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Agree on the timeline up front
-              </h2>
+          <div className="service-outline">
+            <ServiceTopic title="Know what you’re paying for" expanded>
               <p className="text-ivory/70 leading-relaxed font-light">
-                We agree the scope and delivery schedule before work starts. You see the site in
-                review and approve it before launch.
+                We confirm your pages, costs and launch schedule before we start. You review the
+                site on your own devices and approve it before launch.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.15}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Discovery, build, launch, care
-              </h2>
+            <ServiceTopic title="Discovery, build, launch, care">
               <p className="text-ivory/70 leading-relaxed font-light mb-4">
                 <strong className="text-ivory">Discovery</strong>. We agree who the site serves,
                 what it needs to say and how customers will enquire.
@@ -122,12 +122,9 @@ function WebDesignPage() {
                 <strong className="text-ivory">Monthly care</strong>. Hosting, maintenance and
                 ongoing search work follow the package you choose.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.2}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">What's included</h2>
+            <ServiceTopic title="What's included">
               <p className="text-ivory/70 leading-relaxed font-light">
                 We agree on the pages, services and enquiry options before we build. The site
                 includes a design tailored to your business, mobile layouts, contact actions and
@@ -138,68 +135,58 @@ function WebDesignPage() {
                 what hosting, maintenance and support your package covers. We agree any additional
                 work with you before it starts.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.22}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Who this is built for
-              </h2>
+            <ServiceTopic title="Who this is built for">
               <p className="text-ivory/70 leading-relaxed font-light">
-                Most of the businesses we build for are exactly the kind that get overlooked by
-                bigger agencies — trades, professional services, and owner-run operations that need
-                a site that works properly, not a design showcase. That means we build for the
-                phone-in-hand customer first, not a wide-screen mockup that looks impressive in a
-                pitch deck but is slow and awkward on the device most visitors are actually using.
+                For a trade business, the best enquiry includes the job and suburb. For a practice,
+                it might be a booking for the right service. We design your pages and forms around
+                the details your team needs to win that work.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.25}>
-            <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
-              <h2 className="font-serif text-ivory text-xl mb-3">What it costs</h2>
+            <ServiceCosts service="/services/web-design">
               <p className="text-ivory/70 leading-relaxed font-light">
                 Get Online is R10,000 once-off plus R999/month Meridian Care. If visibility is the
                 priority, Get Found is R7,500 once-off plus R3,500/month, while Get Chosen is R7,500
-                once-off plus R6,500/month. See the pricing section for each package’s inclusions.
+                once-off plus R6,500/month.
               </p>
-            </div>
-          </Reveal>
+            </ServiceCosts>
 
-          <Reveal delay={0.28}>
-            <div className="mt-8">
-              <p className="text-ivory/60 text-sm leading-relaxed font-light">
-                Built for a specific trade or profession? See how this applies to{" "}
-                <Link
-                  to="/for/plumbers-electricians"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  digital marketing for plumbers and electricians
-                </Link>
-                ,{" "}
-                <Link
-                  to="/for/financial-advisors-brokers"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  financial advisors and brokers
-                </Link>
-                , and{" "}
-                <Link
-                  to="/for/attorneys"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  attorneys
-                </Link>
-                .
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.28}>
+              <div className="mt-8">
+                <p className="text-ivory/60 text-sm leading-relaxed font-light">
+                  Built for a specific trade or profession? See how this applies to{" "}
+                  <Link
+                    to="/for/plumbers-electricians"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    digital marketing for plumbers and electricians
+                  </Link>
+                  ,{" "}
+                  <Link
+                    to="/for/financial-advisors-brokers"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    financial advisors and brokers
+                  </Link>
+                  , and{" "}
+                  <Link
+                    to="/for/attorneys"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    attorneys
+                  </Link>
+                  .
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
       <Reveal>
-        <div className="mx-auto max-w-3xl space-y-4 px-6 pt-12 text-base leading-relaxed text-ivory/75">
+        <div className="service-resources">
           <p>
             Use the guide to plan your homepage message, proof and contact options.{" "}
             <Link
@@ -228,24 +215,21 @@ function WebDesignPage() {
             </Link>
             .
           </p>
-          <Link to="/pricing" className="btn-ghost-gold">
-            Compare packages
-          </Link>
         </div>
       </Reveal>
 
-      <section className="mt-12 py-24 px-6 bg-[#060D18]">
+      <section className="mt-12 py-24 px-6 bg-navy-deep">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">
-              Web design <span className="italic text-gold-soft">questions.</span>
+              Web design <span className="text-gold-soft">questions.</span>
             </h2>
           </Reveal>
           <FaqAccordion items={FAQS} />
         </div>
       </section>
 
-      <AuditCta heading="Not sure if your current site is holding you back?" />
+      <AuditCta heading="Where are you losing potential customers?" />
     </>
   );
 }

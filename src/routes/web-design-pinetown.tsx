@@ -60,107 +60,106 @@ function Page() {
   return (
     <>
       <section className="py-28 px-6">
-        <div className="max-w-3xl mx-auto">
+        <div className="detail-layout">
           <Reveal>
             <div className="label-eyebrow mb-4">Pinetown</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
               Web design for Pinetown businesses
             </h1>
             <p className="text-ivory/75 leading-relaxed text-lg">
-              We build websites for Pinetown trades, manufacturers and suppliers that need better
-              quote requests. Clear service specifications, coverage and a form that captures the
-              size or type of job help customers send the right information the first time.
+              Spend less time chasing missing details. We build sites for trades, suppliers and
+              manufacturers that show specifications and collect the job size, location and timeline
+              you need to quote.
             </p>
-            <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link to="/pricing" hash="website-packages" className="btn-gold btn-gold-hover">
                 Compare website packages
               </Link>
-              <Link to="/services/web-design" className="btn-ghost-gold">
-                See what a website includes
-              </Link>
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Websites for trades, suppliers and manufacturers
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Put services, capabilities and the areas you cover where buyers can find them
-                quickly.
-              </p>
-            </div>
-          </Reveal>
+          <div className="space-y-5">
+            <Reveal delay={0.1}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Websites for trades, suppliers and manufacturers
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Put services, capabilities and the areas you cover where buyers can find them
+                  quickly.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.12}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Make quoting easier
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Show the information you need for a quote, such as the job type, materials,
-                quantities or site location.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.12}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Make quoting easier
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Show the information you need for a quote, such as the job type, materials,
+                  quantities or site location.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.15}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Describe your service area
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                List the suburbs and industrial areas you genuinely serve, with a phone number or
-                form that reaches the right person.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.15}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Describe your service area
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  List the suburbs and industrial areas you genuinely serve, with a phone number or
+                  form that reaches the right person.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.18}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Keep the website current
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Update opening hours, capabilities and contact details so buyers know what you can
-                take on.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.18}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Keep the website current
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Update opening hours, capabilities and contact details so buyers know what you can
+                  take on.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.2}>
-            <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
-              <h2 className="font-serif text-ivory text-xl mb-3">How we build it</h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                We confirm the scope and timeline before work starts. Get Online is R10,000 once-off
-                plus R999/month Meridian Care; visibility packages start at R7,500 once-off plus
-                R3,500/month. See the full breakdown on the{" "}
-                <a
-                  href="/services/web-design"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  web design page
-                </a>
-                .
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.2}>
+              <div className="surface-panel accent-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-xl mb-3">How we build it</h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  We confirm the scope and timeline before work starts. Get Online is R10,000
+                  once-off plus R999/month Meridian Care; visibility packages start at R7,500
+                  once-off plus R3,500/month. See the full breakdown on the{" "}
+                  <a
+                    href="/services/web-design"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    web design page
+                  </a>
+                  .
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#060D18]">
+      <section className="py-24 px-6 bg-navy-deep">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">
-              Pinetown <span className="italic text-gold-soft">questions.</span>
+              Pinetown <span className="text-gold-soft">questions.</span>
             </h2>
           </Reveal>
           <FaqAccordion items={FAQS} />
         </div>
       </section>
 
-      <AuditCta heading="Want to know how findable you are across Pinetown right now?" />
+      <AuditCta heading="Are your quote requests missing key details?" />
     </>
   );
 }

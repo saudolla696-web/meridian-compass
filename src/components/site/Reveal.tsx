@@ -26,7 +26,8 @@ export function Reveal({
           }
         });
       },
-      { threshold: 0.15 },
+      // Start just before the section arrives so visible text never jumps back down.
+      { rootMargin: "0px 0px 48px", threshold: 0 },
     );
     obs.observe(el);
     return () => obs.disconnect();

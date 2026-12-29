@@ -6,6 +6,22 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { nitro } from "nitro/vite";
+import { readFile } from "node:fs/promises";
+import type { PreviewServer, ViteDevServer } from "vite";
+
+// Serve the local review file without adding a duplicate site to public builds.
+function worldPreview(server: ViteDevServer | PreviewServer) {
+  server.middlewares.use(async (req, res, next) => {
+    if (req.url?.split("?")[0].toLowerCase() !== "/meridian-digital-world.html") return next();
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    try {
+      res.end(await readFile(".world.local/Meridian-Digital-World.html"));
+    } catch (error) {
+      next(error);
+    }
+  });
+}
 
 export default defineConfig({
   tanstackStart: {
@@ -13,6 +29,11 @@ export default defineConfig({
   },
   vite: {
     plugins: [
+      {
+        name: "meridian-world-preview",
+        configureServer: worldPreview,
+        configurePreviewServer: worldPreview,
+      },
       nitro({
         preset: "vercel",
       }),

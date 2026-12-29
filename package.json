@@ -8,6 +8,7 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
+    "world": "npm run build && node scripts/export-world.mjs && vite preview --host 127.0.0.1 --port 5187 --strictPort",
     "lint": "eslint .",
     "test:commercial-baseline": "node scripts/verify-commercial-baseline.mjs",
     "format": "prettier --write ."

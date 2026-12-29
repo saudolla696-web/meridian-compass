@@ -1,3 +1,4 @@
+import { ServiceTopic, ServiceCosts } from "../../components/site/ServiceDetails";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
 import { AuditCta } from "../../components/site/AuditCta";
@@ -80,39 +81,37 @@ export const Route = createFileRoute("/services/aeo")({
 function AeoPage() {
   return (
     <>
-      <section className="py-28 px-6">
-        <div className="max-w-3xl mx-auto">
+      <section className="service-detail">
+        <div className="detail-layout">
           <Reveal>
-            <div className="label-eyebrow mb-4">AEO Agency — South Africa</div>
+            <div className="label-eyebrow mb-4">AI search optimisation · South Africa</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Make your business easier to find in AI search
+              Be part of the buyer’s shortlist.
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              Answer Engine Optimisation helps search systems understand what you offer, where you
-              work and what supports your claims. We start with clear service pages, direct answers
-              to customer questions and crawlable content. AI search tools choose when to cite a
-              source.
+              Buyers ask AI assistants who offers a service, what it costs and who they can trust.
+              We make those answers clear on your website so search tools can understand and cite
+              your business. Each tool decides which sources to use.
             </p>
+            <Link
+              className="btn-gold btn-gold-hover mt-7"
+              to="/contact"
+              search={{ service: "aeo" }}
+            >
+              Request an AI search review
+            </Link>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Why served HTML matters
-              </h2>
+          <div className="service-outline">
+            <ServiceTopic title="Why served HTML matters" expanded>
               <p className="text-ivory/70 leading-relaxed font-light">
                 We check the first HTML response for the page's headings, services, links and FAQs.
                 That content is available to crawlers that read HTML, even if they skip JavaScript.
                 We also check where indexing or crawler settings could prevent discovery.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.15}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Why schema markup matters
-              </h2>
+            <ServiceTopic title="Why schema markup matters">
               <p className="text-ivory/70 leading-relaxed font-light">
                 Schema markup is a small, structured block of code that states plain facts about
                 your business — your name, phone number, the areas you serve, your FAQ answers — in
@@ -121,36 +120,33 @@ function AeoPage() {
                 sentence buried on a contact page, and being told exactly what they are in a format
                 built for that purpose.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.2}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">What we measure</h2>
+            <ServiceTopic title="What we measure">
               <p className="text-ivory/70 leading-relaxed font-light">
                 We test repeatable questions about a service or location and record the date,
                 wording and any citation. We check referrals where the source is available. A
                 citation, a visit and an enquiry are different measures and can change
                 independently.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.25}>
-            <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
-              <h2 className="font-serif text-ivory text-xl mb-3">How it's priced</h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                AEO is built into every website package. Ongoing AI search visibility is included in
-                Get Chosen and SEO + AI Growth, our R6,500/month visibility packages with growth
-                tracking — it is not sold as a separate add-on.
+            <ServiceCosts service="/services/aeo">
+              <p>
+                Every{" "}
+                <Link to="/pricing" hash="website-packages">
+                  website package
+                </Link>{" "}
+                includes AEO. Ongoing AI search work is included in Get Chosen and SEO + AI Growth
+                at R6,500/month.
               </p>
-            </div>
-          </Reveal>
+            </ServiceCosts>
+          </div>
         </div>
       </section>
 
       <Reveal>
-        <div className="mx-auto max-w-3xl space-y-4 px-6 pt-12 text-base leading-relaxed text-ivory/75">
+        <div className="service-resources">
           <p>
             See how clear service descriptions and FAQs make a page easier to understand.{" "}
             <Link
@@ -172,24 +168,21 @@ function AeoPage() {
             </Link>
             .
           </p>
-          <Link to="/pricing" className="btn-ghost-gold">
-            Compare packages
-          </Link>
         </div>
       </Reveal>
 
-      <section className="mt-12 py-24 px-6 bg-[#060D18]">
+      <section className="mt-12 py-24 px-6 bg-navy-deep">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">
-              AEO <span className="italic text-gold-soft">questions.</span>
+              AEO <span className="text-gold-soft">questions.</span>
             </h2>
           </Reveal>
           <FaqAccordion items={FAQS} />
         </div>
       </section>
 
-      <AuditCta heading="Want to know if AI assistants can currently find you at all?" />
+      <AuditCta heading="Can AI search tools understand what you sell?" />
     </>
   );
 }

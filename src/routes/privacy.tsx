@@ -37,7 +37,7 @@ function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="mt-3 text-sm text-slate-muted">Last updated 14 December 2026</p>
-          <div className="mt-10 space-y-8 font-light leading-relaxed text-ivory/75">
+          <div className="legal-copy mt-10 space-y-8 font-light leading-relaxed text-ivory/75">
             <div>
               <h2 className="font-serif text-2xl text-ivory">Who is responsible</h2>
               <p className="mt-2">
@@ -92,12 +92,9 @@ function PrivacyPage() {
               <h2 className="font-serif text-2xl text-ivory">Your rights</h2>
               <p className="mt-2">
                 You may ask to see the information we hold about you, ask us to correct or delete
-                it, or object to how we use it. Email{" "}
-                <a href="mailto:saud@meridiandigital.co.za" className={link}>
-                  saud@meridiandigital.co.za
-                </a>{" "}
-                and we will respond. If you are not satisfied, you may complain to the Information
-                Regulator at{" "}
+                it, or object to how we use it. We will respond to requests sent to the privacy
+                email above. If you are not satisfied, you may complain to the Information Regulator
+                at{" "}
                 <a
                   href="https://inforegulator.org.za"
                   target="_blank"

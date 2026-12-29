@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
 import { AmbientBackdrop } from "../../components/site/AmbientBackdrop";
 import { BrowserCard } from "../../components/site/BrowserCard";
@@ -41,7 +41,7 @@ function CaseStudiesIndex() {
           <div className="text-center mb-16">
             <div className="label-eyebrow mb-4">Case Studies</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl max-w-3xl mx-auto leading-tight">
-              See what we built
+              From a first visit to an enquiry
             </h1>
           </div>
         </Reveal>
@@ -51,6 +51,18 @@ function CaseStudiesIndex() {
               <BrowserCard p={p} i={i} />
             </div>
           ))}
+        </div>
+        <div className="mt-14 text-center">
+          <h2 className="mb-6 font-serif text-3xl text-ivory">
+            Ready to put your own work on display?
+          </h2>
+          <Link
+            to="/contact"
+            search={{ service: "web-design" }}
+            className="btn-gold btn-gold-hover"
+          >
+            Plan my website
+          </Link>
         </div>
       </div>
     </section>

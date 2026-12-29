@@ -29,12 +29,7 @@ export function WebsiteShowcase({
   const descriptionId = `${id}-help`;
 
   return (
-    <div
-      className={cn(
-        className,
-        "overflow-hidden rounded-xl border border-white/15 bg-navy text-ivory shadow-lg",
-      )}
-    >
+    <div className={cn(className, "overflow-hidden surface-panel text-ivory shadow-lg")}>
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-5 sm:px-7">
         <div>
           <Heading id={id} className="font-serif text-3xl">

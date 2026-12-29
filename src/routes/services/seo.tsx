@@ -1,3 +1,4 @@
+import { ServiceTopic, ServiceCosts } from "../../components/site/ServiceDetails";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
 import { AuditCta } from "../../components/site/AuditCta";
@@ -75,78 +76,68 @@ export const Route = createFileRoute("/services/seo")({
 function SeoPage() {
   return (
     <>
-      <section className="py-28 px-6">
-        <div className="max-w-3xl mx-auto">
+      <section className="service-detail">
+        <div className="detail-layout">
           <Reveal>
             <div className="label-eyebrow mb-4">SEO</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Help customers find you on Google
+              Get found when buyers are ready.
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              We help KwaZulu-Natal businesses improve the pages people find when searching for a
-              service locally. We start with what Google can crawl and what customers can find, then
-              prioritise fixes that make it easier to enquire.
+              When someone searches for your service in KwaZulu-Natal, they should land on a page
+              that answers their questions. We help them find your work, check your coverage and ask
+              for a quote.
             </p>
+            <Link
+              className="btn-gold btn-gold-hover mt-7"
+              to="/contact"
+              search={{ service: "seo" }}
+            >
+              Request an SEO plan
+            </Link>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                What local SEO actually means
-              </h2>
+          <div className="service-outline">
+            <ServiceTopic title="What local SEO actually means" expanded>
               <p className="text-ivory/70 leading-relaxed font-light">
                 We check which pages Google can index, how services and locations are described, and
                 whether your Google Business Profile and website agree. We then improve the pages
                 that answer real searches and make it easy to call, message or submit an enquiry.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.15}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                A realistic timeline
-              </h2>
+            <ServiceTopic title="A realistic timeline">
               <p className="text-ivory/70 leading-relaxed font-light">
                 The first phase establishes a Search Console baseline and fixes crawl and indexing
                 issues. We then review how key pages perform as Google revisits them. We report on
                 changes over comparable periods and account for seasonal demand and small samples.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.2}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Reporting you can actually read
-              </h2>
+            <ServiceTopic title="Reporting you can actually read">
               <p className="text-ivory/70 leading-relaxed font-light">
                 Each monthly update shows the searches and landing pages gaining visibility,
                 relevant changes in impressions and clicks, the work completed and the next
                 priority. Where tracking is available, we report enquiries separately from traffic.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.22}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                What we usually find on an existing site
-              </h2>
+            <ServiceTopic title="What we usually find on an existing site">
               <p className="text-ivory/70 leading-relaxed font-light">
                 A visibility audit checks for practical issues such as missing titles, duplicate
                 pages, weak internal links and an incomplete sitemap. It also checks whether
                 customers can find a relevant service page and take the next step on a phone.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.25}>
-            <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
-              <h2 className="font-serif text-ivory text-xl mb-3">How it's priced</h2>
+            <ServiceCosts service="/services/seo">
               <p className="text-ivory/70 leading-relaxed font-light">
-                Existing sites begin with a R1,500 Visibility Audit, credited toward the first month
-                if you proceed. SEO Essentials is R3,500/month with{" "}
+                Existing sites begin with a{" "}
+                <Link to="/pricing" hash="existing-website">
+                  R1,500 Visibility Audit
+                </Link>
+                , credited toward the first month if you proceed. SEO Essentials is R3,500/month
+                with{" "}
                 <Link
                   to="/services/google-business-profile"
                   className="text-gold-soft underline underline-offset-4"
@@ -156,13 +147,13 @@ function SeoPage() {
                 and local optimisation. SEO + AI Growth is R6,500/month, adding AI visibility, local
                 map ranking and lead tracking.
               </p>
-            </div>
-          </Reveal>
+            </ServiceCosts>
+          </div>
         </div>
       </section>
 
       <Reveal>
-        <div className="mx-auto max-w-3xl space-y-4 px-6 pt-12 text-base leading-relaxed text-ivory/75">
+        <div className="service-resources">
           <p>
             Start with practical checks for your service pages, profile and search visibility.{" "}
             <Link
@@ -184,24 +175,21 @@ function SeoPage() {
             </Link>
             .
           </p>
-          <Link to="/pricing" className="btn-ghost-gold">
-            Compare packages
-          </Link>
         </div>
       </Reveal>
 
-      <section className="mt-12 py-24 px-6 bg-[#060D18]">
+      <section className="mt-12 py-24 px-6 bg-navy-deep">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">
-              SEO <span className="italic text-gold-soft">questions.</span>
+              SEO <span className="text-gold-soft">questions.</span>
             </h2>
           </Reveal>
           <FaqAccordion items={FAQS} />
         </div>
       </section>
 
-      <AuditCta heading="Want to know where you actually rank right now?" />
+      <AuditCta heading="Which searches could bring you more enquiries?" />
     </>
   );
 }

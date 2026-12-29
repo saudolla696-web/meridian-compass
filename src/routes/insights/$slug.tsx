@@ -135,21 +135,10 @@ function InsightPost() {
               .
             </p>
           </div>
-
-          <Reveal delay={0.1}>
-            <div className="mt-14 pt-8 border-t border-white/5">
-              <Link
-                to="/insights"
-                className="text-gold hover:text-gold-soft text-sm tracking-wide transition-colors"
-              >
-                ← Back to Insights
-              </Link>
-            </div>
-          </Reveal>
         </article>
       </section>
 
-      <AuditCta />
+      <AuditCta heading={`Want help with ${post.category}?`} />
     </>
   );
 }

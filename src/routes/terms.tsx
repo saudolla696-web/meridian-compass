@@ -26,7 +26,7 @@ function TermsPage() {
         <h1 className="font-serif text-4xl leading-tight text-ivory md:text-5xl">
           Business details and terms
         </h1>
-        <div className="mt-10 space-y-8 leading-relaxed text-ivory/80">
+        <div className="legal-copy mt-10 space-y-8 leading-relaxed text-ivory/80">
           <div>
             <h2 className="font-serif text-2xl text-ivory">Who provides the services</h2>
             <p className="mt-2">

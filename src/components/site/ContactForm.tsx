@@ -1,152 +1,155 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { submitContactForm } from "../../lib/supabase";
-import { Reveal } from "./Reveal";
+import { projectTypes, type Interest, type Project } from "../../lib/enquiries";
 
-function Field({
-  label,
-  name,
-  required,
-  placeholder,
-}: {
-  label: string;
-  name: string;
-  required?: boolean;
-  placeholder?: string;
-}) {
-  return (
-    <div>
-      <label htmlFor={name} className="mb-2 block text-base font-medium text-ivory/90">
-        {label}
-      </label>
-      <input
-        id={name}
-        name={name}
-        autoComplete={name === "name" ? "name" : name === "business" ? "organization" : undefined}
-        inputMode={name === "website" ? "url" : undefined}
-        required={required}
-        placeholder={placeholder}
-        type="text"
-        className="min-h-11 w-full bg-[#0A1628] border border-white/20 px-4 py-3 text-ivory text-base focus:border-gold transition-colors placeholder:text-slate-muted"
-      />
-    </div>
-  );
-}
-
-export function ContactForm() {
+export function ContactForm({ interest = "advice" }: { interest?: Interest }) {
+  const audit = interest === "audit";
+  const dubai = interest === "dubai";
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
-  const loadedAt = useRef<string>(String(Date.now()));
+  const loadedAt = useRef(0);
   useEffect(() => {
-    loadedAt.current = String(Date.now());
+    loadedAt.current = Date.now();
   }, []);
 
-  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     if (status === "sending") return;
-    const form = e.currentTarget;
-    const fd = new FormData(form);
-    const payload = {
-      name: String(fd.get("name") || ""),
-      business: String(fd.get("business") || ""),
-      website: String(fd.get("website") || ""),
-      contact: String(fd.get("contact") || ""),
-      message: String(fd.get("message") || ""),
-      _hp: String(fd.get("_hp") || ""),
-      _loadedAt: loadedAt.current,
-    };
+    const data = new FormData(event.currentTarget);
+    const read = (field: string) => String(data.get(field) ?? "").trim();
+    const subject = audit
+      ? "Visibility Audit"
+      : (dubai ? "Dubai quote (AED)" : "Project quote") +
+        " — " +
+        projectTypes[read("service") as Project];
     setStatus("sending");
     try {
-      const result = await submitContactForm(payload);
-      if (result.ok) {
-        setStatus("ok");
-        form.reset();
-      } else setStatus("err");
+      const result = await submitContactForm({
+        name: read("name"),
+        business: read("business"),
+        website: read("website"),
+        contact: read("contact"),
+        message: [subject, read("message")].filter(Boolean).join("\n"),
+        requestType: audit ? "audit" : "quote",
+        _hp: read("_hp"),
+        _loadedAt: String(loadedAt.current),
+      });
+      setStatus(result.ok ? "ok" : "err");
     } catch {
       setStatus("err");
     }
-  };
+  }
+
+  if (status === "ok") {
+    return (
+      <div role="status" className="surface-panel p-7 text-ivory">
+        <CheckCircle2 className="mb-4 text-cyan-200" aria-hidden="true" />
+        <strong>{audit ? "Audit request received." : "Quote request received."}</strong>
+        <p className="mt-3 leading-relaxed">
+          {audit
+            ? "We’ll contact you about your Visibility Audit within two business days."
+            : "Saud will review your brief and contact you to confirm the scope and costs."}
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <Reveal delay={0.1}>
-      <form
-        onSubmit={onSubmit}
-        className="bg-[#0c1a30] border border-white/10 p-5 sm:p-8 md:p-10 space-y-5"
-      >
-        {/* honeypot - off-screen, not display:none */}
-        <div
-          style={{
-            position: "absolute",
-            left: "-9999px",
-            top: "auto",
-            width: 1,
-            height: 1,
-            overflow: "hidden",
-          }}
-          aria-hidden
-        >
-          <label>
-            Leave empty
-            <input type="text" name="_hp" tabIndex={-1} autoComplete="off" />
-          </label>
-        </div>
-
-        <Field label="Your name" name="name" required />
-        <Field label="Business name" name="business" required />
-        <Field
-          label="Website or Facebook page URL"
-          name="website"
-          placeholder="Leave blank if you don't have one — that's fine"
-        />
-        <Field label="Phone or email" name="contact" required />
-        <div>
-          <label htmlFor="message" className="mb-2 block text-base font-medium text-ivory/90">
-            What would you like to improve?
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows={4}
-            className="w-full resize-y bg-[#0A1628] border border-white/20 px-4 py-3 text-ivory text-base focus:border-gold transition-colors"
+    <form
+      method="post"
+      className="surface-panel enquiry-form"
+      onSubmit={onSubmit}
+      data-enquiry={interest}
+      aria-label={audit ? "Request an audit" : "Request a quote"}
+    >
+      <div className="sr-only" aria-hidden="true">
+        <label>
+          Leave empty
+          <input type="text" name="_hp" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+      {!audit && (
+        <label>
+          What do you need?
+          <select name="service" defaultValue={dubai ? "advice" : interest}>
+            {Object.entries(projectTypes).map(([key, label]) => (
+              <option value={key} key={key}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <div className="enquiry-pair">
+        <label>
+          Your name
+          <input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={160} />
+        </label>
+        <label>
+          Business name
+          <input
+            name="business"
+            autoComplete="organization"
+            required
+            pattern=".*\S.*"
+            maxLength={200}
           />
-        </div>
-        <p className="text-sm leading-relaxed text-slate-muted">
-          By submitting this form you agree that Meridian Digital may use your details to reply to
-          your enquiry. See our{" "}
-          <Link
-            to="/privacy"
-            className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-          >
-            Privacy Policy
-          </Link>
+        </label>
+      </div>
+      <label>
+        Phone or email
+        <input name="contact" required pattern=".*\S.*" maxLength={320} autoCapitalize="none" />
+      </label>
+      {audit && (
+        <label>
+          Website or Facebook page <span>(optional)</span>
+          <input
+            name="website"
+            inputMode="url"
+            autoCapitalize="none"
+            maxLength={2048}
+            placeholder="yourbusiness.co.za"
+          />
+        </label>
+      )}
+      <label>
+        {audit ? "Where are you losing customers?" : "What would you like to achieve?"}{" "}
+        <span>(optional)</span>
+        <textarea
+          name="message"
+          rows={3}
+          maxLength={3500}
+          placeholder={
+            audit
+              ? "We get website visits but very few calls."
+              : "Tell us about your project, timeline or current site."
+          }
+        />
+      </label>
+      <p className="text-sm leading-relaxed text-slate-muted">
+        We’ll use your details to respond to your enquiry.{" "}
+        <Link to="/privacy" className="underline underline-offset-4">
+          Privacy policy
+        </Link>
+      </p>
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="btn-gold btn-gold-hover w-full disabled:opacity-60"
+      >
+        {status === "sending" ? "Sending…" : audit ? "Request my audit" : "Request my quote"}{" "}
+        <ArrowUpRight size={17} aria-hidden="true" />
+      </button>
+      {status === "err" && (
+        <p role="alert" className="text-amber-200 text-sm">
+          We couldn’t send your request. Try again or{" "}
+          <a className="underline" href="mailto:saud@meridiandigital.co.za">
+            email Saud
+          </a>
           .
         </p>
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="btn-gold btn-gold-hover w-full disabled:opacity-60"
-        >
-          {status === "sending" ? "Sending…" : "Book My Visibility Audit"}
-        </button>
-        {status === "ok" && (
-          <p role="status" className="text-teal text-sm">
-            Got it. We’ll be in touch about your Visibility Audit within 2 business days. If you
-            gave us a phone number, it'll arrive on WhatsApp.
-          </p>
-        )}
-        {status === "err" && (
-          <p role="alert" className="text-amber text-sm">
-            We couldn’t send your request. Please try again,{" "}
-            <a className="underline underline-offset-4" href="mailto:saud@meridiandigital.co.za">
-              email Saud
-            </a>{" "}
-            or{" "}
-            <a className="underline underline-offset-4" href="https://wa.me/27658839408">
-              message us on WhatsApp
-            </a>
-            .
-          </p>
-        )}
-      </form>
-    </Reveal>
+      )}
+    </form>
   );
 }

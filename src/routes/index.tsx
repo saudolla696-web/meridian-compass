@@ -1,29 +1,26 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Reveal } from "../components/site/Reveal";
-import { FaqAccordion, buildFaqJsonLd } from "../components/site/FaqAccordion";
-import { HeroSilk } from "../components/site/HeroSilk";
-import { WebsiteShowcase } from "../components/site/WebsiteShowcase";
-import { FAQS, HOME_URL, SERVICES, STEPS } from "../lib/site-content";
-import { GHOST_PROOF } from "../lib/proof-content";
+import { ShieldHero } from "../components/site/ShieldHero";
+import { SelectedWork } from "../components/site/SelectedWork";
+import { Founder } from "../components/site/Founder";
+import { ContactForm } from "../components/site/ContactForm";
+import { AuditCta } from "../components/site/AuditCta";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  PanelsTopLeft,
+  Search,
+  MapPin,
+  Sparkles,
+  ShoppingBag,
+  ScanLine,
+  CodeXml,
+  ChartNoAxesCombined,
+} from "lucide-react";
+import { HOME_URL, SERVICES, STEPS } from "../lib/site-content";
 
-const HOME_FAQ_QUESTIONS = [
-  "What is the Visibility Audit?",
-  "Do you only work with businesses in KwaZulu-Natal?",
-  "Can you improve my existing website?",
-  "Do you guarantee Google rankings?",
-];
-const HOME_FAQS = FAQS.filter((faq) => HOME_FAQ_QUESTIONS.includes(faq.q)).map((faq) =>
-  faq.q === "What is the Visibility Audit?"
-    ? {
-        ...faq,
-        a: "A R1,500 review of your website, local search and AI visibility. You get practical next steps.",
-      }
-    : faq,
-);
-
-const title = "Web Design and Search in KwaZulu-Natal | Meridian Digital";
+const title = "Web Design, E-commerce & SEO in Durban | Meridian Digital";
 const description =
-  "Meridian Digital builds websites for KwaZulu-Natal businesses and helps customers find them on Google, Maps and AI search.";
+  "Win enquiries and online orders with web design, e-commerce and SEO from Meridian Digital in Durban, KwaZulu-Natal. Compare packages or request a quote.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,114 +32,81 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: HOME_URL },
     ],
     links: [{ rel: "canonical", href: HOME_URL }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(buildFaqJsonLd(HOME_FAQS)) }],
   }),
   component: HomePage,
 });
 
 function Hero() {
   return (
-    <section
-      id="top"
-      className="relative grid min-h-svh items-center overflow-hidden px-6 pb-16 pt-28 md:pb-[clamp(4rem,14svh,7rem)] md:pt-[clamp(7rem,20svh,10rem)]"
-    >
-      <HeroSilk />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(195,151,80,0.14),transparent_32rem)]" />
-      <div className="relative mx-auto w-full max-w-[100rem] text-center">
-        <h1 className="mx-auto max-w-3xl text-balance font-serif text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.12] text-ivory lg:max-w-none lg:text-[clamp(3rem,5.7vw,7rem)] lg:whitespace-nowrap">
-          Websites for KwaZulu-Natal businesses
-        </h1>
-        <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-ivory/80 md:text-lg">
-          We design websites that make it easy to enquire and help customers find you on Google,
-          Maps and AI search.
-        </p>
-        <div className="cta-row mt-7">
-          <Link to="/pricing" hash="website-packages" className="btn-gold btn-gold-hover">
-            View packages
-          </Link>
-          <Link to="/contact" className="btn-ghost-gold">
-            Book an audit
-          </Link>
-        </div>
-        <a
-          href="#featured-work"
-          className="mt-2 inline-flex min-h-11 items-center text-sm text-gold-soft underline underline-offset-4"
-        >
-          See our work
+    <ShieldHero label="Web design · E-commerce · Digital marketing">
+      <h1>
+        Turn searches <em>into sales.</em>
+      </h1>
+      <p className="hero-intro">
+        Your next customer is already searching. We build websites, online stores and search
+        strategies that help people find you, choose you and buy from you.
+      </p>
+      <div className="cta-row">
+        <Link to="/contact" className="btn-gold btn-gold-hover">
+          Get a quote <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
+        <a href="#services" className="btn-ghost-gold">
+          Explore services <ArrowDown size={16} aria-hidden="true" />
         </a>
       </div>
-    </section>
+    </ShieldHero>
   );
 }
 
-function Proof() {
-  const proof = GHOST_PROOF;
-  return (
-    <section id="featured-work" className="scroll-mt-16 bg-[#0c1a30]/70 px-6 py-20 md:py-28">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.9fr_1.1fr]">
-        <Reveal className="order-2 md:order-first">
-          <WebsiteShowcase
-            id="ghost-mobile-showcase"
-            title="Ghost on mobile"
-            description="Scroll inside to see the mobile homepage from header to footer."
-            websiteUrl={`https://www.${proof.domain}/`}
-            screenshot={proof.mobileHomepage}
-            sizes="(min-width: 26rem) 24rem, calc(100vw - 2rem)"
-            alt="Ghost’s mobile homepage showing its navigation, menu links, restaurant story, directions, reservations and footer."
-            loading="lazy"
-            className="mx-auto max-w-sm"
-          />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <div className="label-eyebrow mb-4">Verified work</div>
-          <h2 className="font-serif text-4xl leading-tight text-ivory md:text-5xl">
-            Website built for <span className="italic text-gold-soft">{proof.name}</span>
-          </h2>
-          <p className="mt-5 text-base font-light leading-relaxed text-ivory/75">
-            {proof.description}
-          </p>
-          <p className="mt-4 text-sm leading-relaxed text-ivory/65">{proof.before}</p>
-          <div className="mt-7 bg-[#08192b]/70 px-5 py-4">
-            <p className="text-xs uppercase tracking-[0.16em] text-gold-soft">
-              {proof.metrics.source} · {proof.metrics.dateRange}
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-ivory/80">
-              {proof.metrics.items.join(" · ")}
-            </p>
-          </div>
-          <Link
-            to="/case-studies/$id"
-            params={{ id: proof.id }}
-            className="mt-4 inline-flex min-h-11 items-center text-gold-soft underline underline-offset-4"
-          >
-            Read the case study
-          </Link>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
+const serviceIcons = {
+  "/services/web-design": PanelsTopLeft,
+  "/services/e-commerce": ShoppingBag,
+  "/services/seo": Search,
+  "/services/google-business-profile": MapPin,
+  "/services/aeo": Sparkles,
+};
+const boards = SERVICES.map((service) => ({ ...service, icon: serviceIcons[service.to] }));
 
 function Services() {
   return (
-    <section className="px-6 py-20 md:py-28">
-      <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <div className="mb-12 text-center">
-            <h2 className="font-serif text-4xl text-ivory md:text-5xl">Services</h2>
-          </div>
-        </Reveal>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((service, index) => (
-            <Reveal key={service.title} delay={index * 0.06}>
-              <Link
-                to={service.to}
-                className="block h-full bg-[#0c1a30]/80 p-6 transition-colors hover:bg-navy-soft"
-              >
-                <h3 className="font-serif text-2xl text-ivory">{service.title}</h3>
-                <p className="mt-3 leading-relaxed text-ivory/75">{service.body}</p>
-              </Link>
-            </Reveal>
+    <section className="chapter services-chapter" id="services">
+      <div className="studio-width chapter-layout">
+        <div className="chapter-heading">
+          <h2>Our services</h2>
+          <nav className="chapter-index" aria-label="Jump to a service">
+            {boards.map((item, i) => (
+              <a key={item.to} href={`#service-${i + 1}`}>
+                <span>0{i + 1}</span>
+                {item.title}
+              </a>
+            ))}
+          </nav>
+          <Link to="/services" className="studio-link">
+            Compare services <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="chapter-flow">
+          {boards.map(({ icon: Icon, ...item }, i) => (
+            <article key={item.to} id={`service-${i + 1}`} className="board-slot">
+              <div className="glass-board">
+                <div className="board-cap">
+                  <div className="glass-icon" aria-hidden="true">
+                    <i />
+                    <i />
+                    <Icon size={43} strokeWidth={1.25} />
+                  </div>
+                  <span aria-hidden="true">
+                    0{i + 1} <b /> 0{boards.length}
+                  </span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+                <Link to={item.to} className="board-link">
+                  {item.action}
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
           ))}
         </div>
       </div>
@@ -152,14 +116,32 @@ function Services() {
 
 function HowItWorks() {
   return (
-    <section className="bg-[#060D18] px-5 py-16 sm:px-6 md:py-24">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="mb-8 text-center font-serif text-4xl text-ivory">How it works</h2>
-        <ol className="grid gap-4 md:grid-cols-3">
-          {STEPS.map((step) => (
-            <li key={step.title} className="bg-[#0c1a30] p-6">
-              <h3 className="font-serif text-3xl text-ivory">{step.title}</h3>
-              <p className="mt-3 leading-relaxed text-ivory/75">{step.body}</p>
+    <section id="process" className="chapter process-chapter">
+      <div className="studio-width chapter-layout">
+        <div className="chapter-heading">
+          <h2>How it works</h2>
+          <div className="layer-art" aria-hidden="true">
+            <div className="plate-stack">
+              {[ScanLine, CodeXml, ChartNoAxesCombined].map((Icon, i) => (
+                <div className="plate" key={i}>
+                  <Icon strokeWidth={1.15} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <ol className="chapter-flow">
+          {STEPS.map((step, i) => (
+            <li className="board-slot" key={step.title}>
+              <div className="glass-board">
+                <div className="board-cap">
+                  <span>
+                    Step 0{i + 1} <b /> 03
+                  </span>
+                </div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -168,39 +150,20 @@ function HowItWorks() {
   );
 }
 
-function AuditCta() {
+function StartProject() {
   return (
-    <section className="px-6 py-20 text-center md:py-28">
-      <Reveal>
-        <div className="mx-auto max-w-2xl">
-          <h2 className="font-serif text-4xl text-ivory md:text-5xl">Already have a website?</h2>
-          <p className="mx-auto mt-5 max-w-xl font-light leading-relaxed text-ivory/70">
-            A Visibility Audit shows what’s working and where to improve.
+    <section id="project" className="project-section">
+      <div className="studio-width project-layout">
+        <div className="project-intro">
+          <p className="studio-label">Start a project</p>
+          <h2>Work directly with the founder.</h2>
+          <p>
+            I’m Saud. Tell me which customers you want to reach and what you want them to do next.
+            I’ll recommend a starting point, explain the costs and work with you through launch.
           </p>
-          <div className="cta-row mt-8">
-            <Link to="/contact" className="btn-gold btn-gold-hover">
-              Book an audit
-            </Link>
-            <a href="tel:+27658839408" className="btn-ghost-gold">
-              065 883 9408
-            </a>
-          </div>
+          <Founder />
         </div>
-      </Reveal>
-    </section>
-  );
-}
-
-function HomeFaq() {
-  return (
-    <section className="bg-[#060D18] px-6 py-20 md:py-28">
-      <div className="mx-auto max-w-3xl">
-        <Reveal>
-          <div className="mb-12 text-center">
-            <h2 className="font-serif text-4xl text-ivory md:text-5xl">Common questions</h2>
-          </div>
-        </Reveal>
-        <FaqAccordion items={HOME_FAQS} />
+        <ContactForm />
       </div>
     </section>
   );
@@ -210,11 +173,11 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <Proof />
       <Services />
+      <SelectedWork />
       <HowItWorks />
-      <AuditCta />
-      <HomeFaq />
+      <AuditCta heading="Plenty of visits. Too few enquiries?" />
+      <StartProject />
     </>
   );
 }

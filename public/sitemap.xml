@@ -21,6 +21,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.meridiandigital.co.za/services/e-commerce</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.meridiandigital.co.za/services/seo</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -140,5 +145,10 @@
   </url>
   <url>
     <loc>https://www.meridiandigital.co.za/terms</loc>
+  </url>
+  <url>
+    <loc>https://www.meridiandigital.co.za/dubai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

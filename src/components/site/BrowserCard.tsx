@@ -6,8 +6,8 @@ export function BrowserCard({ p, i }: { p: CaseStudy; i: number }) {
   return (
     <Reveal delay={i * 0.1}>
       <Link to="/case-studies/$id" params={{ id: p.id }} className="group block">
-        <div className="case-browser-card bg-[#0c1a30] border border-white/8 overflow-hidden h-full flex flex-col">
-          <div className="bg-[#060D18] border-b border-white/8 px-4 py-2.5 flex items-center gap-2">
+        <div className="case-browser-card surface-panel overflow-hidden h-full flex flex-col">
+          <div className="bg-navy-deep border-b border-white/8 px-4 py-2.5 flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#3a4a60]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#3a4a60]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#3a4a60]" />

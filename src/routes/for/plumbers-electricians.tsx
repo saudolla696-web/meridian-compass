@@ -67,111 +67,120 @@ function Page() {
   return (
     <>
       <section className="py-28 px-6">
-        <div className="max-w-3xl mx-auto">
+        <div className="detail-layout">
           <Reveal>
             <div className="label-eyebrow mb-4">Plumbers & Electricians</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Websites and local search for plumbers and electricians
+              Win the call when the job is urgent.
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              We build websites for established plumbing and electrical businesses in KwaZulu-Natal.
-              Customers can check what you do, where you work and whether you take urgent call-outs
-              before they call. For planned jobs, a quote form can ask for the suburb, job type and
-              timing so your team has enough information to respond.
+              A homeowner with a burst pipe needs your number and proof you cover their suburb. We
+              build sites with one-tap calling for urgent jobs and short quote forms for planned
+              work.
             </p>
+            <Link
+              className="btn-gold btn-gold-hover mt-7"
+              to="/contact"
+              search={{ service: "web-design" }}
+            >
+              Get a website quote
+            </Link>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Show relevant credentials
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Display the registrations or qualifications you hold, alongside the services they
-                apply to.
-              </p>
-            </div>
-          </Reveal>
+          <div className="space-y-5">
+            <Reveal delay={0.1}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Show relevant credentials
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Display the registrations or qualifications you hold, alongside the services they
+                  apply to.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.15}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Explain urgent call-outs
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Show the areas you cover, your call-out hours and the number to use for urgent jobs.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.15}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Explain urgent call-outs
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Show the areas you cover, your call-out hours and the number to use for urgent
+                  jobs.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.2}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Make quote requests useful
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Use WhatsApp or a short form to collect the suburb, job type, timing and a photo
-                when helpful.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.2}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Make quote requests useful
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Use WhatsApp or a short form to collect the suburb, job type, timing and a photo
+                  when helpful.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.22}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Keep practical details up to date
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Check your listed services, coverage and contact details so customers can tell if
-                you’re the right fit.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.22}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Keep practical details up to date
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Check your listed services, coverage and contact details so customers can tell if
+                  you’re the right fit.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.25}>
-            <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
-              <h2 className="font-serif text-ivory text-xl mb-3">See how we build this</h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                The full build approach — pricing, process, and what's included — is on the{" "}
-                <Link
-                  to="/services/web-design"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  web design page
-                </Link>
-                . The same regulatory-trust-signal approach also applies if you're an{" "}
-                <Link
-                  to="/for/attorneys"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  attorney
-                </Link>{" "}
-                or a{" "}
-                <Link
-                  to="/for/financial-advisors-brokers"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  financial adviser or broker
-                </Link>
-                .
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.25}>
+              <div className="surface-panel accent-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-xl mb-3">See how we build this</h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  The full build approach — pricing, process, and what's included — is on the{" "}
+                  <Link
+                    to="/services/web-design"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    web design page
+                  </Link>
+                  . The same regulatory-trust-signal approach also applies if you're an{" "}
+                  <Link
+                    to="/for/attorneys"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    attorney
+                  </Link>{" "}
+                  or a{" "}
+                  <Link
+                    to="/for/financial-advisors-brokers"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    financial adviser or broker
+                  </Link>
+                  .
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#060D18]">
+      <section className="py-24 px-6 bg-navy-deep">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">
-              Questions from <span className="italic text-gold-soft">trades businesses.</span>
+              Questions from <span className="text-gold-soft">trades businesses.</span>
             </h2>
           </Reveal>
           <FaqAccordion items={FAQS} />
         </div>
       </section>
 
-      <AuditCta heading="Want to know if emergency searches can actually find you?" />
+      <AuditCta heading="How easy is it to call you in an emergency?" />
     </>
   );
 }

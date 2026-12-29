@@ -48,7 +48,7 @@ function InsightsIndex() {
           <div className="text-center mb-16">
             <div className="label-eyebrow mb-4">Insights</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl leading-tight">
-              Guides to websites and search
+              How to turn searches into enquiries
             </h1>
           </div>
         </Reveal>
@@ -66,7 +66,7 @@ function InsightsIndex() {
                 <Link
                   to="/insights/$slug"
                   params={{ slug: post.slug }}
-                  className="group block bg-[#0c1a30]/85 border border-white/8 p-8 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1 hover:border-gold/40 hover:shadow-[0_18px_45px_rgba(0,0,0,0.18)]"
+                  className="group block surface-panel p-6 md:p-8"
                 >
                   <div className="flex items-center gap-3 mb-3 text-xs uppercase tracking-[0.2em] text-slate-muted">
                     <span>{post.category}</span>
@@ -82,6 +82,14 @@ function InsightsIndex() {
             ))}
           </div>
         )}
+        <div className="mt-14 text-center">
+          <h2 className="mb-6 font-serif text-3xl text-ivory">
+            Want us to put this into practice?
+          </h2>
+          <Link to="/contact" className="btn-gold btn-gold-hover">
+            Discuss my website
+          </Link>
+        </div>
       </div>
     </section>
   );

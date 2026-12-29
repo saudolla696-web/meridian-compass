@@ -74,7 +74,7 @@ function CaseStudyPage() {
         />
         {study.disclosure && (
           <Reveal delay={0.15}>
-            <div className="bg-[#11203A] border border-gold/25 p-6 mb-10">
+            <div className="surface-panel accent-panel p-6 mb-10">
               <p className="text-ivory/85 leading-relaxed font-light text-[0.95rem]">
                 {study.disclosure}
               </p>
@@ -103,7 +103,7 @@ function CaseStudyPage() {
             {study.trustEngineering && (
               <Reveal delay={0.3}>
                 <div>
-                  <h2 className="font-serif text-ivory text-xl mb-2">Trust engineering</h2>
+                  <h2 className="font-serif text-ivory text-xl mb-2">How the site builds trust</h2>
                   <p className="text-ivory/70 leading-relaxed font-light">
                     {study.trustEngineering}
                   </p>
@@ -132,8 +132,12 @@ function CaseStudyPage() {
           </Reveal>
         )}
         <div className="mx-auto mt-10 flex max-w-4xl flex-col items-start gap-3 sm:flex-row">
-          <Link to="/contact" className="btn-gold btn-gold-hover">
-            Discuss your website
+          <Link
+            to="/contact"
+            search={{ service: "web-design" }}
+            className="btn-gold btn-gold-hover"
+          >
+            Get a quote for my website
           </Link>
           {isInterceptor ? (
             <Link to="/web-design-pietermaritzburg" className="btn-ghost-gold">

@@ -28,38 +28,53 @@ export function buildBreadcrumbJsonLd(items: { name: string; path: string }[]) {
 export const SERVICES = [
   {
     title: "Web Design",
-    body: "Give customers a clear idea of what you do and an easy way to enquire from their phones.",
+    body: "Turn visits into quote requests. We put your best work, service areas and contact options where buyers can find them on a phone.",
     to: "/services/web-design",
+    action: "Plan my website",
+    pricing: "website-packages",
+  },
+  {
+    title: "E-commerce",
+    body: "Let customers buy while your doors are closed. We build mobile stores with clear delivery costs and a simple checkout.",
+    to: "/services/e-commerce",
+    action: "Plan my store",
+    pricing: "online-stores",
   },
   {
     title: "SEO",
-    body: "Help people find your services when they search on Google. See what changed in plain-English reports.",
+    body: "Reach people searching for the work you want. We build pages around the services you sell and the areas you serve.",
     to: "/services/seo",
+    action: "See how SEO works",
+    pricing: "seo-aeo",
   },
   {
     title: "Google Business Profile",
-    body: "Make it easy for people on Google Maps to find your hours, location and contact details.",
+    body: "Turn nearby searches into calls. We keep your services, hours and contact details accurate on Google Maps.",
     to: "/services/google-business-profile",
+    action: "Improve my listing",
+    pricing: "seo-essentials",
   },
   {
     title: "AI Search (AEO)",
-    body: "Make your services easier for AI assistants to understand when people ask about businesses like yours.",
+    body: "Give AI search tools clear answers to the questions buyers ask about your services, prices and expertise.",
     to: "/services/aeo",
+    action: "Improve my AI visibility",
+    pricing: "seo-ai-growth",
   },
 ] as const;
 
 export const STEPS = [
   {
     title: "Audit",
-    body: "If you have a site, we review what works and what needs attention. Starting from scratch? We agree on what the new site needs.",
+    body: "We follow a buyer from their first search to your enquiry form or checkout. You’ll see where they get stuck and what to fix first. Starting from scratch? We plan that journey with you.",
   },
   {
     title: "Build",
-    body: "We build the site and make it easy to enquire. You review the work and approve it before launch.",
+    body: "We design your pages around the decision you want buyers to make. We test calls, forms and checkout on mobile and desktop, then you approve the site before launch.",
   },
   {
     title: "Grow",
-    body: "On a monthly plan, we improve your visibility and explain what we did and what changed.",
+    body: "On a monthly plan, we track which searches bring buyers to your site. Your report shows what changed and where we’ll focus next.",
   },
 ];
 
@@ -71,15 +86,15 @@ export const FAQS = [
   {
     q: "What is the Visibility Audit?",
     a: "It is a R1,500 once-off review for businesses with an existing website. We check technical health, local search presence and AI visibility before recommending a monthly plan. If you proceed, the fee is credited toward your first month.",
-    link: { href: "/contact", label: "Book a Visibility Audit" },
+    link: { href: "/contact?service=audit", label: "Book a Visibility Audit" },
   },
   {
     q: "Do you guarantee Google rankings?",
-    a: "No. Nobody can honestly guarantee a position on Google. What we commit to is the work and the reporting: each month you see what we did and what moved.",
+    a: "No. Google decides where pages rank. Each month we show you what we changed and how your search visibility and clicks compare with previous months.",
   },
   {
     q: "Do you build online stores?",
-    a: "Yes. Starter shops start at R14,000 once-off and growth shops at R28,000, with optional monthly care from R1,800. The full breakdown is in the online stores section of our pricing page.",
+    a: "Yes. Starter shops start at R14,000 once-off and growth shops at R28,000, with optional monthly care from R1,800.",
     link: { href: "/pricing#online-stores", label: "Compare online store packages" },
   },
   {
@@ -90,10 +105,6 @@ export const FAQS = [
   {
     q: "Do you have client case studies?",
     a: "Yes. See the websites we built for Ghost Portuguese Inspired in Ballito and Interceptor Rapid Response in Durban.",
-    link: {
-      href: "/case-studies",
-      label: "View case studies",
-    },
   },
   {
     q: "Do you only work with businesses in KwaZulu-Natal?",
@@ -101,8 +112,7 @@ export const FAQS = [
   },
   {
     q: "Can you improve my existing website?",
-    a: "Yes. The R1,500 Visibility Audit shows what is working and what needs attention. We use it to recommend targeted improvements or a rebuild, depending on what your site needs.",
-    link: { href: "/contact", label: "Request a website review" },
+    a: "Yes. If your site is sound, we can improve the pages, navigation or enquiry process you already have. We’ll explain when a rebuild makes better sense.",
   },
   {
     q: "Is there a contract on the monthly plans?",

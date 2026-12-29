@@ -60,108 +60,106 @@ function Page() {
   return (
     <>
       <section className="py-28 px-6">
-        <div className="max-w-3xl mx-auto">
+        <div className="detail-layout">
           <Reveal>
             <div className="label-eyebrow mb-4">Ballito</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
               Web design for Ballito businesses
             </h1>
             <p className="text-ivory/75 leading-relaxed text-lg">
-              We build websites for Ballito businesses that serve residents and visitors. A
-              restaurant site can put the current menu, holiday hours, directions and booking link
-              within reach on a phone. A home services site can spell out coverage, availability and
-              how to get a quote.
+              A visitor looking for dinner wants a menu and a booking link. A homeowner needs a
+              local team and a quote. We build your site around the decision your North Coast
+              customers are ready to make.
             </p>
-            <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link to="/pricing" hash="website-packages" className="btn-gold btn-gold-hover">
                 Compare website packages
               </Link>
-              <Link to="/services/web-design" className="btn-ghost-gold">
-                See what a website includes
-              </Link>
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Show your North Coast coverage
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Name Ballito and the nearby areas you actually serve. Use the same coverage on your
-                website and Google Business Profile.
-              </p>
-            </div>
-          </Reveal>
+          <div className="space-y-5">
+            <Reveal delay={0.1}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Show your North Coast coverage
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Name Ballito and the nearby areas you actually serve. Use the same coverage on
+                  your website and Google Business Profile.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.12}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Help new customers decide
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Show real photos, explain what you offer and give visitors a clear next step,
-                whether it’s a booking or a quote.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.12}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Help new customers decide
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Show real photos, explain what you offer and give visitors a clear next step,
+                  whether it’s a booking or a quote.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.15}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Prepare for holiday enquiries
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Keep menus, holiday hours and booking links current so visitors can make plans from
-                their phones.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.15}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Prepare for holiday enquiries
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Keep menus, holiday hours and booking links current so visitors can make plans
+                  from their phones.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.18}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                See a Ballito example
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Ghost Portuguese Inspired’s website puts menu links, table enquiries and directions
-                within reach.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.18}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  See a Ballito example
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Ghost Portuguese Inspired’s website puts menu links, table enquiries and
+                  directions within reach.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.2}>
-            <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
-              <h2 className="font-serif text-ivory text-xl mb-3">How we build it</h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                We confirm the scope and timeline before work starts. Get Online is R10,000 once-off
-                plus R999/month Meridian Care; visibility packages start at R7,500 once-off plus
-                R3,500/month. See the full breakdown on the{" "}
-                <a
-                  href="/services/web-design"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  web design page
-                </a>
-                .
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.2}>
+              <div className="surface-panel accent-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-xl mb-3">How we build it</h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  We confirm the scope and timeline before work starts. Get Online is R10,000
+                  once-off plus R999/month Meridian Care; visibility packages start at R7,500
+                  once-off plus R3,500/month. See the full breakdown on the{" "}
+                  <a
+                    href="/services/web-design"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    web design page
+                  </a>
+                  .
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#060D18]">
+      <section className="py-24 px-6 bg-navy-deep">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">
-              Ballito <span className="italic text-gold-soft">questions.</span>
+              Ballito <span className="text-gold-soft">questions.</span>
             </h2>
           </Reveal>
           <FaqAccordion items={FAQS} />
         </div>
       </section>
 
-      <AuditCta heading="Want to know how findable you are across the North Coast right now?" />
+      <AuditCta heading="What stops a North Coast search becoming a booking?" />
     </>
   );
 }

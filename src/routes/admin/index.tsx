@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { LogOut, RefreshCw } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 
 export const Route = createFileRoute("/admin/")({
@@ -27,7 +28,7 @@ function AdminHomePage() {
     const { data, error: functionError } = await supabase.functions.invoke("admin-leads");
 
     if (functionError || !Array.isArray(data?.leads)) {
-      setError("We could not load the lead register. Refresh the page or sign in again.");
+      setError("Couldn’t load enquiries. Try refreshing or sign in again.");
       setIsLoading(false);
       return;
     }
@@ -63,70 +64,66 @@ function AdminHomePage() {
     await navigate({ to: "/admin/login" });
   }
 
+  if (!email)
+    return (
+      <p className="studio-width pt-32 text-slate-muted" role="status">
+        Checking access…
+      </p>
+    );
+
   return (
-    <main className="min-h-screen bg-navy-deep px-6 pt-32 pb-20 text-ivory">
-      <section className="mx-auto max-w-6xl">
-        <div className="flex flex-col justify-between gap-6 border border-white/10 bg-navy/50 p-7 sm:flex-row sm:items-end sm:p-9">
-          <div>
-            <p className="text-gold text-xs uppercase tracking-[0.24em]">Meridian Digital</p>
-            <h1 className="mt-4 font-serif text-4xl">Lead register</h1>
-            <p className="mt-3 text-sm leading-6 text-slate-muted">
-              Secure submissions from your website contact form. Signed in as {email}.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <button
-              className="btn-ghost-gold"
-              onClick={() => void loadLeads()}
-              disabled={isLoading}
-            >
-              {isLoading ? "Refreshing…" : "Refresh leads"}
-            </button>
-            <Link to="/" className="btn-ghost-gold">
-              View website
-            </Link>
-            <button
-              className="text-sm text-slate-muted underline underline-offset-4 hover:text-gold"
-              onClick={signOut}
-            >
-              Sign out
-            </button>
-          </div>
+    <div className="studio-width admin-dashboard">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="min-w-0">
+          <p className="studio-label">Admin dashboard</p>
+          <h1 className="my-3">Website enquiries</h1>
+          <p className="text-sm text-slate-muted wrap-anywhere">{email}</p>
         </div>
-
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <LeadMetric label="All leads" value={leads.length} />
-          <LeadMetric label="New" value={leads.filter((lead) => lead.status === "new").length} />
-          <LeadMetric
-            label="Contacted"
-            value={leads.filter((lead) => lead.status === "contacted").length}
-          />
-          <LeadMetric
-            label="Qualified"
-            value={leads.filter((lead) => lead.status === "qualified").length}
-          />
+        <div className="flex flex-wrap items-center gap-5">
+          <button className="btn-ghost-gold" onClick={() => void loadLeads()} disabled={isLoading}>
+            <RefreshCw size={15} aria-hidden="true" />
+            {isLoading ? "Refreshing…" : "Refresh"}
+          </button>
+          <button className="studio-link" onClick={signOut}>
+            Sign out <LogOut size={16} aria-hidden="true" />
+          </button>
         </div>
+      </div>
+      <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <LeadMetric label="All leads" value={leads.length} />
+        <LeadMetric label="New" value={leads.filter((lead) => lead.status === "new").length} />
+        <LeadMetric
+          label="Contacted"
+          value={leads.filter((lead) => lead.status === "contacted").length}
+        />
+        <LeadMetric
+          label="Qualified"
+          value={leads.filter((lead) => lead.status === "qualified").length}
+        />
+      </div>
 
-        <section className="mt-5 border border-white/10 bg-navy/50">
-          <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-7">
-            <h2 className="font-serif text-2xl">Website enquiries</h2>
-            <span className="text-xs uppercase tracking-[0.16em] text-slate-muted">
-              Latest first
-            </span>
-          </div>
-          {error ? <p className="p-7 text-sm text-red-200">{error}</p> : null}
-          {!error && isLoading ? (
-            <p className="p-7 text-sm text-slate-muted">Loading your leads…</p>
-          ) : null}
-          {!error && !isLoading && leads.length === 0 ? (
-            <p className="p-7 text-sm leading-6 text-slate-muted">
-              No leads yet. New contact-form enquiries will appear here automatically.
-            </p>
-          ) : null}
-          {!error && !isLoading && leads.length > 0 ? <LeadTable leads={leads} /> : null}
-        </section>
+      <section
+        className="surface-panel mt-5 overflow-hidden"
+        aria-label="Enquiries, latest first"
+        aria-busy={isLoading}
+      >
+        {error ? (
+          <p role="alert" className="p-7 text-sm text-red-200">
+            {error}
+          </p>
+        ) : isLoading ? (
+          <p role="status" className="p-7 text-sm text-slate-muted">
+            Loading enquiries…
+          </p>
+        ) : leads.length === 0 ? (
+          <p className="p-7 text-sm text-slate-muted">
+            New enquiries will appear here when someone submits the contact form.
+          </p>
+        ) : (
+          <LeadTable leads={leads} />
+        )}
       </section>
-    </main>
+    </div>
   );
 }
 
@@ -143,61 +140,59 @@ type Lead = {
 
 function LeadMetric({ label, value }: { label: string; value: number }) {
   return (
-    <div className="border border-white/10 bg-navy/50 px-5 py-4">
+    <div className="surface-panel px-5 py-4">
       <p className="text-xs uppercase tracking-[0.15em] text-slate-muted">{label}</p>
-      <p className="mt-2 font-serif text-3xl text-gold">{value}</p>
+      <p className="mt-2 font-serif text-4xl text-gold-soft">{value}</p>
     </div>
   );
 }
 
 function LeadTable({ leads }: { leads: Lead[] }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-[800px] w-full text-left text-sm">
-        <thead className="border-b border-white/10 text-[0.66rem] uppercase tracking-[0.14em] text-slate-muted">
-          <tr>
-            <th className="px-5 py-4 font-medium sm:px-7">Received</th>
-            <th className="px-5 py-4 font-medium">Contact</th>
-            <th className="px-5 py-4 font-medium">Enquiry</th>
-            <th className="px-5 py-4 font-medium">Status</th>
+    <table className="enquiry-table w-full text-left text-sm">
+      <thead className="border-b border-white/10 text-[0.66rem] uppercase tracking-[0.14em] text-slate-muted">
+        <tr>
+          <th aria-sort="descending" className="px-5 py-4 font-medium sm:px-7">
+            Received <span aria-hidden="true">↓</span>
+          </th>
+          <th className="px-5 py-4 font-medium">Contact</th>
+          <th className="px-5 py-4 font-medium">Enquiry</th>
+          <th className="px-5 py-4 font-medium">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {leads.map((lead) => (
+          <tr className="border-b border-white/5 align-top last:border-0" key={lead.id}>
+            <td className="whitespace-nowrap px-5 py-5 text-slate-muted sm:px-7">
+              {new Intl.DateTimeFormat("en-ZA", {
+                dateStyle: "medium",
+                timeStyle: "short",
+              }).format(new Date(lead.created_at))}
+            </td>
+            <td className="px-5 py-5">
+              <p className="font-medium text-ivory">{lead.name}</p>
+              <p className="mt-1 text-slate-muted">{lead.business}</p>
+              <p className="mt-2 text-gold">{lead.contact}</p>
+              {lead.website ? (
+                <a
+                  className="mt-1 block wrap-anywhere text-xs text-slate-muted underline underline-offset-4 hover:text-gold"
+                  href={lead.website}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {lead.website}
+                </a>
+              ) : null}
+            </td>
+            <td className="px-5 py-5 leading-6 text-slate-muted">{lead.message || "No message"}</td>
+            <td className="px-5 py-5">
+              <span className="rounded-full border border-cyan-200/20 bg-cyan-200/5 px-3 py-1 text-xs capitalize text-cyan-100">
+                {lead.status}
+              </span>
+            </td>
           </tr>
-        </thead>
-        <tbody>
-          {leads.map((lead) => (
-            <tr className="border-b border-white/5 align-top last:border-0" key={lead.id}>
-              <td className="whitespace-nowrap px-5 py-5 text-slate-muted sm:px-7">
-                {new Intl.DateTimeFormat("en-ZA", {
-                  dateStyle: "medium",
-                  timeStyle: "short",
-                }).format(new Date(lead.created_at))}
-              </td>
-              <td className="px-5 py-5">
-                <p className="font-medium text-ivory">{lead.name}</p>
-                <p className="mt-1 text-slate-muted">{lead.business}</p>
-                <p className="mt-2 text-gold">{lead.contact}</p>
-                {lead.website ? (
-                  <a
-                    className="mt-1 block max-w-48 truncate text-xs text-slate-muted underline underline-offset-4 hover:text-gold"
-                    href={lead.website}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {lead.website}
-                  </a>
-                ) : null}
-              </td>
-              <td className="max-w-sm px-5 py-5 leading-6 text-slate-muted">
-                {lead.message || "—"}
-              </td>
-              <td className="px-5 py-5">
-                <span className="border border-gold/30 px-2 py-1 text-xs capitalize text-gold">
-                  {lead.status}
-                </span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+        ))}
+      </tbody>
+    </table>
   );
 }

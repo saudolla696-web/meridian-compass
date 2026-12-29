@@ -35,6 +35,7 @@ import { Route as InsightsIndexRouteImport } from './routes/insights/index'
 import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as ServicesAeoRouteImport } from './routes/services/aeo'
+import { Route as ServicesECommerceRouteImport } from './routes/services/e-commerce'
 import { Route as ServicesGoogleBusinessProfileRouteImport } from './routes/services/google-business-profile'
 import { Route as ServicesSeoRouteImport } from './routes/services/seo'
 import { Route as ServicesWebDesignRouteImport } from './routes/services/web-design'
@@ -171,6 +172,11 @@ const ServicesAeoRoute = ServicesAeoRouteImport.update({
   path: '/services/aeo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesECommerceRoute = ServicesECommerceRouteImport.update({
+  id: '/services/e-commerce',
+  path: '/services/e-commerce',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesGoogleBusinessProfileRoute =
   ServicesGoogleBusinessProfileRouteImport.update({
     id: '/services/google-business-profile',
@@ -211,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/for/plumbers-electricians': typeof ForPlumbersElectriciansRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/aeo': typeof ServicesAeoRoute
+  '/services/e-commerce': typeof ServicesECommerceRoute
   '/services/google-business-profile': typeof ServicesGoogleBusinessProfileRoute
   '/services/seo': typeof ServicesSeoRoute
   '/services/web-design': typeof ServicesWebDesignRoute
@@ -242,6 +249,7 @@ export interface FileRoutesByTo {
   '/for/plumbers-electricians': typeof ForPlumbersElectriciansRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/aeo': typeof ServicesAeoRoute
+  '/services/e-commerce': typeof ServicesECommerceRoute
   '/services/google-business-profile': typeof ServicesGoogleBusinessProfileRoute
   '/services/seo': typeof ServicesSeoRoute
   '/services/web-design': typeof ServicesWebDesignRoute
@@ -274,6 +282,7 @@ export interface FileRoutesById {
   '/for/plumbers-electricians': typeof ForPlumbersElectriciansRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/services/aeo': typeof ServicesAeoRoute
+  '/services/e-commerce': typeof ServicesECommerceRoute
   '/services/google-business-profile': typeof ServicesGoogleBusinessProfileRoute
   '/services/seo': typeof ServicesSeoRoute
   '/services/web-design': typeof ServicesWebDesignRoute
@@ -307,6 +316,7 @@ export interface FileRouteTypes {
     | '/for/plumbers-electricians'
     | '/insights/$slug'
     | '/services/aeo'
+    | '/services/e-commerce'
     | '/services/google-business-profile'
     | '/services/seo'
     | '/services/web-design'
@@ -338,6 +348,7 @@ export interface FileRouteTypes {
     | '/for/plumbers-electricians'
     | '/insights/$slug'
     | '/services/aeo'
+    | '/services/e-commerce'
     | '/services/google-business-profile'
     | '/services/seo'
     | '/services/web-design'
@@ -369,6 +380,7 @@ export interface FileRouteTypes {
     | '/for/plumbers-electricians'
     | '/insights/$slug'
     | '/services/aeo'
+    | '/services/e-commerce'
     | '/services/google-business-profile'
     | '/services/seo'
     | '/services/web-design'
@@ -401,6 +413,7 @@ export interface RootRouteChildren {
   ForPlumbersElectriciansRoute: typeof ForPlumbersElectriciansRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
   ServicesAeoRoute: typeof ServicesAeoRoute
+  ServicesECommerceRoute: typeof ServicesECommerceRoute
   ServicesGoogleBusinessProfileRoute: typeof ServicesGoogleBusinessProfileRoute
   ServicesSeoRoute: typeof ServicesSeoRoute
   ServicesWebDesignRoute: typeof ServicesWebDesignRoute
@@ -594,6 +607,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesAeoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/e-commerce': {
+      id: '/services/e-commerce'
+      path: '/services/e-commerce'
+      fullPath: '/services/e-commerce'
+      preLoaderRoute: typeof ServicesECommerceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/google-business-profile': {
       id: '/services/google-business-profile'
       path: '/services/google-business-profile'
@@ -641,6 +661,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForPlumbersElectriciansRoute: ForPlumbersElectriciansRoute,
   InsightsSlugRoute: InsightsSlugRoute,
   ServicesAeoRoute: ServicesAeoRoute,
+  ServicesECommerceRoute: ServicesECommerceRoute,
   ServicesGoogleBusinessProfileRoute: ServicesGoogleBusinessProfileRoute,
   ServicesSeoRoute: ServicesSeoRoute,
   ServicesWebDesignRoute: ServicesWebDesignRoute,

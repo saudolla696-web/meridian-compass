@@ -64,110 +64,120 @@ function Page() {
   return (
     <>
       <section className="py-28 px-6">
-        <div className="max-w-3xl mx-auto">
+        <div className="detail-layout">
           <Reveal>
             <div className="label-eyebrow mb-4">Attorneys & Law Firms</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Websites and search for law firms
+              Turn referrals into consultations.
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              We build websites that explain your firm’s practice areas, where you work and how to
-              arrange a consultation.
+              Give prospective clients a reason to call your firm. We build law firm websites that
+              explain the matters you handle, introduce your attorneys and make the first
+              consultation easy to arrange.
             </p>
+            <Link
+              className="btn-gold btn-gold-hover mt-7"
+              to="/contact"
+              search={{ service: "web-design" }}
+            >
+              Get a website quote
+            </Link>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Explain your practice areas
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Give each core practice area a useful page that explains the work you handle and how
-                to enquire.
-              </p>
-            </div>
-          </Reveal>
+          <div className="space-y-5">
+            <Reveal delay={0.1}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Explain your practice areas
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Give each core practice area a useful page that explains the work you handle and
+                  how to enquire.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.15}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Make credentials easy to find
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Show the team, relevant admissions and experience, with the firm’s approval before
-                publication.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.15}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Make credentials easy to find
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Show the team, relevant admissions and experience, with the firm’s approval before
+                  publication.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.2}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Show where you serve clients
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                List the towns or areas you serve and make office and consultation details easy to
-                find.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.2}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Show where you serve clients
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  List the towns or areas you serve and make office and consultation details easy to
+                  find.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.22}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Explain what happens next
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Tell prospects how to contact the firm and what information to have ready for an
-                initial conversation.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.22}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Explain what happens next
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Tell prospects how to contact the firm and what information to have ready for an
+                  initial conversation.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.25}>
-            <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
-              <h2 className="font-serif text-ivory text-xl mb-3">See how we build this</h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                The full build approach — pricing, process, and what's included — is on the{" "}
-                <Link
-                  to="/services/web-design"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  web design page
-                </Link>
-                . The same practice-area and location-specific thinking also applies to our{" "}
-                <Link
-                  to="/web-design-durban"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  Durban
-                </Link>{" "}
-                and{" "}
-                <Link
-                  to="/web-design-pietermaritzburg"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  Pietermaritzburg
-                </Link>{" "}
-                location pages.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.25}>
+              <div className="surface-panel accent-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-xl mb-3">See how we build this</h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  The full build approach — pricing, process, and what's included — is on the{" "}
+                  <Link
+                    to="/services/web-design"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    web design page
+                  </Link>
+                  . The same practice-area and location-specific thinking also applies to our{" "}
+                  <Link
+                    to="/web-design-durban"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    Durban
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    to="/web-design-pietermaritzburg"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    Pietermaritzburg
+                  </Link>{" "}
+                  location pages.
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#060D18]">
+      <section className="py-24 px-6 bg-navy-deep">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">
-              Questions from <span className="italic text-gold-soft">law firms.</span>
+              Questions from <span className="text-gold-soft">law firms.</span>
             </h2>
           </Reveal>
           <FaqAccordion items={FAQS} />
         </div>
       </section>
 
-      <AuditCta heading="Want to know if your practice areas are actually findable?" />
+      <AuditCta heading="Can local clients find the right attorney at your firm?" />
     </>
   );
 }

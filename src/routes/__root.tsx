@@ -10,6 +10,7 @@ import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { SITE_URL, HOME_URL, FOUNDER_ID, ORGANIZATION_ID } from "../lib/site-content";
+import { ShieldWorld } from "../components/site/ShieldWorld";
 import { Nav } from "../components/site/Nav";
 import { Footer } from "../components/site/Footer";
 import { NotFound } from "../components/site/NotFound";
@@ -23,7 +24,15 @@ const professionalServiceJsonLd = {
   name: "Meridian Digital",
   telephone: "+27658839408",
   email: "info@meridiandigital.co.za",
-  areaServed: ["KwaZulu-Natal", "Durban", "Umhlanga", "Ballito", "Pietermaritzburg", "Pinetown"],
+  areaServed: [
+    "KwaZulu-Natal",
+    "Durban",
+    "Umhlanga",
+    "Ballito",
+    "Pietermaritzburg",
+    "Pinetown",
+    "Dubai, UAE",
+  ],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Durban",
@@ -51,15 +60,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#10253A" },
-      { title: "Meridian Digital — Web Design, SEO & AI Search in KwaZulu-Natal" },
+      { name: "theme-color", content: "#020406" },
+      { title: "Web Design, E-commerce & SEO in Durban | Meridian Digital" },
       {
         name: "description",
         content: "Websites, SEO and AI search visibility for KwaZulu-Natal businesses.",
       },
       {
         property: "og:title",
-        content: "Meridian Digital — Web Design, SEO & AI Search in KwaZulu-Natal",
+        content: "Web Design, E-commerce & SEO in Durban | Meridian Digital",
       },
       {
         property: "og:description",
@@ -114,7 +123,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const isDubai = useLocation({ select: (location) => location.pathname === "/dubai" });
+  const path = useLocation({ select: (location) => location.pathname });
+  const isDubai = path === "/dubai";
   return (
     <QueryClientProvider client={queryClient}>
       <a
@@ -123,11 +133,12 @@ function RootComponent() {
       >
         Skip to content
       </a>
+      <ShieldWorld />
       <Nav showLocalOffers={!isDubai} />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
-      <Footer showLocalOffers={!isDubai} />
+      {!path.startsWith("/admin") && <Footer />}
     </QueryClientProvider>
   );
 }

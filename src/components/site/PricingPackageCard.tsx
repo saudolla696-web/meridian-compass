@@ -1,19 +1,49 @@
+import { ArrowUpRight, Check } from "lucide-react";
 import type { PricingPackage } from "../../lib/pricing";
 
-export function PricingPackageCard({ pkg }: { pkg: PricingPackage }) {
+export function PricingPackageCard({
+  pkg,
+  id,
+  recommendation,
+}: {
+  pkg: PricingPackage;
+  id?: string;
+  recommendation?: string;
+}) {
+  const [term, monthly] = pkg.sub.split(" + ");
   return (
-    <div className="h-full border border-white/10 bg-[#0c1a30] p-5 text-left sm:p-6">
-      <h3 className="font-serif text-2xl text-ivory">{pkg.name}</h3>
-      <p className="mt-3 font-serif text-3xl font-semibold leading-tight text-gold-soft">
-        {pkg.price}
+    <div
+      id={id}
+      className="package-card scroll-mt-28 h-full surface-panel text-left"
+      data-recommended={recommendation ? "" : undefined}
+    >
+      {recommendation && <span className="package-pick">{recommendation}</span>}
+      <h3>{pkg.name}</h3>
+      <p className="package-price">{pkg.price}</p>
+      <p className="package-term">
+        {term}
+        {monthly && <strong> + {monthly}</strong>}
       </p>
-      <p className="mt-1 text-base text-ivory/85 lg:min-h-10">{pkg.sub}</p>
-      <ul className="mt-5 space-y-2 text-base leading-relaxed text-ivory/85 lg:text-sm">
+      <p className="package-fit">{pkg.best}</p>
+      <ul>
         {pkg.items.map((item) => (
-          <li key={item}>— {item}</li>
+          <li key={item}>
+            <Check size={15} aria-hidden="true" />
+            {item}
+          </li>
         ))}
       </ul>
-      <p className="mt-5 text-sm leading-relaxed text-ivory/85">Best for: {pkg.best}</p>
+      <a
+        className="studio-link self-start"
+        href={`https://wa.me/27658839408?text=${encodeURIComponent(
+          `Hi Saud, I’m interested in ${pkg.name} (${pkg.price} ${pkg.sub}). Can we discuss the next steps?`,
+        )}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Enquire about ${pkg.name} on WhatsApp`}
+      >
+        Enquire on WhatsApp <ArrowUpRight size={17} aria-hidden="true" />
+      </a>
     </div>
   );
 }

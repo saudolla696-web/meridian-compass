@@ -1,3 +1,4 @@
+import { ServiceTopic, ServiceCosts } from "../../components/site/ServiceDetails";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "../../components/site/Reveal";
 import { AuditCta } from "../../components/site/AuditCta";
@@ -75,38 +76,37 @@ export const Route = createFileRoute("/services/google-business-profile")({
 function GbpPage() {
   return (
     <>
-      <section className="py-28 px-6">
-        <div className="max-w-3xl mx-auto">
+      <section className="service-detail">
+        <div className="detail-layout">
           <Reveal>
             <div className="label-eyebrow mb-4">Google Business Profile</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Help local customers find you on Google Maps
+              Turn Google Maps searches into calls.
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              Your Google Business Profile gives local customers a place to check hours, services,
-              reviews and contact details in Search and Maps. We help eligible KwaZulu-Natal
-              businesses set up accurate profiles and keep them current.
+              When someone nearby needs your service today, opening hours, reviews and a working
+              phone number can decide who gets the call. We set up and manage your profile so buyers
+              have the details they need.
             </p>
+            <Link
+              className="btn-gold btn-gold-hover mt-7"
+              to="/contact"
+              search={{ service: "google-business-profile" }}
+            >
+              Get help with my listing
+            </Link>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                How Maps and your website work together
-              </h2>
+          <div className="service-outline">
+            <ServiceTopic title="How Maps and your website work together" expanded>
               <p className="text-ivory/70 leading-relaxed font-light">
                 Your profile answers quick questions about location, availability and how to reach
                 you. Your website can explain the job, share examples and take an enquiry. Accurate
                 details across both help customers move from a local search to a decision.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.15}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Setup versus ongoing management
-              </h2>
+            <ServiceTopic title="Setup versus ongoing management">
               <p className="text-ivory/70 leading-relaxed font-light mb-4">
                 <strong className="text-ivory">Setup</strong> is a once-off job done properly:
                 claiming and verifying the listing if it isn't already, correcting the business
@@ -120,51 +120,41 @@ function GbpPage() {
                 around holidays, and watching for duplicate or fake competitor listings that can
                 siphon off calls that should be coming to you.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.2}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                A straightforward review process
-              </h2>
+            <ServiceTopic title="A straightforward review process">
               <p className="text-ivory/70 leading-relaxed font-light">
                 We help set up a consistent way to invite genuine customers to leave honest
                 feedback. We respond to positive and critical reviews with the same care. This gives
                 prospects a clearer picture of the work and how you handle concerns.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.22}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                The most common mistakes we see
-              </h2>
+            <ServiceTopic title="The most common mistakes we see">
               <p className="text-ivory/70 leading-relaxed font-light">
                 We check your primary category, service areas, holiday hours, working phone number
                 and website link. Each should reflect how your business operates today. For a
                 service-area business, we check whether the address should be hidden under Google's
                 guidelines.
               </p>
-            </div>
-          </Reveal>
+            </ServiceTopic>
 
-          <Reveal delay={0.25}>
-            <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
-              <h2 className="font-serif text-ivory text-xl mb-3">How it's priced</h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Google Business Profile setup and management is included in Get Found, Get Chosen,
-                SEO Essentials and SEO + AI Growth — part of one visibility plan rather than a
-                separate invoice for each piece of the problem.
+            <ServiceCosts service="/services/google-business-profile">
+              <p>
+                Profile management is included in SEO Essentials and SEO + AI Growth. For a new
+                website, choose{" "}
+                <Link to="/pricing" hash="website-packages">
+                  Get Found or Get Chosen
+                </Link>
+                .
               </p>
-            </div>
-          </Reveal>
+            </ServiceCosts>
+          </div>
         </div>
       </section>
 
       <Reveal>
-        <div className="mx-auto max-w-3xl space-y-4 px-6 pt-12 text-base leading-relaxed text-ivory/75">
+        <div className="service-resources">
           <p>
             Use the guide to review categories, hours and contact details before updating your
             listing.{" "}
@@ -183,24 +173,21 @@ function GbpPage() {
             </Link>
             .
           </p>
-          <Link to="/pricing" className="btn-ghost-gold">
-            Compare packages
-          </Link>
         </div>
       </Reveal>
 
-      <section className="mt-12 py-24 px-6 bg-[#060D18]">
+      <section className="mt-12 py-24 px-6 bg-navy-deep">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">
-              Google Business Profile <span className="italic text-gold-soft">questions.</span>
+              Google Business Profile <span className="text-gold-soft">questions.</span>
             </h2>
           </Reveal>
           <FaqAccordion items={FAQS} />
         </div>
       </section>
 
-      <AuditCta heading="Not sure how your listing actually looks to customers?" />
+      <AuditCta heading="What do customers see before they call?" />
     </>
   );
 }

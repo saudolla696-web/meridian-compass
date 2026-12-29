@@ -60,23 +60,20 @@ function Page() {
   return (
     <>
       <section className="py-28 px-6">
-        <div className="max-w-3xl mx-auto">
+        <div className="detail-layout">
           <Reveal>
             <div className="label-eyebrow mb-4">Durban</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Web design for <span className="italic text-gold-soft">greater Durban.</span>
+              Web design for Durban businesses
             </h1>
             <p className="text-ivory/75 leading-relaxed text-lg">
-              We build websites for Durban businesses that need to show where they work and make
-              quote requests easy. A commercial team might need separate pages for guarding and
-              access control, a clear coverage area and one site assessment form.
+              Give buyers in Durban a clear reason to request a quote. We show the work you do, the
+              suburbs you cover and proof from past projects, with a direct route to your sales
+              team.
             </p>
-            <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link to="/pricing" hash="website-packages" className="btn-gold btn-gold-hover">
                 Compare website packages
-              </Link>
-              <Link to="/services/web-design" className="btn-ghost-gold">
-                See what a website includes
               </Link>
             </div>
             <Link
@@ -88,86 +85,88 @@ function Page() {
             </Link>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Show where you work
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Name the Durban suburbs you serve and make it easy to check coverage before
-                requesting a quote.
-              </p>
-            </div>
-          </Reveal>
+          <div className="space-y-5">
+            <Reveal delay={0.1}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Show where you work
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Name the Durban suburbs you serve and make it easy to check coverage before
+                  requesting a quote.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.12}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Give each service its own page
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                A Westville customer looking for a repair should find the service, its coverage and
-                a clear way to contact you.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.12}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Give each service its own page
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  A Westville customer looking for a repair should find the service, its coverage
+                  and a clear way to contact you.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.15}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Make the next step obvious
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Put a call, WhatsApp or quote option near the service details. Keep the mobile page
-                quick to use.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.15}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Make the next step obvious
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Put a call, WhatsApp or quote option near the service details. Keep the mobile
+                  page quick to use.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.18}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Keep your details consistent
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Use the same current phone number, hours and service information on your website and
-                Google Business Profile.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.18}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Keep your details consistent
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Use the same current phone number, hours and service information on your website
+                  and Google Business Profile.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.2}>
-            <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
-              <h2 className="font-serif text-ivory text-xl mb-3">How we build it</h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                We confirm the scope and timeline before work starts. Get Online is R10,000 once-off
-                plus R999/month Meridian Care; visibility packages start at R7,500 once-off plus
-                R3,500/month. See the full breakdown on the{" "}
-                <a
-                  href="/services/web-design"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  web design page
-                </a>
-                .
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.2}>
+              <div className="surface-panel accent-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-xl mb-3">How we build it</h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  We confirm the scope and timeline before work starts. Get Online is R10,000
+                  once-off plus R999/month Meridian Care; visibility packages start at R7,500
+                  once-off plus R3,500/month. See the full breakdown on the{" "}
+                  <a
+                    href="/services/web-design"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    web design page
+                  </a>
+                  .
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#060D18]">
+      <section className="py-24 px-6 bg-navy-deep">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">
-              Durban <span className="italic text-gold-soft">questions.</span>
+              Durban <span className="text-gold-soft">questions.</span>
             </h2>
           </Reveal>
           <FaqAccordion items={FAQS} />
         </div>
       </section>
 
-      <AuditCta heading="Want to know how findable you are across Durban right now?" />
+      <AuditCta heading="Can Durban customers find your most valuable service?" />
     </>
   );
 }

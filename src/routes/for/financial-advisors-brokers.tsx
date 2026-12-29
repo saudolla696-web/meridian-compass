@@ -67,111 +67,119 @@ function Page() {
   return (
     <>
       <section className="py-28 px-6">
-        <div className="max-w-3xl mx-auto">
+        <div className="detail-layout">
           <Reveal>
             <div className="label-eyebrow mb-4">Financial Advisors & Brokers</div>
             <h1 className="font-serif text-ivory text-4xl md:text-5xl mb-6 leading-tight">
-              Websites for financial advisers and brokers
+              Give referrals a reason to book.
             </h1>
             <p className="text-ivory/70 leading-relaxed font-light text-lg">
-              Whether you're a financial broker or a financial advisor, a prospective client
-              considering handing you their money almost always checks you out online first — even
-              off the back of a strong referral. What they find in those first two minutes either
-              confirms the referral or quietly undermines it.
+              A personal recommendation gets a prospective client interested. We build websites that
+              explain your advice, credentials and fees clearly, then make it easy to request a
+              first meeting.
             </p>
+            <Link
+              className="btn-gold btn-gold-hover mt-7"
+              to="/contact"
+              search={{ service: "web-design" }}
+            >
+              Plan my practice website
+            </Link>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-16">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Make credentials easy to check
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Show your applicable licence, scope of services and contact details where prospects
-                can verify them.
-              </p>
-            </div>
-          </Reveal>
+          <div className="space-y-5">
+            <Reveal delay={0.1}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Make credentials easy to check
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Show your applicable licence, scope of services and contact details where
+                  prospects can verify them.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.15}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Give referrals a place to learn about you
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Explain who you help, how an initial meeting works and how to book it.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.15}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Give referrals a place to learn about you
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Explain who you help, how an initial meeting works and how to book it.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.2}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Keep claims within your approved wording
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                We draft plain-language copy about your services and process for your review before
-                publication.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.2}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Keep claims within your approved wording
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  We draft plain-language copy about your services and process for your review
+                  before publication.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.22}>
-            <div className="mt-12">
-              <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
-                Make enquiries straightforward
-              </h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                Give prospects a clear route to your team and explain what to bring to a first
-                consultation.
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.22}>
+              <div className="surface-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-2xl md:text-3xl mb-4">
+                  Make enquiries straightforward
+                </h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  Give prospects a clear route to your team and explain what to bring to a first
+                  consultation.
+                </p>
+              </div>
+            </Reveal>
 
-          <Reveal delay={0.25}>
-            <div className="mt-12 bg-[#0c1a30] border border-white/8 p-8">
-              <h2 className="font-serif text-ivory text-xl mb-3">See how we build this</h2>
-              <p className="text-ivory/70 leading-relaxed font-light">
-                The full build approach — pricing, process, and what's included — is on the{" "}
-                <Link
-                  to="/services/web-design"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  web design page
-                </Link>
-                . The same regulatory-trust-signal approach also applies if you're an{" "}
-                <Link
-                  to="/for/attorneys"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  attorney
-                </Link>{" "}
-                or a{" "}
-                <Link
-                  to="/for/plumbers-electricians"
-                  className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
-                >
-                  licensed trade business
-                </Link>
-                .
-              </p>
-            </div>
-          </Reveal>
+            <Reveal delay={0.25}>
+              <div className="surface-panel accent-panel p-6 md:p-8">
+                <h2 className="font-serif text-ivory text-xl mb-3">See how we build this</h2>
+                <p className="text-ivory/70 leading-relaxed font-light">
+                  The full build approach — pricing, process, and what's included — is on the{" "}
+                  <Link
+                    to="/services/web-design"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    web design page
+                  </Link>
+                  . The same regulatory-trust-signal approach also applies if you're an{" "}
+                  <Link
+                    to="/for/attorneys"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    attorney
+                  </Link>{" "}
+                  or a{" "}
+                  <Link
+                    to="/for/plumbers-electricians"
+                    className="text-gold hover:text-gold-soft underline underline-offset-2 transition-colors"
+                  >
+                    licensed trade business
+                  </Link>
+                  .
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-[#060D18]">
+      <section className="py-24 px-6 bg-navy-deep">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-ivory text-3xl md:text-4xl text-center mb-12">
-              Questions from <span className="italic text-gold-soft">advisors and brokers.</span>
+              Questions from <span className="text-gold-soft">advisors and brokers.</span>
             </h2>
           </Reveal>
           <FaqAccordion items={FAQS} />
         </div>
       </section>
 
-      <AuditCta heading="Want to know what a referral finds when they check you out?" />
+      <AuditCta heading="What does a referral see when they search for you?" />
     </>
   );
 }
