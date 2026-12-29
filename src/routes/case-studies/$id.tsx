@@ -11,7 +11,8 @@ export const Route = createFileRoute("/case-studies/$id")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
-    const title = `${loaderData.name} Website Case Study | Meridian Digital`;
+    const title =
+      loaderData.pageTitle ?? `${loaderData.name} Website Case Study | Meridian Digital`;
     const description =
       loaderData.id === "interceptor-rapid-response"
         ? "How Meridian Digital built Interceptor Rapid Response’s first website, set up company email and prepared the site for Google and AI search."
@@ -69,7 +70,7 @@ function CaseStudyPage() {
         <WebsiteShowcase
           {...study.showcase}
           headingAs="h2"
-          websiteUrl={`https://${study.domain}`}
+          websiteUrl={study.websiteUrl ?? `https://${study.domain}`}
           className="mb-10"
         />
         {study.disclosure && (

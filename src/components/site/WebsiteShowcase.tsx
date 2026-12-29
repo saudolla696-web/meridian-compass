@@ -27,6 +27,8 @@ export function WebsiteShowcase({
   className,
 }: WebsiteShowcaseProps) {
   const descriptionId = `${id}-help`;
+  const mobile = screenshot.mobile;
+  const captureLink = "min-h-11 items-center text-sm font-semibold underline underline-offset-4";
 
   return (
     <div className={cn(className, "overflow-hidden surface-panel text-ivory shadow-lg")}>
@@ -44,10 +46,20 @@ export function WebsiteShowcase({
             href={screenshot.src}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+            className={cn(captureLink, mobile ? "hidden sm:inline-flex" : "inline-flex")}
           >
-            View full-size capture
+            View full page
           </a>
+          {mobile && (
+            <a
+              href={mobile.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(captureLink, "inline-flex sm:hidden")}
+            >
+              View full page
+            </a>
+          )}
           <a
             href={websiteUrl}
             target="_blank"
@@ -65,17 +77,27 @@ export function WebsiteShowcase({
         aria-describedby={descriptionId}
         className="max-h-[min(76svh,46rem)] overflow-y-auto border-t border-white/15 [color-scheme:dark] [scrollbar-gutter:stable] focus-visible:outline-offset-[-3px]"
       >
-        <img
-          src={screenshot.src}
-          srcSet={`${screenshot.smallSrc} ${screenshot.smallWidth}w, ${screenshot.src} ${screenshot.width}w`}
-          sizes={sizes}
-          width={screenshot.width}
-          height={screenshot.height}
-          alt={alt}
-          className="block h-auto w-full"
-          decoding="async"
-          loading={loading}
-        />
+        <picture>
+          {mobile && (
+            <source
+              media="(width < 40rem)"
+              srcSet={mobile.src}
+              width={mobile.width}
+              height={mobile.height}
+            />
+          )}
+          <img
+            src={screenshot.src}
+            srcSet={`${screenshot.smallSrc} ${screenshot.smallWidth}w, ${screenshot.src} ${screenshot.width}w`}
+            sizes={sizes}
+            width={screenshot.width}
+            height={screenshot.height}
+            alt={alt}
+            className="block h-auto w-full"
+            decoding="async"
+            loading={loading}
+          />
+        </picture>
       </div>
     </div>
   );

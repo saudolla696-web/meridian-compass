@@ -4,6 +4,7 @@ export type WebsiteScreenshot = {
   smallWidth: number;
   width: number;
   height: number;
+  mobile?: { src: string; width: number; height: number };
 };
 
 /**
@@ -14,31 +15,26 @@ export const GHOST_HOMEPAGE = {
   smallSrc: "/proof-ghost-homepage-780.jpg",
   smallWidth: 780,
   width: 1280,
-  height: 4248,
+  height: 5117,
+  mobile: {
+    src: "/proof-ghost-mobile-homepage.jpg",
+    width: 390,
+    height: 7357,
+  },
 } as const;
 
 export const GHOST_PROOF = {
   id: "ghost-portuguese-inspired",
   name: "Ghost Portuguese Inspired",
   domain: "ghostportugueseinspired.co.za",
-  description: "A Portuguese-inspired restaurant in Ballito, KwaZulu-Natal.",
+  description: "Portuguese restaurant in Gregory Park, Ballito",
+  websiteUrl: "https://www.ghostportugueseinspired.co.za/",
+  thumbnail: "/proof-ghost-desktop.jpg",
+  alt: "Ghost homepage with the seafood platter, signature dishes and prices, Halaal certification, opening hours and reservation options.",
   before: "Ghost did not have a website before Meridian Digital built its first site.",
-  work: [
-    "Mobile-friendly restaurant website",
-    "Menu and reservation links",
-    "Opening hours and directions",
-    "WhatsApp enquiries",
-  ],
-  mobileHomepage: {
-    src: "/proof-ghost-mobile-homepage.jpg",
-    smallSrc: "/proof-ghost-mobile-homepage-480.jpg",
-    smallWidth: 480,
-    width: 780,
-    height: 12680,
-  },
   metrics: {
     source: "Google Search Console",
-    dateRange: "Three-month web search report supplied 8 December 2026",
+    dateRange: "Three months of web search data supplied 8 December 2026",
     items: ["1.31K clicks", "20K impressions", "6.5% average CTR", "6.6 average position"],
   },
 } as const;

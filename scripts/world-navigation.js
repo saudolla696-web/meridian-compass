@@ -1,6 +1,16 @@
 /* global mountShield, images, appPort */
 // Inline navigation for the downloadable preview. Keep the WebGL scene alive.
 let activePage;
+// The browser blocks top-level data URLs. Reuse a local object URL per full-page capture.
+const captureUrls = new Map();
+function captureUrl(src) {
+  if (!captureUrls.has(src)) {
+    const [header, encoded] = images[src].split(",");
+    const bytes = Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0));
+    captureUrls.set(src, URL.createObjectURL(new Blob([bytes], { type: header.slice(5, -7) })));
+  }
+  return captureUrls.get(src);
+}
 const menu = () => document.getElementById("site-menu");
 const toggle = () => document.querySelector("header button");
 function scrollHeader() {
@@ -54,10 +64,12 @@ function showPage() {
       }
       document.querySelector("main").replaceChildren(...next.querySelector("main").childNodes);
     }
+    for (const source of document.querySelectorAll("source[data-source]"))
+      source.srcset = images[source.dataset.source];
     for (const img of document.querySelectorAll("img[data-image]"))
       img.src = images[img.dataset.image];
     for (const link of document.querySelectorAll("[data-view]"))
-      link.href = images[link.dataset.view];
+      link.href = captureUrl(link.dataset.view);
     if (!activePage) mountShield(document.querySelector(".shield-world"));
     activePage = page;
     document.title = page.dataset.title;

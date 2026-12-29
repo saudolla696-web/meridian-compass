@@ -16,6 +16,12 @@ const routes = new Set(
 );
 const titles = new Map();
 const images = {};
+function embedImage(src) {
+  const type = src.endsWith(".png") ? "png" : "jpeg";
+  images[src] ??=
+    "data:image/" + type + ";base64," + readFileSync(output + "/static" + src).toString("base64");
+  return src;
+}
 const pages = new Map();
 let fonts, css;
 for (const path of routes) {
@@ -34,16 +40,9 @@ for (const path of routes) {
   assert(body?.includes("<h1") && body.includes('id="site-menu"'), path);
   const markup = body
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+    .replace(/ srcset="(\/[^" ,]+)"/gi, (_, src) => ' data-source="' + embedImage(src) + '"')
     .replace(/ srcset="[^"]*"/gi, "")
-    .replace(/ src="(\/[^"]+)"/g, (_, src) => {
-      const type = src.endsWith(".png") ? "png" : "jpeg";
-      images[src] ??=
-        "data:image/" +
-        type +
-        ";base64," +
-        readFileSync(output + "/static" + src).toString("base64");
-      return ' data-image="' + src + '"';
-    })
+    .replace(/ src="(\/[^"]+)"/g, (_, src) => ' data-image="' + embedImage(src) + '"')
     .replace(/href="([/#][^"]*)"/g, (_, href) => {
       if (href.startsWith("#")) href = path + href;
       // Render the same intent-specific forms as the full app.

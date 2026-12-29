@@ -15,7 +15,9 @@ export function SelectedWork() {
               <Link to="/case-studies/$id" params={{ id }} className="work-card">
                 <div className="work-screen">
                   <img
-                    src={showcase.screenshot.smallSrc}
+                    src={
+                      id === GHOST_PROOF.id ? GHOST_PROOF.thumbnail : showcase.screenshot.smallSrc
+                    }
                     loading="lazy"
                     decoding="async"
                     alt={`${name} website`}
@@ -28,7 +30,7 @@ export function SelectedWork() {
                   </h3>
                   <p>
                     {id === GHOST_PROOF.id
-                      ? "Diners can browse the menu and request a table from their phone."
+                      ? "Diners can see dish prices, check opening hours and request a table on WhatsApp."
                       : "Businesses can check local security coverage and request a site assessment."}
                   </p>
                   {id === GHOST_PROOF.id && (

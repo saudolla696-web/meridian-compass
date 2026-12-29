@@ -6,7 +6,7 @@ import { PricingPackageCard } from "../components/site/PricingPackageCard";
 import { Reveal } from "../components/site/Reveal";
 import { WebsiteShowcase } from "../components/site/WebsiteShowcase";
 import { DUBAI_PACKAGES, DUBAI_VISIBILITY_PACKAGE } from "../lib/pricing";
-import { GHOST_HOMEPAGE, PROOF_CONTENT } from "../lib/proof-content";
+import { GHOST_HOMEPAGE, GHOST_PROOF, PROOF_CONTENT } from "../lib/proof-content";
 import { SITE_URL, buildBreadcrumbJsonLd } from "../lib/site-content";
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -174,17 +174,17 @@ function DubaiPage() {
             <Reveal>
               <WebsiteShowcase
                 id="dubai-ghost-showcase"
-                title="Ghost Portuguese Inspired"
-                description="A Ballito restaurant where diners can browse the menu and book a table."
-                websiteUrl="https://www.ghostportugueseinspired.co.za/"
+                title={GHOST_PROOF.name}
+                description="Diners in Ballito can compare prices, check Halaal certification and request a table."
+                websiteUrl={GHOST_PROOF.websiteUrl}
                 screenshot={GHOST_HOMEPAGE}
-                alt="Full Ghost homepage capture, including menu links, the restaurant story, location, reservations and footer."
+                alt={GHOST_PROOF.alt}
                 loading="lazy"
               />
               <div className="mt-2">
                 <Link
                   to="/case-studies/$id"
-                  params={{ id: "ghost-portuguese-inspired" }}
+                  params={{ id: GHOST_PROOF.id }}
                   className="inline-flex min-h-11 items-center text-gold-soft underline underline-offset-4"
                 >
                   Read the Ghost case study

@@ -128,6 +128,8 @@ export type CaseStudy = {
   meta: string;
   body: string;
   image?: string;
+  pageTitle?: string;
+  websiteUrl?: string;
   showcase: {
     id: string;
     title: string;
@@ -171,19 +173,21 @@ export const CASE_STUDIES: CaseStudy[] = [
     domain: GHOST_PROOF.domain,
     initials: "GPI",
     name: GHOST_PROOF.name,
-    meta: "Portuguese-Inspired Restaurant · Ballito, KwaZulu-Natal",
-    body: "A website for Ghost Portuguese Inspired in Ballito, with menu links, table enquiries, directions and WhatsApp contact.",
-    image: "/proof-ghost-desktop.jpg",
+    pageTitle: "Ghost Portuguese Inspired | Restaurant Website by Meridian Digital",
+    websiteUrl: GHOST_PROOF.websiteUrl,
+    meta: GHOST_PROOF.description,
+    body: "We built Ghost’s first website so diners in Ballito can compare menu prices, check Halaal certification and request a table from their phone.",
+    image: GHOST_PROOF.thumbnail,
     showcase: {
       id: "ghost-showcase",
-      title: "Ghost website showcase",
-      description: "Scroll inside to see the full homepage.",
+      title: "Explore the Ghost homepage",
+      description: "Scroll through the menu highlights, gallery and booking options.",
       screenshot: GHOST_HOMEPAGE,
-      alt: "Full desktop capture of the Ghost homepage, from its navigation and menu links through the restaurant story, location, reservations and footer.",
+      alt: GHOST_PROOF.alt,
     },
-    brief: `${GHOST_PROOF.before} The new site gives diners a clear way to browse the menu, find the restaurant in Ballito and enquire about a table.`,
+    brief: `${GHOST_PROOF.before} Diners needed one place to see what was on the menu, how much a meal would cost and when the restaurant was open.`,
     whatWeBuilt:
-      "A mobile-friendly restaurant website with prominent menu and reservation links, the restaurant’s story, opening hours, directions and a direct WhatsApp enquiry option.",
+      "The homepage pairs Ghost’s signature chicken and seafood dishes with prices and links to the full menu. A photo gallery shows the food, and a dedicated Halaal page links to the restaurant’s SANHA listing. On mobile, a quick access bar lets diners open the menu, call, get directions or request a table. Ghost confirms reservations directly.",
     results: `${GHOST_PROOF.metrics.source} · ${GHOST_PROOF.metrics.dateRange}: ${GHOST_PROOF.metrics.items.join(" · ")}.`,
   },
 ];
