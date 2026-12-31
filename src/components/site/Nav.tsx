@@ -24,7 +24,13 @@ export function Nav({ showLocalOffers = true }: { showLocalOffers?: boolean }) {
   const links = showLocalOffers ? NAV_LINKS : NAV_LINKS.filter(({ to }) => to !== "/pricing");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let previous = false;
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      if (next === previous) return;
+      previous = next;
+      setScrolled(next);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -38,13 +44,7 @@ export function Nav({ showLocalOffers = true }: { showLocalOffers?: boolean }) {
     setOpen(false);
     const main = document.querySelector("main");
     if (animate) {
-      main?.animate?.(
-        [
-          { opacity: 0, transform: "translateY(8px)" },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 300, easing: "ease-out" },
-      );
+      main?.animate?.([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
     }
     requestAnimationFrame(() => main?.focus({ preventScroll: true }));
   }, [location, open, animate]);

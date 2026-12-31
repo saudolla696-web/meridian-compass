@@ -26,6 +26,7 @@
   html {
     background-color: var(--background);
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
   body {
     background: var(--background);
@@ -1009,6 +1010,25 @@ main > .audit-glow p {
 .faq-list button {
   padding-block: 1.55rem;
 }
+/* One layout transition for both the app and the standalone preview. */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.faq-answer[aria-hidden="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.motion-paused) .faq-answer {
+    transition:
+      grid-template-rows 240ms ease,
+      opacity 200ms ease;
+  }
+  body:not(.motion-paused) .reveal-in {
+    animation: content-reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) backwards;
+  }
+}
 .faq-list button span:first-child {
   font-family: var(--font-sans);
   font-size: 1.04rem;
@@ -1044,6 +1064,22 @@ main > .audit-glow p {
   height: 100%;
   position: absolute;
   inset: 0;
+}
+@keyframes shield-hover {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shield-frame canvas {
+    animation: shield-hover 2.75s ease-in-out infinite alternate;
+  }
+}
+.in-background .azimuth {
+  animation-play-state: paused;
 }
 .shield-backup {
   position: absolute;
@@ -1141,8 +1177,12 @@ main > .audit-glow p {
 .motion-switch {
   position: fixed;
   z-index: 10;
-  right: max(6.5%, calc((100vw - 86rem) / 2));
-  bottom: clamp(1.1rem, 3.6svh, 2.4rem);
+  right: 1rem;
+  bottom: 1rem;
+  transform: translate(
+    calc(1rem - max(6.5vw, (100vw - 86rem) / 2)),
+    calc(1rem - clamp(1.1rem, 3.6svh, 2.4rem))
+  );
   width: 44px;
   height: 44px;
   display: grid;
@@ -1155,13 +1195,11 @@ main > .audit-glow p {
   transition:
     background 0.3s,
     border-color 0.3s,
-    right 0.5s,
-    bottom 0.5s,
+    transform 0.5s,
     opacity 0.4s;
 }
 .motion-switch.compact {
-  right: 1rem;
-  bottom: 1rem;
+  transform: none;
   opacity: 0.65;
 }
 .motion-switch:hover,
@@ -1267,19 +1305,22 @@ main > section.chapter {
 }
 .chapter-index a::before {
   content: "";
-  width: 1rem;
+  width: 2.75rem;
+  flex-shrink: 0;
   height: 1px;
   background: #73889370;
+  transform-origin: left;
+  transform: scaleX(0.36);
   transition:
-    width 0.5s ease,
-    background 0.4s;
+    transform 0.32s ease,
+    background-color 0.32s;
 }
 .chapter-index a:is([aria-current], :hover, :focus-visible) {
   color: white;
 }
 .chapter-index a[aria-current]::before {
   background: #12cfe8;
-  width: 2.75rem;
+  transform: scaleX(1);
   box-shadow: 0 0 7px #00b8d5;
 }
 .chapter-index a[aria-current] span {
@@ -1301,15 +1342,23 @@ main > section.chapter {
   isolation: isolate;
   padding: clamp(2.15rem, 4.3vw, 4.5rem);
   border-radius: 1.75rem;
-  transform-origin: 50% 100%;
+  --drift: 4%;
+  --turn: -7deg;
+  --rise: 1.35rem;
+  --pitch: 6deg;
+  --recede: -64px;
+  --fade: 0.45;
   transform: translate3d(
-      calc(12% * var(--fly, 0)),
-      calc(4rem * var(--lift, 0)),
-      calc(-180px * var(--depth, 0))
+      calc(var(--drift) * var(--tilt, 0)),
+      calc(var(--rise) * var(--tilt, 0)),
+      calc(var(--recede) * var(--depth, 0))
     )
-    rotateY(calc(-19deg * var(--fly, 0))) rotateX(calc(22deg * var(--lift, 0)));
-  opacity: var(--reveal, 1);
-  background: linear-gradient(128deg, #b2eeff1b, #0e202949 32%, #02060880 68%, #24cdee0d);
+    rotateY(calc(var(--turn) * var(--tilt, 0))) rotateX(calc(var(--pitch) * var(--tilt, 0)));
+  opacity: calc(1 - var(--fade) * var(--depth, 0));
+  /* Paint the glass once instead of sampling the moving WebGL backdrop. */
+  background:
+    linear-gradient(117deg, transparent 36%, #c2f5ff09 51%, transparent 60%),
+    linear-gradient(128deg, #1a3546e6, #0a212ed9 34%, #030c13db 71%, #06232cc9);
   border: 1px solid #99e6fd54;
   border-top-color: #cef7ff99;
   box-shadow:
@@ -1317,20 +1366,43 @@ main > section.chapter {
     inset 1px 0 5px #98ecff24,
     0 4px 0 -1px #08313d,
     0 5px 0 -1px #85dcf554,
-    0 2rem 6rem #0008;
-  backdrop-filter: blur(14px) saturate(130%);
+    0 1rem 2.5rem #0006;
 }
-.glass-board::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(117deg, transparent 39%, #c2f5ff0d 52%, transparent 56%);
-  background-size: 200% 100%;
-  background-position: calc(30% + var(--lift, 0) * 70%) center;
+.process-chapter .glass-board {
+  --drift: -4%;
+  --turn: 7deg;
 }
-.glass-board:focus-within {
+/* The timeline belongs to the static slot, never the moving surface. */
+@supports (view-timeline-name: --board) and (animation-timeline: --board) {
+  .board-slot {
+    view-timeline-name: --board;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body:not(.motion-paused) .glass-board {
+      animation: board-pass auto ease-in-out both;
+      animation-timeline: --board;
+    }
+  }
+}
+@keyframes board-pass {
+  0% {
+    transform: translate3d(var(--drift), var(--rise), var(--recede)) rotateY(var(--turn))
+      rotateX(var(--pitch));
+    opacity: calc(1 - var(--fade));
+  }
+  34%,
+  68% {
+    transform: translate3d(0, 0, 0) rotateY(0) rotateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(-1 * var(--drift)), calc(-1 * var(--rise)), var(--recede))
+      rotateY(calc(-1 * var(--turn))) rotateX(calc(-1 * var(--pitch)));
+    opacity: calc(1 - var(--fade));
+  }
+}
+.glass-board:has(:focus-visible) {
+  animation: none !important;
   opacity: 1;
   transform: none;
 }
@@ -1522,12 +1594,13 @@ main > section.chapter {
     font-size: 0.92rem;
     gap: 0.65rem;
   }
-  .chapter-index a[aria-current]::before {
+  .chapter-index a::before {
     width: 1.65rem;
   }
   .motion-switch,
   .motion-switch.compact {
     top: 16px;
+    transform: none;
     bottom: auto;
     right: calc(5% + 3.25rem);
     background: none;
@@ -1589,6 +1662,10 @@ main > section.chapter {
     padding: clamp(1.45rem, 7vw, 2.9rem);
     border-radius: 1.25rem;
   }
+  .chapter .glass-board {
+    --drift: 0%;
+    --turn: 0deg;
+  }
   .glass-board h3 {
     font-size: clamp(2.3rem, 9.5vw, 3.8rem);
   }
@@ -1627,7 +1704,14 @@ main > section.chapter {
     display: none;
   }
 }
-.motion-paused :is(.plate-stack, .azimuth, .hero-copy) {
+html:has(.motion-paused) {
+  scroll-behavior: auto;
+}
+.motion-paused :is(.hero-copy, .reveal-in) {
+  animation: none;
+}
+.process-chapter[data-offscreen] .plate-stack,
+.motion-paused :is(.plate-stack, .azimuth, .shield-frame canvas) {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1695,6 +1779,11 @@ main > section.chapter {
     height: 16rem;
   }
 }
+@media (min-width: 48rem) and (max-height: 30rem) {
+  .chapter-heading {
+    position: static;
+  }
+}
 body > header.bg-navy-deep {
   background: #010507;
 }
@@ -1727,9 +1816,7 @@ main:focus {
   overflow: auto;
   overscroll-behavior: contain;
   padding: 0.65rem 1.65rem max(1.25rem, env(safe-area-inset-bottom));
-  background: linear-gradient(140deg, #10222bde, #02070af5 85%);
-  backdrop-filter: blur(24px) saturate(128%);
-  -webkit-backdrop-filter: blur(24px) saturate(128%);
+  background: linear-gradient(140deg, #10222bfa, #02070a 85%);
   border: 1px solid #aaceda3b;
   border-radius: 0 0 1.25rem 1.25rem;
   box-shadow: 0 1.2rem 4rem #0007;
@@ -2456,16 +2543,9 @@ main > section.admin-auth:first-child {
   }
 }
 
-.shield-world::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 48% 50% at 64% 52%, #008bac24, transparent);
-  opacity: var(--service-light, 0);
-}
-.glass-board:focus-within {
-  opacity: 1;
-  transform: none;
+/* A static pool of light travels with the services instead of repainting the viewport. */
+.services-chapter {
+  background: radial-gradient(ellipse at 64% 50%, #008bac1a, transparent 72%);
 }
 /* Small screens keep content in the reading flow, including short landscape views. */
 @media (max-width: 47.99rem) {
@@ -2537,7 +2617,10 @@ main > section.admin-auth:first-child {
     padding-block: 3rem;
   }
   .glass-board {
-    backdrop-filter: none;
+    --rise: 0.6rem;
+    --pitch: 2deg;
+    --recede: -24px;
+    --fade: 0.18;
     background: linear-gradient(130deg, #0b242ecf, #02090fba 76%);
     box-shadow:
       inset 0 1px #fff2,

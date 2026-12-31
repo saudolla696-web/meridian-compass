@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+
+let observer: IntersectionObserver | undefined;
 
 export function Reveal({
   children,
@@ -10,38 +11,44 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const [shouldAnimate, setShouldAnimate] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduce || typeof IntersectionObserver === "undefined") return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            setShouldAnimate(true);
-            obs.disconnect();
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    observer ??= new IntersectionObserver(
+      (entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          // Skip initial viewport content and jumps straight to a deep link.
+          if (
+            entry.boundingClientRect.top >= window.innerHeight - 24 &&
+            !document.body.classList.contains("motion-paused")
+          ) {
+            entry.target.classList.add("reveal-in");
           }
-        });
+        }
       },
-      // Start just before the section arrives so visible text never jumps back down.
-      { rootMargin: "0px 0px 48px", threshold: 0 },
+      { rootMargin: "0px 0px 72px" },
     );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [reduce]);
+    // Discard the one-shot class so toggling motion cannot replay old reveals.
+    const finish = (event: AnimationEvent) => {
+      if (event.target === el) el.classList.remove("reveal-in");
+    };
+    el.addEventListener("animationend", finish);
+    el.addEventListener("animationcancel", finish);
+    observer.observe(el);
+    return () => {
+      observer?.unobserve(el);
+      el.removeEventListener("animationend", finish);
+      el.removeEventListener("animationcancel", finish);
+    };
+  }, []);
   return (
     <div
       ref={ref}
       className={className}
-      style={{
-        animation:
-          shouldAnimate && !reduce
-            ? `content-reveal 550ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}s both`
-            : undefined,
-      }}
+      style={{ "--delay": Math.min(delay, 0.12) + "s" } as CSSProperties}
     >
       {children}
     </div>

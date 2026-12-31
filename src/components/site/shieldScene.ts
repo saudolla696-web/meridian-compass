@@ -219,15 +219,20 @@ const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const ease = (x: number) => x * x * (3 - 2 * x);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-// One scene persists under every public route. Only measure the hero on resize.
-// Card geometry is read before applying transforms to the inner panels.
+// One scene persists under every public route. Read the untransformed slots
+// only when their layout changes. Scroll updates use document coordinates.
 export function mountShield(layer: HTMLElement) {
   const frame = layer.querySelector<HTMLElement>(".shield-frame")!;
   const canvas = frame.querySelector("canvas")!;
   let slot: HTMLElement | null = null;
   let hero: HTMLElement | null = null;
   const pause = document.querySelector<HTMLButtonElement>(".motion-switch")!;
-  let cards: HTMLElement[] = [];
+  const timelines =
+    CSS.supports("view-timeline-name: --board") && CSS.supports("animation-timeline: --board");
+  let cards: { slot: HTMLElement; center: number; tilt: number }[] = [];
+  let active = -1;
+  let spread = -1;
+  let processVisible = false;
   let links: HTMLAnchorElement[] = [];
   let process: HTMLElement | null = null;
   const compact = matchMedia("(max-width: 47.99rem)");
@@ -237,108 +242,137 @@ export function mountShield(layer: HTMLElement) {
   let renderer = createRenderer(canvas);
   let frozen = reduced.matches || document.body.hasAttribute("data-still");
   let dirty = true,
+    redraw = true,
     raf = 0,
     time = 0,
-    last = 0,
-    painted = -100;
+    painted = -100,
+    lastScroll = -1000;
   let originX = 0,
     originY = 0,
     size = 0,
     distance = 1;
-  let progress = 0,
+  let progress = -1,
     yaw = 0,
     pitch = 0,
     drag: { x: number; y: number; id: number } | undefined;
+
   function measure() {
+    const top = scrollY;
     const rect = slot?.getBoundingClientRect();
     size = rect ? Math.min(rect.height, rect.width) : Math.min(innerHeight, innerWidth);
     originX = rect ? rect.left + rect.width / 2 : innerWidth / 2;
-    originY = rect ? rect.top + scrollY + rect.height / 2 : innerHeight / 2;
+    originY = rect ? rect.top + top + rect.height / 2 : innerHeight / 2;
     distance = Math.max(1, (hero?.offsetHeight ?? innerHeight) * 0.84);
-    const pixels = Math.min(compact.matches ? 800 : 1320, Math.round(Math.max(512, size * 1.8)));
+    for (const card of cards) {
+      const box = card.slot.getBoundingClientRect();
+      card.center = top + box.top + box.height / 2;
+    }
+    const pixels = Math.min(compact.matches ? 768 : 1080, Math.round(Math.max(512, size * 1.7)));
     if (canvas.width !== pixels) canvas.width = canvas.height = pixels;
+    progress = -1;
     request();
   }
+
   function update() {
     const height = innerHeight;
-    const positions = cards.map((card) => {
-      const rect = card.getBoundingClientRect();
-      return (rect.top + rect.height * 0.5 - height * 0.54) / height;
-    });
-    progress = slot ? ease(clamp(scrollY / distance)) : 1;
-    const endSize = Math.min(innerWidth * 1.75, height * 1.48, 1800);
-    // With reduced motion the mark scrolls with the hero, without a zoom or spin.
-    const stationary = frozen && slot && scrollY < distance;
-    const scale = stationary ? size : mix(size, endSize, progress);
-    const x = stationary ? originX : mix(originX, innerWidth * 0.5, progress);
-    const y = stationary
-      ? originY - scrollY
-      : mix(originY - scrollY * 0.22, height * 0.52, progress);
-    frame.style.transform =
-      "translate3d(" + x + "px," + y + "px,0) translate(-50%,-50%) scale(" + scale / 640 + ")";
-    frame.style.opacity = String(1 - 0.87 * ease(clamp(progress * 1.35)));
-    layer.style.setProperty("--hero-light", String(1 - progress));
-    // Vary the light smoothly around each service without changing brand hues.
-    const illumination = positions
-      .slice(0, links.length)
-      .reduce(
-        (sum, position, i) => sum + ease(clamp(1 - Math.abs(position) * 2)) * (i % 2 ? 0.55 : 1),
-        0,
-      );
-    layer.style.setProperty("--service-light", String(frozen ? 0 : Math.min(illumination, 1)));
-    pause.classList.toggle("compact", progress > 0.15 || distance / 0.84 > height + 20);
+    const top = Math.max(0, scrollY);
+    const next = slot ? ease(clamp(top / distance)) : 1;
+    if (progress !== next) {
+      progress = next;
+      const endSize = Math.min(innerWidth * 1.75, height * 1.48, 1800);
+      const stationary = frozen && slot && top < distance;
+      const scale = stationary ? size : mix(size, endSize, progress);
+      const x = stationary ? originX : mix(originX, innerWidth * 0.5, progress);
+      const y = stationary ? originY - top : mix(originY - top * 0.22, height * 0.52, progress);
+      frame.style.transform =
+        "translate3d(" + x + "px," + y + "px,0) translate(-50%,-50%) scale(" + scale / 640 + ")";
+      frame.style.opacity = String(1 - 0.87 * ease(clamp(progress * 1.35)));
+      frame.style.setProperty("--hero-light", String(1 - progress));
+      frame.classList.toggle("in-background", progress === 1);
+      pause.classList.toggle("compact", progress > 0.15 || distance / 0.84 > height + 20);
+    }
+    if (!cards.length) return;
+    const center = top + height * 0.54;
     let nearest = 0;
-    positions.forEach((ratio, index) => {
-      if (Math.abs(ratio) < Math.abs(positions[nearest])) nearest = index;
-      const enter = ease(clamp((ratio - 0.06) / 0.66));
-      const exit = ease(clamp((-ratio - 0.16) / 0.57));
-      const card = cards[index];
-      const t = frozen ? 0 : (enter - exit) * (compact.matches ? 0.28 : 0.82);
-      const direction = index < links.length ? 1 : -1;
-      card.style.setProperty("--fly", String(t * direction));
-      card.style.setProperty("--depth", String(Math.abs(t)));
-      card.style.setProperty("--lift", String(t));
-      card.style.setProperty("--reveal", String(frozen ? 1 : 1 - 0.92 * Math.abs(t)));
-    });
-    links.forEach((link, i) => {
-      if (i === Math.min(nearest, links.length - 1)) link.setAttribute("aria-current", "step");
-      else link.removeAttribute("aria-current");
-    });
-    if (process) {
-      const index = Math.max(0, nearest - links.length);
-      process.dataset.step = String(index);
-      process.style.setProperty(
-        "--spread",
-        String(frozen ? 1 : ease(clamp(1.24 - positions[links.length]))),
-      );
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      const delta = card.center - center;
+      if (Math.abs(delta) < Math.abs(cards[nearest].center - center)) nearest = i;
+      // Older browsers lack native scroll timelines. Limit writes to moving panels.
+      if (!timelines) {
+        const ratio = delta / height;
+        const tilt = frozen ? 0 : Math.sign(ratio) * ease(clamp((Math.abs(ratio) - 0.22) / 0.55));
+        if (card.tilt !== tilt) {
+          card.tilt = tilt;
+          card.slot.style.setProperty("--tilt", String(tilt));
+          card.slot.style.setProperty("--depth", String(Math.abs(tilt)));
+        }
+      }
+    }
+    if (active !== nearest) {
+      const previous = Math.min(active, links.length - 1);
+      const current = Math.min(nearest, links.length - 1);
+      if (previous !== current) {
+        links[previous]?.removeAttribute("aria-current");
+        links[current]?.setAttribute("aria-current", "step");
+      }
+      if (process && (active < 0 || Math.max(active, nearest) >= links.length))
+        process.dataset.step = String(Math.max(0, nearest - links.length));
+      active = nearest;
+    }
+    const firstStep = cards[links.length];
+    if (process && firstStep) {
+      const visible =
+        firstStep.center < top + 2 * height && cards[cards.length - 1].center > top - height;
+      if (visible !== processVisible) {
+        processVisible = visible;
+        process.toggleAttribute("data-offscreen", !visible);
+      }
+      const value = frozen ? 1 : ease(clamp(1.24 - (firstStep.center - center) / height));
+      if (spread !== value) {
+        spread = value;
+        process.style.setProperty("--spread", String(value));
+      }
     }
   }
+
   function animation(now: number) {
     raf = 0;
     if (document.hidden) return;
     if (dirty) update();
-    const moving = !frozen && !drag;
-    if (dirty || now - painted >= (progress > 0.99 ? 40 : compact.matches ? 31 : 15)) {
-      if (moving) time += Math.min(50, now - last) / 1000;
-      last = painted = now;
-      const phase = time;
-      const turn = Math.sin(phase * 0.63) * 0.28;
-      const offset = Math.sin(phase * 1.15) * (9 - 5 * progress);
-      canvas.style.transform = "translateY(" + offset + "px)";
+    dirty = false;
+    const moving = !frozen && !drag && !!renderer;
+    // Moving the background is a compositor animation. Let scrolling have
+    // the GPU and resume its subtle 3D rotation once the gesture settles.
+    const background = progress === 1;
+    const interval = background ? 49 : compact.matches ? 32 : 15;
+    if (
+      redraw ||
+      (moving && now - painted >= interval && (!background || now - lastScroll > 120))
+    ) {
+      if (moving) time += Math.min(50, now - painted) / 1000;
+      painted = now;
+      redraw = false;
       renderer?.draw(
-        0.32 + turn + yaw * (1 - progress) + (frozen ? 0 : progress * 0.34),
-        -0.08 + pitch * (1 - progress) + Math.sin(phase * 0.48) * 0.09,
-        phase,
+        0.32 + Math.sin(time * 0.63) * 0.28 + yaw * (1 - progress) + (frozen ? 0 : progress * 0.34),
+        -0.08 + pitch * (1 - progress) + Math.sin(time * 0.48) * 0.09,
+        time,
       );
-      dirty = false;
     }
-    if (moving && renderer) raf = requestAnimationFrame(animation);
+    if (moving) raf = requestAnimationFrame(animation);
   }
   function request() {
+    dirty = redraw = true;
+    if (!raf) raf = requestAnimationFrame(animation);
+  }
+  function onScroll() {
+    lastScroll = performance.now();
+    if (!slot) return;
     dirty = true;
     if (!raf) raf = requestAnimationFrame(animation);
   }
   function sync() {
+    progress = -1;
     layer.toggleAttribute("data-webgl", !!renderer);
     slot?.setAttribute(
       "aria-label",
@@ -442,30 +476,43 @@ export function mountShield(layer: HTMLElement) {
     targetEvents = new AbortController();
     drag = undefined;
     yaw = pitch = 0;
-    if (slot) observer.unobserve(slot);
-    if (hero) observer.unobserve(hero);
+    observer.disconnect();
+    active = spread = -1;
     slot = current;
     hero = document.querySelector<HTMLElement>(".home-hero");
-    cards = Array.from(document.querySelectorAll<HTMLElement>(".board-slot"));
+    cards = Array.from(document.querySelectorAll<HTMLElement>(".board-slot"), (slot) => ({
+      slot,
+      center: 0,
+      tilt: NaN,
+    }));
     links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".chapter-index a"));
     process = document.querySelector<HTMLElement>(".process-chapter");
+    processVisible = true;
     if (slot) {
       observer.observe(slot);
       bindDrag(slot, { signal: targetEvents.signal });
     }
-    if (hero) observer.observe(hero);
+    if (hero) {
+      // Include content between chapters, whose images and fonts can load late.
+      for (const section of document.querySelectorAll("main > section")) {
+        observer.observe(section);
+        if (section === process) break;
+      }
+      for (const card of cards) observer.observe(card.slot);
+    }
     measure();
     sync();
   }
   const routes = new MutationObserver(bindPage);
   routes.observe(document.querySelector("main")!, { childList: true });
-  observer.observe(document.body);
   bindPage();
   window.addEventListener("resize", measure, options);
-  window.addEventListener("scroll", request, { ...options, passive: true });
+  window.addEventListener("scroll", onScroll, { ...options, passive: true });
   document.addEventListener("visibilitychange", request, options);
-  measure();
-  sync();
+  if (!slot) {
+    measure();
+    sync();
+  }
   return () => {
     events.abort();
     targetEvents.abort();

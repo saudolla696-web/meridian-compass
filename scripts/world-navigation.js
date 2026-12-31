@@ -6,16 +6,21 @@ const captureUrls = new Map();
 function captureUrl(src) {
   if (!captureUrls.has(src)) {
     const [header, encoded] = images[src].split(",");
-    const bytes = Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0));
+    const binary = atob(encoded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
     captureUrls.set(src, URL.createObjectURL(new Blob([bytes], { type: header.slice(5, -7) })));
   }
   return captureUrls.get(src);
 }
 const menu = () => document.getElementById("site-menu");
 const toggle = () => document.querySelector("header button");
+let solidHeader;
 function scrollHeader() {
-  document.querySelector("header").style.background =
-    window.scrollY > 24 || !menu().hidden ? "#010507" : "transparent";
+  const solid = window.scrollY > 24 || !menu().hidden;
+  if (solidHeader === solid) return;
+  solidHeader = solid;
+  document.querySelector("header").style.background = solid ? "#010507" : "transparent";
 }
 function setMenu(open) {
   menu().hidden = !open;
@@ -64,9 +69,10 @@ function showPage() {
       }
       document.querySelector("main").replaceChildren(...next.querySelector("main").childNodes);
     }
-    for (const source of document.querySelectorAll("source[data-source]"))
+    solidHeader = undefined;
+    for (const source of document.querySelectorAll("source[data-source]:not([srcset])"))
       source.srcset = images[source.dataset.source];
-    for (const img of document.querySelectorAll("img[data-image]"))
+    for (const img of document.querySelectorAll("img[data-image]:not([src])"))
       img.src = images[img.dataset.image];
     for (const link of document.querySelectorAll("[data-view]"))
       link.href = captureUrl(link.dataset.view);
@@ -81,13 +87,9 @@ function showPage() {
   if (fromMenu) document.querySelector("main").focus({ preventScroll: true });
   scrollHeader();
   if (animate)
-    document.querySelector("main").animate?.(
-      [
-        { opacity: 0, transform: "translateY(8px)" },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: 300, easing: "ease-out" },
-    );
+    document
+      .querySelector("main")
+      .animate?.([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
 }
 
 document.addEventListener("keydown", (event) => {
@@ -158,13 +160,12 @@ document.addEventListener("click", (event) => {
   const open = faq.getAttribute("aria-expanded") === "false";
   for (const item of faq.closest(".faq-list").querySelectorAll("button")) {
     const expanded = item === faq && open;
+    if (item.getAttribute("aria-expanded") === String(expanded)) continue;
     item.setAttribute("aria-expanded", String(expanded));
     item.lastElementChild.style.transform = expanded ? "rotate(45deg)" : "none";
     const answer = document.getElementById(item.getAttribute("aria-controls"));
     answer.inert = !expanded;
     answer.setAttribute("aria-hidden", String(!expanded));
-    answer.style.height = expanded ? "auto" : "0";
-    answer.style.opacity = expanded ? "1" : "0";
   }
 });
 history.scrollRestoration = "manual";

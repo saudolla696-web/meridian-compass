@@ -1,5 +1,4 @@
 import { useId, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "./Reveal";
 
 export type FaqItem = { q: string; a: string; link?: { href: string; label: string } };
@@ -19,7 +18,6 @@ export function buildFaqJsonLd(items: FaqItem[]) {
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [open, setOpen] = useState<number | null>(0);
   const panelPrefix = useId();
-  const reduce = useReducedMotion();
   return (
     <div className="faq-list space-y-3">
       {items.map((f, i) => {
@@ -46,27 +44,24 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                   +
                 </span>
               </button>
-              <motion.div
-                id={panelId}
-                initial={false}
-                animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
-                transition={{ duration: reduce ? 0 : 0.3 }}
-                className="overflow-hidden"
-                aria-hidden={!isOpen}
-                inert={!isOpen}
-              >
-                <p className="text-ivory/70 leading-relaxed font-light pb-6 pr-10 text-[0.95rem]">
-                  {f.a}
-                  {f.link && (
-                    <>
-                      {" "}
-                      <a href={f.link.href} className="text-gold-soft underline underline-offset-4">
-                        {f.link.label}
-                      </a>
-                    </>
-                  )}
-                </p>
-              </motion.div>
+              <div id={panelId} className="faq-answer" aria-hidden={!isOpen} inert={!isOpen}>
+                <div className="overflow-hidden min-h-0">
+                  <p className="text-ivory/70 leading-relaxed font-light pb-6 pr-10 text-[0.95rem]">
+                    {f.a}
+                    {f.link && (
+                      <>
+                        {" "}
+                        <a
+                          href={f.link.href}
+                          className="text-gold-soft underline underline-offset-4"
+                        >
+                          {f.link.label}
+                        </a>
+                      </>
+                    )}
+                  </p>
+                </div>
+              </div>
             </div>
           </Reveal>
         );

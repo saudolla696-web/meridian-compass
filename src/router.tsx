@@ -9,6 +9,10 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // Route changes must not animate through the previous page's scroll offset.
+    // Ordinary same-page anchors still use the site's smooth scroll behaviour.
+    scrollRestorationBehavior: "instant",
+    defaultHashScrollIntoView: { behavior: "instant" },
     defaultPreloadStaleTime: 0,
   });
 
